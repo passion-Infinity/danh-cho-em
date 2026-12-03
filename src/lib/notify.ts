@@ -12,26 +12,35 @@ const atmoLabel = (id: string) => siteConfig.atmospheres.find((a) => a.id === id
 export async function sendAnswers(v: SavedInvitation): Promise<boolean> {
   const n = siteConfig.notify;
   if (!n.enabled) return true;
-  const target = n.endpointId || n.email;
+  const targets = [n.endpointId, n.email].filter(Boolean);
+  const body = JSON.stringify({
+    _subject: n.subject,
+    _template: "table",
+    _captcha: "false",
+    Date: `${formatLong(v.date)} (${v.dateChoice === "suggested" ? "she said yes to your day" : "she picked another day"})`,
+    Craving: v.foods.map(foodLabel).join(", "),
+    Mood: atmoLabel(v.atmosphere),
+    "Preferred time": v.time || "-",
+    "A place she loves": v.place || "-",
+    "Special requests": v.requests || "-",
+    "Her message": v.message || "-",
+    "Story chapters": v.story?.length ? v.story.join("  |  ") : "-",
+    "Answered at": v.savedAt,
+  });
+  for (const target of targets) {
+    if (await post(target, body)) return true;
+  }
+  return false;
+}
+
+async function post(target: string, body: string): Promise<boolean> {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), 12000);
   try {
     const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(target)}`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        _subject: n.subject,
-        _template: "table",
-        _captcha: "false",
-        Date: `${formatLong(v.date)} (${v.dateChoice === "suggested" ? "she said yes to your day" : "she picked another day"})`,
-        Craving: v.foods.map(foodLabel).join(", "),
-        Mood: atmoLabel(v.atmosphere),
-        "Preferred time": v.time || "-",
-        "A place she loves": v.place || "-",
-        "Special requests": v.requests || "-",
-        "Her message": v.message || "-",
-        "Answered at": v.savedAt,
-      }),
+      body,
       signal: controller.signal,
     });
     if (!res.ok) return false;

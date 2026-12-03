@@ -31,6 +31,7 @@ export function loadInvitation(): SavedInvitation | null {
       message: str(data.message, 2000),
       savedAt: str(data.savedAt, 40),
       notified: data.notified === true,
+      story: Array.isArray(data.story) ? data.story.filter((x): x is string => typeof x === "string").map((x) => x.slice(0, 200)).slice(0, 10) : [],
     };
   } catch {
     return null;

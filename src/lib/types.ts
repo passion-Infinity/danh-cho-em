@@ -13,6 +13,8 @@ export type SavedInvitation = {
   savedAt: string;
   /** Set once the answers have been emailed successfully. */
   notified?: boolean;
+  /** What she picked in the story chapters (for the host's eyes only). */
+  story?: string[];
 };
 
 export type DraftAnswers = Omit<SavedInvitation, "savedAt" | "notified">;

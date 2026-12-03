@@ -64,7 +64,7 @@ export const siteConfig = {
     enabled: true,
     email: "nguyenlamcongdanh02052000@gmail.com",
     /** Optional: the random alias FormSubmit gives you after activation. */
-    endpointId: "",
+    endpointId: "94338e6d5a3459690a3518f511a5acc9",
     subject: "She replied! ♡ A little date for us",
   },
 
@@ -144,10 +144,6 @@ export const siteConfig = {
         "Planning everything, so you only have to show up",
         "Making sure you smile the whole evening",
       ],
-      sending: "Sending your answers to me...",
-      sent: "Got them! I've read every word ♡",
-      sendFailed: "Hmm, your answers didn't reach me just now.",
-      retry: "Try sending again",
       save: "Save our little date ♡",
       saved: "Saved! Check your downloads.",
       copy: "Copy the details",

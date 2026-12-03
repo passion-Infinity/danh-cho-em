@@ -26,3 +26,9 @@ export function previewMode(search: string): ExperienceMode | null {
   if (params.get("key") !== key) return null;
   return wanted === "birthday" || wanted === "invitation" ? wanted : null;
 }
+
+/** True when the URL carries the private key, so the host can see delivery status. */
+export function hasHostKey(search: string): boolean {
+  const { enabled, key } = siteConfig.preview;
+  return enabled && new URLSearchParams(search).get("key") === key;
+}

@@ -15,7 +15,8 @@ import Memories from "../ui/Memories";
 type Props = {
   data: SavedInvitation;
   storageFailed: boolean;
-  sendStatus: "idle" | "sending" | "sent" | "failed";
+  /** Only passed when the host opens the page with the private key. */
+  sendStatus: "idle" | "sending" | "sent" | "failed" | null;
   onRetry: () => void;
   onEdit: () => void;
 };
@@ -127,22 +128,16 @@ export default function Confirmation({ data, storageFailed, sendStatus, onRetry,
         )}
       </motion.dl>
 
-      <p
-        className="mt-5 min-h-[1.5rem] text-sm text-caramel"
-        role="status"
-        aria-live="polite"
-      >
-        {sendStatus === "sending" && c.sending}
-        {sendStatus === "sent" && c.sent}
-        {sendStatus === "failed" && (
-          <span className="text-muted">
-            {c.sendFailed}{" "}
-            <button type="button" onClick={onRetry} className="font-medium text-caramel underline underline-offset-4">
-              {c.retry}
+      {sendStatus && (
+        <p className="mt-4 rounded-full bg-champagne px-4 py-1.5 text-xs text-mocha" role="status">
+          Host view · email: {sendStatus}
+          {sendStatus === "failed" && (
+            <button type="button" onClick={onRetry} className="ml-2 font-medium underline underline-offset-2">
+              retry
             </button>
-          </span>
-        )}
-      </p>
+          )}
+        </p>
+      )}
 
       <Countdown date={data.date} />
 

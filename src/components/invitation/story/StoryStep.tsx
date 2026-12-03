@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { storyConfig as story } from "@/config/story";
 import Button from "../../ui/Button";
@@ -13,19 +13,21 @@ import UTurnCar from "./UTurnCar";
 type Phase = "ask" | "twist";
 const ease = [0.22, 1, 0.36, 1] as const;
 
-export default function StoryStep({ onDone }: { onDone: () => void }) {
+export default function StoryStep({ onDone }: { onDone: (picks: string[]) => void }) {
   const reduce = useReducedMotion();
   const [i, setI] = useState(0);
   const [phase, setPhase] = useState<Phase>("ask");
   const [picked, setPicked] = useState<0 | 1>(0);
   const [asked, setAsked] = useState(false);
   const [confetti, setConfetti] = useState(0);
+  const picks = useRef<string[]>([]);
 
   const scene = story.scenes[i]; // undefined once we reach the finale
   const total = story.scenes.length;
   const fast = reduce ? 0.2 : 1;
 
-  const choose = (n: 0 | 1) => {
+  const choose = (n: 0 | 1, note = "") => {
+    if (scene) picks.current[i] = `${scene.chapter}: ${scene.choices[n]}${note}`;
     setPicked(n);
     setPhase("twist");
     if (scene?.kind === "stamp") window.setTimeout(() => setConfetti((c) => c + 1), 650 * fast);
@@ -68,7 +70,7 @@ export default function StoryStep({ onDone }: { onDone: () => void }) {
         {scene && (
           <button
             type="button"
-            onClick={onDone}
+            onClick={() => onDone(["Skipped the story"])}
             className="min-h-[44px] rounded-full px-3 text-sm text-muted transition hover:bg-champagne/60 hover:text-mocha"
           >
             {story.skip}
@@ -113,7 +115,7 @@ export default function StoryStep({ onDone }: { onDone: () => void }) {
                       {scene.kind === "runaway" ? (
                         <RunawayButton
                           labels={scene.dodgeLabels ?? [scene.choices[1]]}
-                          onGiveUp={() => choose(1)}
+                          onGiveUp={(dodges) => choose(1, ` (button dodged her ${dodges}x)`)}
                         />
                       ) : (
                         <Button variant="ghost" tabIndex={asked ? 0 : -1} onClick={() => choose(1)}>
@@ -208,7 +210,7 @@ export default function StoryStep({ onDone }: { onDone: () => void }) {
                 {story.finale.message}
               </p>
               <div className="mt-9">
-                <Button onClick={onDone}>{story.finale.button}</Button>
+                <Button onClick={() => onDone(picks.current.filter(Boolean))}>{story.finale.button}</Button>
               </div>
             </motion.div>
           )}

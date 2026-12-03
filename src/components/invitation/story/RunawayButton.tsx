@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
-type Props = { labels: string[]; onGiveUp: () => void };
+type Props = { labels: string[]; onGiveUp: (dodges: number) => void };
 
 // Always hops far enough vertically (>= a button height) to leave the pointer behind.
 const jump = () => ({
@@ -39,7 +39,7 @@ export default function RunawayButton({ labels, onGiveUp }: Props) {
         if (e.pointerType !== "mouse") dodge();
       }}
       onClick={() => {
-        if (reduce || step >= last) onGiveUp();
+        if (reduce || step >= last) onGiveUp(step);
         else dodge(); // keyboard users get the joke too
       }}
       className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-milk bg-transparent px-7 py-3 text-[15px] font-medium text-mocha transition-colors hover:bg-champagne/60"

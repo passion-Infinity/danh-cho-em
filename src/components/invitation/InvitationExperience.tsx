@@ -5,6 +5,7 @@ import { AnimatePresence } from "framer-motion";
 import { siteConfig } from "@/config/site";
 import { storyConfig } from "@/config/story";
 import { todayInTimezone, type ISODate } from "@/lib/date";
+import { hasHostKey } from "@/lib/mode";
 import { sendAnswers } from "@/lib/notify";
 import { loadInvitation, saveInvitation } from "@/lib/storage";
 import type { SavedInvitation } from "@/lib/types";
@@ -33,13 +34,33 @@ export default function InvitationExperience() {
   const [saved, setSaved] = useState<SavedInvitation | null>(null);
   const [storageFailed, setStorageFailed] = useState(false);
   const [sendStatus, setSendStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
+  const [storyPicks, setStoryPicks] = useState<string[]>([]);
+  const [hostView, setHostView] = useState(false);
+  useEffect(() => setHostView(hasHostKey(window.location.search)), []);
+
+  // Quietly emails her answers. Retries a few times in the background; she never sees any of it.
+  const deliver = useCallback(async (payload: SavedInvitation) => {
+    setSendStatus("sending");
+    for (const wait of [0, 3000, 10000, 30000]) {
+      if (wait) await new Promise((r) => setTimeout(r, wait));
+      if (await sendAnswers(payload)) {
+        const updated = { ...payload, notified: true };
+        saveInvitation(updated);
+        setSaved(updated);
+        setSendStatus("sent");
+        return;
+      }
+    }
+    setSendStatus("failed");
+  }, []);
 
   // Returning visitor: jump straight to her confirmation.
   useEffect(() => {
     const existing = loadInvitation();
     if (!existing) return;
     setSaved(existing);
-    setSendStatus(existing.notified ? "sent" : "failed");
+    if (existing.notified) setSendStatus("sent");
+    else void deliver(existing); // an earlier send never made it: try again quietly
     setDate(existing.date);
     setChoice(existing.dateChoice);
     setFoods(existing.foods);
@@ -51,7 +72,7 @@ export default function InvitationExperience() {
       message: existing.message,
     });
     setStage("confirmation");
-  }, []);
+  }, [deliver]);
 
   const go = useCallback((s: Stage) => {
     setStage(s);
@@ -59,17 +80,6 @@ export default function InvitationExperience() {
   }, []);
 
   const stepInfo = (s: Stage) => ({ step: STEP_ORDER.indexOf(s) + 1, total: TOTAL });
-
-  const deliver = useCallback(async (payload: SavedInvitation) => {
-    setSendStatus("sending");
-    const ok = await sendAnswers(payload);
-    setSendStatus(ok ? "sent" : "failed");
-    if (ok) {
-      const updated = { ...payload, notified: true };
-      saveInvitation(updated);
-      setSaved(updated);
-    }
-  }, []);
 
   const submit = () => {
     if (!choice || !foods.length || !atmosphere) return;
@@ -84,6 +94,7 @@ export default function InvitationExperience() {
       requests: extra.requests.trim(),
       message: extra.message.trim(),
       savedAt: new Date().toISOString(),
+      story: storyPicks.length ? storyPicks : saved?.story,
     };
     setStorageFailed(!saveInvitation(payload));
     setSaved(payload);
@@ -100,7 +111,13 @@ export default function InvitationExperience() {
       <FloatingHearts count={stage === "envelope" ? 8 : 10} />
       <AnimatePresence mode="wait">
         {stage === "envelope" && <Envelope key="envelope" onOpened={() => go(storyConfig.enabled ? "story" : "date")} />}
-        {stage === "story" && <StoryStep key="story" onDone={() => go("date")} />}
+        {stage === "story" && <StoryStep
+            key="story"
+            onDone={(picks) => {
+              setStoryPicks(picks);
+              go("date");
+            }}
+          />}
         {stage === "date" && (
           <DateStep
             key="date"
@@ -151,7 +168,7 @@ export default function InvitationExperience() {
             key="confirmation"
             data={saved}
             storageFailed={storageFailed}
-            sendStatus={sendStatus}
+            sendStatus={hostView ? sendStatus : null}
             onRetry={() => saved && void deliver(saved)}
             onEdit={() => go("date")}
           />
