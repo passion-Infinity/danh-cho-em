@@ -31,7 +31,14 @@ const pick = <T,>(arr: T[]) => arr[Math.floor(Math.random() * arr.length)];
  * The loop only runs while there is something on screen, and is skipped
  * entirely when the visitor prefers reduced motion.
  */
-export default function Celebration({ trigger }: { trigger: number }) {
+export default function Celebration({
+  trigger,
+  fireworks = true,
+}: {
+  trigger: number;
+  /** false = confetti only (used for the light-hearted story moments) */
+  fireworks?: boolean;
+}) {
   const reduce = useReducedMotion();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const particles = useRef<Particle[]>([]);
@@ -100,8 +107,9 @@ export default function Celebration({ trigger }: { trigger: number }) {
     };
 
     // cannons from both bottom corners + a gentle shower from the top
-    confetti(0, h, -Math.PI / 3, 0.35, 70, 17);
-    confetti(w, h, (-2 * Math.PI) / 3, 0.35, 70, 17);
+    const n = fireworks ? 70 : 45;
+    confetti(0, h, -Math.PI / 3, 0.35, n, 17);
+    confetti(w, h, (-2 * Math.PI) / 3, 0.35, n, 17);
     for (let i = 0; i < 4; i++) {
       pending.current++;
       timers.current.push(
@@ -112,7 +120,7 @@ export default function Celebration({ trigger }: { trigger: number }) {
         }, 500 + i * 650),
       );
     }
-    const show = Math.min(8, Math.max(5, Math.round(w / 140)));
+    const show = fireworks ? Math.min(8, Math.max(5, Math.round(w / 140))) : 0;
     for (let i = 0; i < show; i++) {
       pending.current++;
       timers.current.push(

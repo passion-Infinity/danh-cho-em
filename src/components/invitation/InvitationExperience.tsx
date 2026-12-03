@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import { siteConfig } from "@/config/site";
+import { storyConfig } from "@/config/story";
 import { todayInTimezone, type ISODate } from "@/lib/date";
 import { sendAnswers } from "@/lib/notify";
 import { loadInvitation, saveInvitation } from "@/lib/storage";
@@ -14,8 +15,9 @@ import DateStep from "./DateStep";
 import Envelope from "./Envelope";
 import ExtraStep from "./ExtraStep";
 import FoodStep from "./FoodStep";
+import StoryStep from "./story/StoryStep";
 
-type Stage = "envelope" | "date" | "food" | "atmosphere" | "extra" | "confirmation";
+type Stage = "envelope" | "story" | "date" | "food" | "atmosphere" | "extra" | "confirmation";
 const STEP_ORDER: Stage[] = ["date", "food", "atmosphere", "extra"];
 const TOTAL = STEP_ORDER.length;
 
@@ -97,7 +99,8 @@ export default function InvitationExperience() {
     <div className="relative">
       <FloatingHearts count={stage === "envelope" ? 8 : 10} />
       <AnimatePresence mode="wait">
-        {stage === "envelope" && <Envelope key="envelope" onOpened={() => go("date")} />}
+        {stage === "envelope" && <Envelope key="envelope" onOpened={() => go(storyConfig.enabled ? "story" : "date")} />}
+        {stage === "story" && <StoryStep key="story" onDone={() => go("date")} />}
         {stage === "date" && (
           <DateStep
             key="date"

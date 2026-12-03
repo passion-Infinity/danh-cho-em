@@ -8,7 +8,7 @@ import { useBlowDetector } from "@/hooks/useBlowDetector";
 import Button from "../ui/Button";
 import FloatingHearts from "../ui/FloatingHearts";
 import Cake from "./Cake";
-import Celebration from "./Celebration";
+import Celebration from "../ui/Celebration";
 
 type Stage = "surprise" | "cake" | "card" | "wish" | "final";
 
