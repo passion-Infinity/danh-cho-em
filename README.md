@@ -89,6 +89,16 @@ Headings: Cormorant Garamond. Body: Manrope. Colours/fonts are defined in `tailw
 - The confetti/fireworks canvas only runs while particles exist (DPR capped at 2, particle cap 520).
 - Failures are handled softly: blocked `localStorage`, denied microphone, and unavailable clipboard each show a friendly message instead of breaking.
 
+## Deploy to GitHub Pages
+
+The repo includes `.github/workflows/deploy.yml` (static export, base path `/danh-cho-em`).
+
+1. On GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+2. Push to `main` (or run the workflow manually in the **Actions** tab).
+3. The site goes live at `https://passion-infinity.github.io/danh-cho-em/`.
+
+If you rename the repo, update `repo` in `next.config.mjs`.
+
 ## Deploy to Vercel
 
 1. Push this repository to GitHub.
