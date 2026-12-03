@@ -20,6 +20,11 @@ export function loadInvitation(): SavedInvitation | null {
       ? data.atmosphere
       : "";
     if (!foods.length || !atmosphere) return null;
+    const rating = Number(data.rating);
+    const signature =
+      typeof data.signature === "string" && data.signature.startsWith("data:image/png;base64,") && data.signature.length < 200000
+        ? data.signature
+        : undefined;
     return {
       date: data.date,
       dateChoice: data.dateChoice === "custom" ? "custom" : "suggested",
@@ -31,6 +36,9 @@ export function loadInvitation(): SavedInvitation | null {
       message: str(data.message, 2000),
       savedAt: str(data.savedAt, 40),
       notified: data.notified === true,
+      duels: Array.isArray(data.duels) ? data.duels.filter((x): x is string => typeof x === "string").map((x) => x.slice(0, 120)).slice(0, 12) : [],
+      rating: rating >= 1 && rating <= 5 ? Math.round(rating) : undefined,
+      signature,
       story: Array.isArray(data.story) ? data.story.filter((x): x is string => typeof x === "string").map((x) => x.slice(0, 200)).slice(0, 10) : [],
     };
   } catch {

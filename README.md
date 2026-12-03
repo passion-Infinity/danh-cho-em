@@ -9,14 +9,16 @@ Built with Next.js 14 (App Router) · TypeScript · Tailwind CSS · Framer Motio
 
 **Before the birthday date → Invitation mode**
 
-1. **Envelope**: a sealed envelope; "Open your invitation ♡" opens it.
-2. **The date**: a calendar-style card for Wednesday 16 December 2026. She can accept it, or open a date picker to choose another day (the original stays marked as "my first idea"; no pressure).
-3. **Food**: 8 cards, pick one or many ("Surprise Me!" is exclusive).
-4. **Atmosphere**: pick one.
-5. **A little extra**: four optional, friendly fields.
-6. **Confirmation**: a personalised summary, and **Save our little date ♡** (downloads a calendar `.ics` file; there is also a "Copy the details" button).
+1. **Secret code**: the invitation starts locked.
+2. **Envelope**, then a short **story** (3 chapters with a stamp, a U-turn and a button that plays hard to get) ending with a drive-off into the real questions.
+3. **The date**: accept the suggested day or pick another in the calendar.
+4. **Dinner as a tournament**: 8 dishes, 7 head-to-head duels. The winner and runner-up are her answer, and every duel is recorded.
+5. **Where should tonight happen?**: a little map; tapping a destination drives the car there.
+6. **Anything else I should know?**: four optional fields.
+7. **Make it official**: rate the driver (stars) and sign with a finger or mouse.
+8. **Confirmation**: a boarding-pass style ticket (download as PNG, or add to calendar), a countdown, and her message.
 
-Her answers are saved in `localStorage`; when she returns she lands on her confirmation and can "Change something".
+Her answers are saved in `localStorage` and emailed to you quietly; when she returns she lands on her ticket.
 
 **On / after the birthday date → Birthday mode** (a different, warm "dusk" world)
 

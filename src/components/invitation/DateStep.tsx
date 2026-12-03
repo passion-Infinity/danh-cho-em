@@ -78,11 +78,7 @@ export default function DateStep({ today, date, choice, onChange, onNext, stepIn
           {date ? `Selected: ${formatLong(date)}` : ""}
         </p>
 
-        <p className="mt-5 max-w-xs text-center font-display text-lg italic leading-snug text-caramel">
-          {c.note}
-        </p>
-
-        <div className="mt-6 flex w-full flex-col gap-3 sm:flex-row sm:justify-center">
+        <div className="mt-8 flex w-full flex-col gap-3 sm:flex-row sm:justify-center">
           <Button
             onClick={chooseSuggested}
             variant={confirmedSuggested ? "primary" : "soft"}
@@ -116,9 +112,8 @@ export default function DateStep({ today, date, choice, onChange, onNext, stepIn
               exit={{ opacity: 0, height: 0 }}
               className="mt-6 w-full overflow-hidden"
             >
-              <p className="mb-1 text-center font-display text-xl italic text-caramel">{c.otherMessage}</p>
-              <p className="mb-4 text-center text-sm text-muted">{c.pickerLabel}</p>
-              <Calendar
+              <p className="mb-4 text-center font-display text-xl italic text-caramel">{c.otherMessage}</p>
+                            <Calendar
                 value={date}
                 suggested={suggested}
                 min={min}

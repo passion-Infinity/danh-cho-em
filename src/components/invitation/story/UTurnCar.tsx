@@ -18,7 +18,7 @@ export default function UTurnCar() {
       <div className="absolute inset-x-0 top-1/2 h-0 -translate-y-1/2 border-t-[3px] border-dashed border-champagne/50" />
       {/* sign */}
       <div className="absolute right-2 top-2 rounded-lg bg-paper px-2 py-1 text-[11px] font-medium text-mocha shadow-soft">
-        my own way →
+        alone →
       </div>
       {/* honk */}
       <motion.span

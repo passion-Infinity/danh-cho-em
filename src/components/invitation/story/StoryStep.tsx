@@ -117,10 +117,10 @@ export default function StoryStep({ onDone }: { onDone: (picks: string[]) => voi
                           <RunawayButton
                             mode="react"
                             variant="soft"
-                            emoji="🍴"
+                            emoji="👑"
                             labels={scene.reactLabels ?? [scene.choices[0]]}
                             disabled={!asked}
-                            onDone={(n) => choose(0, n ? ` (tummy growled ${n}x first)` : "")}
+                            onDone={(n) => choose(0, n ? ` (egged on by the button ${n}x)` : "")}
                           />
                           <RunawayButton
                             mode="run"

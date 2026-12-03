@@ -1,6 +1,5 @@
 "use client";
 
-import { Loader2 } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import Button from "../ui/Button";
 import StepFrame from "../ui/StepFrame";
@@ -10,13 +9,12 @@ export type ExtraValues = { place: string; time: string; requests: string; messa
 type Props = {
   value: ExtraValues;
   onChange: (next: ExtraValues) => void;
-  onSubmit: () => void;
+  onNext: () => void;
   onBack: () => void;
-  submitting: boolean;
   stepInfo: { step: number; total: number };
 };
 
-export default function ExtraStep({ value, onChange, onSubmit, onBack, submitting, stepInfo }: Props) {
+export default function ExtraStep({ value, onChange, onNext, onBack, stepInfo }: Props) {
   const c = siteConfig.copy.extra;
   const set = (k: keyof ExtraValues) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     onChange({ ...value, [k]: e.target.value });
@@ -33,7 +31,7 @@ export default function ExtraStep({ value, onChange, onSubmit, onBack, submittin
         className="mx-auto flex max-w-lg flex-col gap-5"
         onSubmit={(e) => {
           e.preventDefault();
-          if (!submitting) onSubmit();
+          onNext();
         }}
       >
         <label className="block">
@@ -80,10 +78,7 @@ export default function ExtraStep({ value, onChange, onSubmit, onBack, submittin
         </label>
 
         <div className="mt-2 flex justify-center">
-          <Button type="submit" disabled={submitting} aria-busy={submitting}>
-            {submitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
-            {submitting ? c.submitting : c.submit}
-          </Button>
+          <Button type="submit">{c.next} →</Button>
         </div>
       </form>
     </StepFrame>

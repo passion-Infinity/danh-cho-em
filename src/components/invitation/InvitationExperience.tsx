@@ -16,12 +16,24 @@ import Confirmation from "./Confirmation";
 import DateStep from "./DateStep";
 import Envelope from "./Envelope";
 import ExtraStep from "./ExtraStep";
-import FoodStep from "./FoodStep";
+import FoodBracket from "./FoodBracket";
+import OfficialStep from "./OfficialStep";
+import Processing from "./Processing";
 import LockScreen from "./LockScreen";
 import StoryStep from "./story/StoryStep";
 
-type Stage = "lock" | "envelope" | "story" | "date" | "food" | "atmosphere" | "extra" | "confirmation";
-const STEP_ORDER: Stage[] = ["date", "food", "atmosphere", "extra"];
+type Stage =
+  | "lock"
+  | "envelope"
+  | "story"
+  | "date"
+  | "food"
+  | "atmosphere"
+  | "extra"
+  | "official"
+  | "processing"
+  | "confirmation";
+const STEP_ORDER: Stage[] = ["date", "food", "atmosphere", "extra", "official"];
 const TOTAL = STEP_ORDER.length;
 
 export default function InvitationExperience() {
@@ -34,7 +46,8 @@ export default function InvitationExperience() {
   const [foods, setFoods] = useState<string[]>([]);
   const [atmosphere, setAtmosphere] = useState("");
   const [extra, setExtra] = useState({ place: "", time: "", requests: "", message: "" });
-  const [submitting, setSubmitting] = useState(false);
+  const [duels, setDuels] = useState<string[]>([]);
+  const [rating, setRating] = useState(0);
   const [saved, setSaved] = useState<SavedInvitation | null>(null);
   const [storageFailed, setStorageFailed] = useState(false);
   const [sendStatus, setSendStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
@@ -102,13 +115,15 @@ export default function InvitationExperience() {
     setDate(d);
     setChoice(c);
   };
-  const onFoodsChange = (next: string[]) => {
-    const added = next.find((id) => !foods.includes(id));
+  const onFoodPick = (id: string) => {
     patchFirst((p, once) => {
       p.counts.foodClicks += 1;
-      if (added) once("foodFirstClick", added);
+      once("foodFirstClick", id);
     });
-    setFoods(next);
+  };
+  const onFoodComplete = (picked: string[], results: string[]) => {
+    setFoods(picked);
+    setDuels(results);
   };
   const onAtmoChange = (id: string) => {
     patchFirst((p, once) => {
@@ -118,9 +133,8 @@ export default function InvitationExperience() {
     setAtmosphere(id);
   };
 
-  const submit = () => {
+  const submit = (signature: string) => {
     if (!choice || !foods.length || !atmosphere) return;
-    setSubmitting(true);
     patchFirst((p) => {
       p.counts.submits += 1;
     });
@@ -134,16 +148,19 @@ export default function InvitationExperience() {
       requests: extra.requests.trim(),
       message: extra.message.trim(),
       savedAt: new Date().toISOString(),
+      duels,
+      rating: rating || undefined,
+      signature,
     };
     setStorageFailed(!saveInvitation(payload));
     setSaved(payload);
-    // A short, deliberate beat so it feels like something is being sent.
-    window.setTimeout(() => {
-      setSubmitting(false);
-      go("confirmation");
-      void deliver(payload);
-    }, 900);
+    go("processing");
   };
+
+  const finishProcessing = useCallback(() => {
+    go("confirmation");
+    if (saved) void deliver(saved);
+  }, [go, saved, deliver]);
 
   return (
     <div className="relative">
@@ -185,10 +202,10 @@ export default function InvitationExperience() {
           />
         )}
         {stage === "food" && (
-          <FoodStep
+          <FoodBracket
             key="food"
-            value={foods}
-            onChange={onFoodsChange}
+            onPick={onFoodPick}
+            onComplete={onFoodComplete}
             onNext={() => {
               patchFirst((_, once) => once("foodAtNext", foods));
               go("atmosphere");
@@ -215,12 +232,22 @@ export default function InvitationExperience() {
             key="extra"
             value={extra}
             onChange={setExtra}
-            onSubmit={submit}
+            onNext={() => go("official")}
             onBack={() => go("atmosphere")}
-            submitting={submitting}
             stepInfo={stepInfo("extra")}
           />
         )}
+        {stage === "official" && (
+          <OfficialStep
+            key="official"
+            rating={rating}
+            onRating={setRating}
+            onSend={submit}
+            onBack={() => go("extra")}
+            stepInfo={stepInfo("official")}
+          />
+        )}
+        {stage === "processing" && <Processing key="processing" date={date} onDone={finishProcessing} />}
         {stage === "confirmation" && saved && (
           <Confirmation
             key="confirmation"
