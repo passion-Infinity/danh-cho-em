@@ -5,6 +5,7 @@ import { AnimatePresence } from "framer-motion";
 import { siteConfig } from "@/config/site";
 import { storyConfig } from "@/config/story";
 import { todayInTimezone, type ISODate } from "@/lib/date";
+import { isUnlocked, markUnlocked, patchFirst } from "@/lib/firstPicks";
 import { hasHostKey } from "@/lib/mode";
 import { sendAnswers } from "@/lib/notify";
 import { loadInvitation, saveInvitation } from "@/lib/storage";
@@ -16,14 +17,17 @@ import DateStep from "./DateStep";
 import Envelope from "./Envelope";
 import ExtraStep from "./ExtraStep";
 import FoodStep from "./FoodStep";
+import LockScreen from "./LockScreen";
 import StoryStep from "./story/StoryStep";
 
-type Stage = "envelope" | "story" | "date" | "food" | "atmosphere" | "extra" | "confirmation";
+type Stage = "lock" | "envelope" | "story" | "date" | "food" | "atmosphere" | "extra" | "confirmation";
 const STEP_ORDER: Stage[] = ["date", "food", "atmosphere", "extra"];
 const TOTAL = STEP_ORDER.length;
 
 export default function InvitationExperience() {
-  const [stage, setStage] = useState<Stage>("envelope");
+  const [stage, setStage] = useState<Stage>(() =>
+    siteConfig.access.enabled && !isUnlocked() ? "lock" : "envelope",
+  );
   const [today] = useState<ISODate>(() => todayInTimezone(siteConfig.timezone));
   const [date, setDate] = useState<ISODate>(siteConfig.inviteDate);
   const [choice, setChoice] = useState<"suggested" | "custom" | null>(null);
@@ -34,7 +38,6 @@ export default function InvitationExperience() {
   const [saved, setSaved] = useState<SavedInvitation | null>(null);
   const [storageFailed, setStorageFailed] = useState(false);
   const [sendStatus, setSendStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
-  const [storyPicks, setStoryPicks] = useState<string[]>([]);
   const [hostView, setHostView] = useState(false);
   useEffect(() => setHostView(hasHostKey(window.location.search)), []);
 
@@ -58,9 +61,9 @@ export default function InvitationExperience() {
   useEffect(() => {
     const existing = loadInvitation();
     if (!existing) return;
-    setSaved(existing);
     if (existing.notified) setSendStatus("sent");
     else void deliver(existing); // an earlier send never made it: try again quietly
+    setSaved(existing);
     setDate(existing.date);
     setChoice(existing.dateChoice);
     setFoods(existing.foods);
@@ -81,9 +84,46 @@ export default function InvitationExperience() {
 
   const stepInfo = (s: Stage) => ({ step: STEP_ORDER.indexOf(s) + 1, total: TOTAL });
 
+  // ── first-instinct tracking (set-once, never overwritten) ──────────────
+  const onDateChange = (d: ISODate, c: "suggested" | "custom") => {
+    if (d !== date || c !== choice) {
+      patchFirst((p, once) => {
+        once(
+          "dateFirstClick",
+          c === "suggested"
+            ? `${d} (said yes to your day)`
+            : d === siteConfig.inviteDate
+              ? "tapped 'I have another date in mind...'"
+              : `${d} (picked her own day)`,
+        );
+        p.counts.dateChanges += 1;
+      });
+    }
+    setDate(d);
+    setChoice(c);
+  };
+  const onFoodsChange = (next: string[]) => {
+    const added = next.find((id) => !foods.includes(id));
+    patchFirst((p, once) => {
+      p.counts.foodClicks += 1;
+      if (added) once("foodFirstClick", added);
+    });
+    setFoods(next);
+  };
+  const onAtmoChange = (id: string) => {
+    patchFirst((p, once) => {
+      p.counts.atmoClicks += 1;
+      once("atmoFirstClick", id);
+    });
+    setAtmosphere(id);
+  };
+
   const submit = () => {
     if (!choice || !foods.length || !atmosphere) return;
     setSubmitting(true);
+    patchFirst((p) => {
+      p.counts.submits += 1;
+    });
     const payload: SavedInvitation = {
       date,
       dateChoice: choice,
@@ -94,7 +134,6 @@ export default function InvitationExperience() {
       requests: extra.requests.trim(),
       message: extra.message.trim(),
       savedAt: new Date().toISOString(),
-      story: storyPicks.length ? storyPicks : saved?.story,
     };
     setStorageFailed(!saveInvitation(payload));
     setSaved(payload);
@@ -108,27 +147,40 @@ export default function InvitationExperience() {
 
   return (
     <div className="relative">
-      <FloatingHearts count={stage === "envelope" ? 8 : 10} />
+      <FloatingHearts count={stage === "envelope" || stage === "lock" ? 8 : 10} />
       <AnimatePresence mode="wait">
-        {stage === "envelope" && <Envelope key="envelope" onOpened={() => go(storyConfig.enabled ? "story" : "date")} />}
-        {stage === "story" && <StoryStep
+        {stage === "lock" && (
+          <LockScreen
+            key="lock"
+            onUnlock={() => {
+              markUnlocked();
+              go("envelope");
+            }}
+          />
+        )}
+        {stage === "envelope" && (
+          <Envelope key="envelope" onOpened={() => go(storyConfig.enabled ? "story" : "date")} />
+        )}
+        {stage === "story" && (
+          <StoryStep
             key="story"
             onDone={(picks) => {
-              setStoryPicks(picks);
+              patchFirst((_, once) => once("story", picks));
               go("date");
             }}
-          />}
+          />
+        )}
         {stage === "date" && (
           <DateStep
             key="date"
             today={today}
             date={date}
             choice={choice}
-            onChange={(d, c) => {
-              setDate(d);
-              setChoice(c);
+            onChange={onDateChange}
+            onNext={() => {
+              patchFirst((_, once) => once("dateAtNext", `${date} (${choice})`));
+              go("food");
             }}
-            onNext={() => go("food")}
             stepInfo={stepInfo("date")}
           />
         )}
@@ -136,8 +188,11 @@ export default function InvitationExperience() {
           <FoodStep
             key="food"
             value={foods}
-            onChange={setFoods}
-            onNext={() => go("atmosphere")}
+            onChange={onFoodsChange}
+            onNext={() => {
+              patchFirst((_, once) => once("foodAtNext", foods));
+              go("atmosphere");
+            }}
             onBack={() => go("date")}
             stepInfo={stepInfo("food")}
           />
@@ -146,8 +201,11 @@ export default function InvitationExperience() {
           <AtmosphereStep
             key="atmosphere"
             value={atmosphere}
-            onChange={setAtmosphere}
-            onNext={() => go("extra")}
+            onChange={onAtmoChange}
+            onNext={() => {
+              patchFirst((_, once) => once("atmoAtNext", atmosphere));
+              go("extra");
+            }}
             onBack={() => go("food")}
             stepInfo={stepInfo("atmosphere")}
           />
@@ -169,6 +227,7 @@ export default function InvitationExperience() {
             data={saved}
             storageFailed={storageFailed}
             sendStatus={hostView ? sendStatus : null}
+            canEdit={hostView}
             onRetry={() => saved && void deliver(saved)}
             onEdit={() => go("date")}
           />

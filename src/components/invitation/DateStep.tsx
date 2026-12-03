@@ -125,8 +125,8 @@ export default function DateStep({ today, date, choice, onChange, onNext, stepIn
                 max={siteConfig.datePickerMaxDate}
                 onChange={(iso) => onChange(iso, iso === suggested ? "suggested" : "custom")}
               />
-              <p className="mt-4 text-center text-sm text-mocha" aria-live="polite">
-                {formatLong(date)}
+              <p className="mt-4 text-center font-display text-xl italic text-caramel" aria-live="polite">
+                {c.noted.replace("{weekday}", formatWeekday(date))}
               </p>
             </motion.div>
           )}

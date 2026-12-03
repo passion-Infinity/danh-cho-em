@@ -18,10 +18,12 @@ type Props = {
   /** Only passed when the host opens the page with the private key. */
   sendStatus: "idle" | "sending" | "sent" | "failed" | null;
   onRetry: () => void;
+  /** Editing is only offered to the host; for her, answers are "final". */
+  canEdit: boolean;
   onEdit: () => void;
 };
 
-export default function Confirmation({ data, storageFailed, sendStatus, onRetry, onEdit }: Props) {
+export default function Confirmation({ data, storageFailed, sendStatus, canEdit, onRetry, onEdit }: Props) {
   const c = siteConfig.copy.confirmation;
   const reduce = useReducedMotion();
   const [note, setNote] = useState("");
@@ -179,13 +181,17 @@ export default function Confirmation({ data, storageFailed, sendStatus, onRetry,
 
       {storageFailed && <p className="mt-2 max-w-sm text-sm text-muted">{c.storageWarning}</p>}
 
-      <button
-        type="button"
-        onClick={onEdit}
-        className="mt-6 inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-4 text-sm text-muted underline-offset-4 hover:text-mocha hover:underline"
-      >
-        <Pencil className="h-3.5 w-3.5" aria-hidden /> {c.change}
-      </button>
+      {canEdit ? (
+        <button
+          type="button"
+          onClick={onEdit}
+          className="mt-6 inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-4 text-sm text-muted underline-offset-4 hover:text-mocha hover:underline"
+        >
+          <Pencil className="h-3.5 w-3.5" aria-hidden /> {c.change} (host only)
+        </button>
+      ) : (
+        <p className="mt-8 max-w-xs text-sm leading-relaxed text-muted">{c.noTakeBacks}</p>
+      )}
     </motion.section>
   );
 }

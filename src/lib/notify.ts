@@ -1,5 +1,6 @@
 import { siteConfig } from "@/config/site";
 import { formatLong } from "./date";
+import { readFirst } from "./firstPicks";
 import type { SavedInvitation } from "./types";
 
 const foodLabel = (id: string) => siteConfig.foods.find((f) => f.id === id)?.label ?? id;
@@ -13,6 +14,14 @@ export async function sendAnswers(v: SavedInvitation): Promise<boolean> {
   const n = siteConfig.notify;
   if (!n.enabled) return true;
   const targets = [n.endpointId, n.email].filter(Boolean);
+  const f = readFirst();
+  const changed =
+    (f.foodFirstClick && !v.foods.includes(f.foodFirstClick)) ||
+    (f.foodAtNext && f.foodAtNext.join() !== v.foods.join()) ||
+    (f.atmoFirstClick && f.atmoFirstClick !== v.atmosphere) ||
+    (f.atmoAtNext && f.atmoAtNext !== v.atmosphere) ||
+    (f.dateAtNext && !f.dateAtNext.startsWith(v.date));
+  const labelFoods = (ids?: string[]) => (ids?.length ? ids.map(foodLabel).join(", ") : "-");
   const body = JSON.stringify({
     _subject: n.subject,
     _template: "table",
@@ -26,6 +35,15 @@ export async function sendAnswers(v: SavedInvitation): Promise<boolean> {
     "Her message": v.message || "-",
     "Story chapters": v.story?.length ? v.story.join("  |  ") : "-",
     "Answered at": v.savedAt,
+    "FIRST INSTINCT · date (first click)": f.dateFirstClick || "-",
+    "FIRST INSTINCT · date (when she pressed Next)": f.dateAtNext || "-",
+    "FIRST INSTINCT · first food she tapped": f.foodFirstClick ? foodLabel(f.foodFirstClick) : "-",
+    "FIRST INSTINCT · food (when she pressed Next)": labelFoods(f.foodAtNext),
+    "FIRST INSTINCT · first mood she tapped": f.atmoFirstClick ? atmoLabel(f.atmoFirstClick) : "-",
+    "FIRST INSTINCT · mood (when she pressed Next)": f.atmoAtNext ? atmoLabel(f.atmoAtNext) : "-",
+    "Changed her mind?": changed ? "Yes! Her final answers differ from her first instinct" : "No, same as her first instinct",
+    "Taps (food / mood / date changes / submits)": `${f.counts.foodClicks} / ${f.counts.atmoClicks} / ${f.counts.dateChanges} / ${f.counts.submits}`,
+    "First story picks (kept from her first run)": f.story?.length ? f.story.join("  |  ") : "-",
   });
   for (const target of targets) {
     if (await post(target, body)) return true;

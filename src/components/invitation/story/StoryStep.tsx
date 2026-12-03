@@ -6,6 +6,7 @@ import { storyConfig as story } from "@/config/story";
 import Button from "../../ui/Button";
 import Celebration from "../../ui/Celebration";
 import HeartBurst from "../../ui/HeartBurst";
+import DriveOff from "./DriveOff";
 import RunawayButton from "./RunawayButton";
 import Typewriter from "./Typewriter";
 import UTurnCar from "./UTurnCar";
@@ -21,6 +22,7 @@ export default function StoryStep({ onDone }: { onDone: (picks: string[]) => voi
   const [asked, setAsked] = useState(false);
   const [confetti, setConfetti] = useState(0);
   const picks = useRef<string[]>([]);
+  const [driving, setDriving] = useState(false);
 
   const scene = story.scenes[i]; // undefined once we reach the finale
   const total = story.scenes.length;
@@ -55,6 +57,7 @@ export default function StoryStep({ onDone }: { onDone: (picks: string[]) => voi
       className="relative z-10 mx-auto flex min-h-[100dvh] w-full max-w-xl flex-col px-6 pb-10 pt-6"
     >
       <Celebration trigger={confetti} fireworks={false} />
+      {driving && <DriveOff text={story.finale.vroom} onDone={() => onDone(picks.current.filter(Boolean))} />}
 
       <header className="flex h-11 items-center justify-between">
         <div className="flex items-center gap-1.5" aria-label={`Chapter ${Math.min(i + 1, total)} of ${total}`}>
@@ -109,18 +112,32 @@ export default function StoryStep({ onDone }: { onDone: (picks: string[]) => voi
                       {scene.question}
                     </h1>
                     <div className="mt-7 flex min-h-[10rem] flex-col items-center gap-3">
-                      <Button variant="soft" tabIndex={asked ? 0 : -1} onClick={() => choose(0)}>
-                        {scene.choices[0]}
-                      </Button>
                       {scene.kind === "runaway" ? (
-                        <RunawayButton
-                          labels={scene.dodgeLabels ?? [scene.choices[1]]}
-                          onGiveUp={(dodges) => choose(1, ` (button dodged her ${dodges}x)`)}
-                        />
+                        <>
+                          <RunawayButton
+                            mode="react"
+                            variant="soft"
+                            emoji="🍴"
+                            labels={scene.reactLabels ?? [scene.choices[0]]}
+                            disabled={!asked}
+                            onDone={(n) => choose(0, n ? ` (tummy growled ${n}x first)` : "")}
+                          />
+                          <RunawayButton
+                            mode="run"
+                            labels={scene.dodgeLabels ?? [scene.choices[1]]}
+                            disabled={!asked}
+                            onDone={(n) => choose(1, ` (button dodged her ${n}x)`)}
+                          />
+                        </>
                       ) : (
-                        <Button variant="ghost" tabIndex={asked ? 0 : -1} onClick={() => choose(1)}>
-                          {scene.choices[1]}
-                        </Button>
+                        <>
+                          <Button variant="soft" tabIndex={asked ? 0 : -1} onClick={() => choose(0)}>
+                            {scene.choices[0]}
+                          </Button>
+                          <Button variant="ghost" tabIndex={asked ? 0 : -1} onClick={() => choose(1)}>
+                            {scene.choices[1]}
+                          </Button>
+                        </>
                       )}
                     </div>
                   </motion.div>
@@ -202,7 +219,7 @@ export default function StoryStep({ onDone }: { onDone: (picks: string[]) => voi
                   animate={reduce ? undefined : { rotate: [0, -12, 12, -8, 0], scale: [1, 1.15, 1] }}
                   transition={{ duration: 1.6, repeat: Infinity, repeatDelay: 1.2 }}
                 >
-                  🎉
+                  🚗
                 </motion.span>
               </div>
               <h1 className="font-display text-3xl font-medium leading-tight sm:text-4xl">{story.finale.title}</h1>
@@ -210,7 +227,7 @@ export default function StoryStep({ onDone }: { onDone: (picks: string[]) => voi
                 {story.finale.message}
               </p>
               <div className="mt-9">
-                <Button onClick={() => onDone(picks.current.filter(Boolean))}>{story.finale.button}</Button>
+                <Button onClick={() => setDriving(true)}>{story.finale.button}</Button>
               </div>
             </motion.div>
           )}

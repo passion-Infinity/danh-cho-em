@@ -20,6 +20,8 @@ export type StoryScene = {
   stamp?: string;
   /** Labels the running button cycles through (kind "runaway"). */
   dodgeLabels?: string[];
+  /** Labels the FIRST button cycles through before it finally lets her click (kind "runaway"). */
+  reactLabels?: string[];
 };
 
 export const storyConfig = {
@@ -35,20 +37,20 @@ export const storyConfig = {
       question: "Are you free that evening?",
       choices: ["Yes, I'm free ♡", "Hmm, let me check my schedule..."],
       twists: [
-        "Plot twist: I already checked your schedule. You're free. You've always been free. You're welcome.",
-        "Plot twist: no need, I already checked it for you. You're free. You've always been free. You're welcome.",
+        "Perfect. And even if you weren't, that evening already belongs to me. You're welcome.",
+        "No need to check. Busy or free, that evening is already mine. You're welcome.",
       ],
       stamp: "ALREADY CHECKED ✓",
     },
     {
       kind: "uturn",
       chapter: "Chapter 2 · The Ride",
-      narration: "Next, logistics. A gentleman never lets his girl travel alone.",
+      narration: "Next, logistics. You didn't think I'd let you go alone, did you?",
       question: "How would you like to get there?",
       choices: ["I'll make my own way", "Pick me up, please ♡"],
       twists: [
-        "Bold of you to assume this was a choice. BEEP BEEP, U-turn! Your driver is already waiting outside.",
-        "Excellent choice! Which, to be fair, was never really a choice either. Your driver is already waiting outside.",
+        "Alone? How could I? I'm always your driver: I'll pick you up with a smile and bring you home safe.",
+        "Always. Your driver picks you up happily and brings you home safely. Every single time.",
       ],
     },
     {
@@ -61,14 +63,30 @@ export const storyConfig = {
         "I knew it. Your tummy has already voted, and the result was unanimous.",
         "I knew it. Your tummy has already voted, and the result was unanimous.",
       ],
-      dodgeLabels: ["Not really...", "Catch me if you can!", "Too slow!", "Okay... maybe a little hungry"],
+      reactLabels: [
+        "Starving! ♡",
+        "Wait... is that my tummy? 🐯",
+        "Okay, it's REALLY loud now 🔊",
+        "Fine, FEED ME! 🍽️",
+      ],
+      dodgeLabels: [
+        "Not really...",
+        "Catch me if you can!",
+        "Too slow!",
+        "Nope, not here!",
+        "Over here! 👋",
+        "You almost had me!",
+        "Hehe, still free!",
+        "Okay okay... maybe a little hungry",
+      ],
     },
   ] satisfies StoryScene[] as StoryScene[],
   finale: {
-    chapter: "The End (of the story)",
-    title: "Congratulations, you survived all three chapters!",
+    chapter: "Next stop",
+    title: "Seatbelt on, my love.",
     message:
-      "Since you were so brave, I'll let you decide everything else. Even the date, if you must. (But please say yes. 🥺)",
-    button: "Okay, let me choose ♡",
+      "Your driver is starting the engine. Smooth road, sweet destination, and I'll let you pick the menu. (Even the date, if you must. But please say yes. 🥺)",
+    button: "Let's go 🚗",
+    vroom: "Vroom vroom~",
   },
 };

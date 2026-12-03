@@ -1,9 +1,11 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Armchair, Flame, Heart, Mountain, PartyPopper, type LucideIcon } from "lucide-react";
 import { siteConfig, type AtmosphereOption } from "@/config/site";
 import Button from "../ui/Button";
+import EmojiBurst from "../ui/EmojiBurst";
 import StepFrame from "../ui/StepFrame";
 
 const ICONS: Record<AtmosphereOption["icon"], LucideIcon> = {
@@ -24,6 +26,9 @@ type Props = {
 
 export default function AtmosphereStep({ value, onChange, onNext, onBack, stepInfo }: Props) {
   const c = siteConfig.copy.atmosphere;
+  const reduce = useReducedMotion();
+  const [burst, setBurst] = useState(0);
+  const picked = siteConfig.atmospheres.find((a) => a.id === value);
   return (
     <StepFrame
       step={stepInfo.step}
@@ -36,11 +41,30 @@ export default function AtmosphereStep({ value, onChange, onNext, onBack, stepIn
           <Button onClick={onNext} disabled={!value}>
             Next →
           </Button>
-          {!value && (
-            <p className="text-sm text-muted" aria-live="polite">
-              {c.empty}
-            </p>
-          )}
+          <div aria-live="polite" className="min-h-[6rem] w-full max-w-md text-center">
+            <AnimatePresence mode="popLayout" initial={false}>
+              {picked ? (
+                <motion.div
+                  key={picked.id}
+                  initial={{ opacity: 0, y: 14, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -8, transition: { duration: 0.15 } }}
+                  transition={{ type: "spring", stiffness: 260, damping: 20 }}
+                  className="rounded-3xl border border-milk/70 bg-paper/90 px-5 py-4 shadow-soft"
+                >
+                  <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-caramel">{c.driverSays}</p>
+                  <p className="mt-1.5 font-display text-xl italic leading-snug text-mocha">
+                    {picked.emoji} {picked.reaction}
+                  </p>
+                </motion.div>
+              ) : (
+                <motion.p key="empty" exit={{ opacity: 0, transition: { duration: 0.1 } }} className="text-sm text-muted">
+                  {c.empty}
+                </motion.p>
+              )}
+            </AnimatePresence>
+            {picked && <p className="mt-2 text-xs text-muted/80">{c.hint}</p>}
+          </div>
         </>
       }
     >
@@ -54,10 +78,13 @@ export default function AtmosphereStep({ value, onChange, onNext, onBack, stepIn
               type="button"
               role="radio"
               aria-checked={selected}
-              onClick={() => onChange(a.id)}
-              initial={{ opacity: 0, x: -14 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.08 + i * 0.07, duration: 0.5 }}
+              onClick={() => {
+                if (!selected) setBurst((n) => n + 1);
+                onChange(a.id);
+              }}
+              initial={reduce ? false : { opacity: 0, x: i % 2 ? 60 : -60, rotate: i % 2 ? 2 : -2 }}
+              animate={{ opacity: 1, x: 0, rotate: 0 }}
+              transition={{ type: "spring", stiffness: 200, damping: 16, delay: 0.25 + i * 0.09 }}
               whileHover={{ x: 4 }}
               whileTap={{ scale: 0.985 }}
               className={`flex min-h-[64px] items-center gap-4 rounded-2xl border px-5 py-3 text-left transition-colors ${
@@ -67,11 +94,18 @@ export default function AtmosphereStep({ value, onChange, onNext, onBack, stepIn
               }`}
             >
               <span
-                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${
+                className={`relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${
                   selected ? "bg-caramel text-cream" : "bg-champagne text-caramel"
                 } transition-colors`}
               >
-                <Icon className="h-5 w-5" strokeWidth={1.6} aria-hidden />
+                <motion.span
+                  animate={selected && !reduce ? { rotate: [0, -18, 18, 0], scale: [1, 1.3, 1] } : { rotate: 0, scale: 1 }}
+                  transition={{ duration: 0.55 }}
+                  className="flex"
+                >
+                  <Icon className="h-5 w-5" strokeWidth={1.6} aria-hidden />
+                </motion.span>
+                {selected && <EmojiBurst emoji={a.emoji} burstKey={burst} />}
               </span>
               <span className="flex-1 font-display text-xl leading-snug">{a.label}</span>
               <span

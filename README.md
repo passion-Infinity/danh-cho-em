@@ -26,6 +26,14 @@ Her answers are saved in `localStorage`; when she returns she lands on her confi
 4. Make a wish: blow out the candles with the button **or** the microphone (optional, falls back gracefully) → flames go out with smoke, confetti + fireworks
 5. "One more thing..." → final message → "With love, always. ♡"
 
+## Secret code, story and "first instinct"
+
+- **Secret code**: the invitation starts locked. Change `access.codes` (and `access.hint`) in `src/config/site.ts`. It's a playful gate, not real security.
+- **Story**: three short chapters in `src/config/story.ts` (stamp, car U-turn, button that dodges / reacts), then a "seatbelt on" drive-off into the real questions.
+- **Driver replies**: every food and mood has a `reaction` line in `site.ts`.
+- **First instinct**: the page tells her she only gets one go, and her answers are locked after sending. Behind the scenes her *first* taps and first "Next" choices are recorded once and never overwritten, and are included in the email next to her final answers. This works per browser: another device or cleared browser data counts as a fresh start.
+- **Host view**: open the site with `?key=<preview.key>` to see email status and an edit button.
+
 ## Run it
 
 ```bash
