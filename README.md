@@ -1,0 +1,102 @@
+# A Little Date for Us ♡
+
+A personal, interactive website that invites someone on a romantic dinner date,
+and quietly turns into a birthday surprise on **16 December 2026**.
+
+Built with Next.js 14 (App Router) · TypeScript · Tailwind CSS · Framer Motion · Lucide.
+
+## The journey
+
+**Before the birthday date → Invitation mode**
+
+1. **Envelope**: a sealed envelope; "Open your invitation ♡" opens it.
+2. **The date**: a calendar-style card for Wednesday 16 December 2026. She can accept it, or open a date picker to choose another day (the original stays marked as "my first idea"; no pressure).
+3. **Food**: 8 cards, pick one or many ("Surprise Me!" is exclusive).
+4. **Atmosphere**: pick one.
+5. **A little extra**: four optional, friendly fields.
+6. **Confirmation**: a personalised summary, and **Save our little date ♡** (downloads a calendar `.ics` file; there is also a "Copy the details" button).
+
+Her answers are saved in `localStorage`; when she returns she lands on her confirmation and can "Change something".
+
+**On / after the birthday date → Birthday mode** (a different, warm "dusk" world)
+
+1. "Today is not just another day..." → "Today is YOUR day! ♡"
+2. The cake with flickering candles, glow, floating particles
+3. The birthday card (message editable in config)
+4. Make a wish: blow out the candles with the button **or** the microphone (optional, falls back gracefully) → flames go out with smoke, confetti + fireworks
+5. "One more thing..." → final message → "With love, always. ♡"
+
+## Run it
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build && npm start
+```
+
+## Edit everything in two files
+
+| File | What's in it |
+| --- | --- |
+| `src/config/site.ts` | Invitation date, **birthday date**, timezone, date-picker limit, preview key, all invitation copy, food list, atmosphere list, calendar event settings |
+| `src/config/birthday.ts` | Every line of the birthday experience, including the card message (each string in `paragraphs` is a paragraph) |
+
+### How the date switching works
+
+- "Today" is computed in `siteConfig.timezone` (`Asia/Ho_Chi_Minh`) with `Intl`, not from the visitor's device timezone, so it flips at midnight in Vietnam wherever she is.
+- `today >= birthdayDate` → birthday mode. Anything earlier → invitation. It is re-evaluated on every load and when the tab regains focus, so it never depends on session state, and later revisits still show the birthday.
+- The birthday code and every birthday message live in a separately lazy-loaded chunk, so nothing birthday-related is downloaded or rendered before the day. The page title and metadata don't hint at it either.
+
+> Honest caveat: this is a front-end-only site, so someone who changes their device clock/timezone, or reads the JS bundle, could see the birthday. For a surprise for one person that is a reasonable trade-off; if you ever need real secrecy, serve the birthday content from a server route that checks the date.
+
+### Testing the birthday before the day
+
+Set a private key in `siteConfig.preview.key`, then open:
+
+```
+https://your-site.vercel.app/?preview=birthday&key=YOUR_KEY
+https://your-site.vercel.app/?preview=invitation&key=YOUR_KEY
+```
+
+Before sending her the link, change the key to something only you know, or set `preview.enabled` to `false`.
+
+To reset your own saved answers while testing: DevTools → Application → Local Storage → delete `a-little-date-for-us:v1` (or bump the key in config).
+
+## Project structure
+
+```
+src/
+  app/                 layout (fonts, metadata) · page · global styles
+  config/              site.ts · birthday.ts          ← edit these
+  lib/                 date.ts · mode.ts · storage.ts · ics.ts · types.ts
+  hooks/               useExperienceMode · useBlowDetector (microphone)
+  components/
+    ExperienceSwitcher.tsx   chooses invitation vs birthday
+    ui/                      Button · StepFrame · FloatingHearts · HeartBurst · Loader
+    invitation/              Envelope · DateStep · Calendar · FoodStep · AtmosphereStep · ExtraStep · Confirmation
+    birthday/                BirthdayExperience · Cake (SVG) · Celebration (confetti + fireworks canvas)
+```
+
+## Design system
+
+Cream `#F1E9DD` · Milk coffee `#D8C4AD` · Mocha `#514034` · Caramel `#A77B55` · Champagne `#E9D6BD` · Muted `#8C7968`.
+Headings: Cormorant Garamond. Body: Manrope. Colours/fonts are defined in `tailwind.config.ts`.
+
+## Accessibility & performance
+
+- Respects `prefers-reduced-motion` (ambient particles and canvas show are disabled; transitions shortened).
+- Semantic buttons, `aria-pressed` / `role="radio"` states, live regions, visible focus rings, 44px+ touch targets.
+- The confetti/fireworks canvas only runs while particles exist (DPR capped at 2, particle cap 520).
+- Failures are handled softly: blocked `localStorage`, denied microphone, and unavailable clipboard each show a friendly message instead of breaking.
+
+## Deploy to Vercel
+
+1. Push this repository to GitHub.
+2. Go to <https://vercel.com/new>, **Import** the repository.
+3. Framework preset is detected as **Next.js**. Leave the build settings as they are (`npm run build`).
+4. Click **Deploy**. Every push to the main branch redeploys automatically.
+5. Optional: add a custom domain under *Project → Settings → Domains*.
+
+Or with the CLI: `npm i -g vercel && vercel --prod`.
+
+No environment variables are needed. Answers are stored in the visitor's browser (`localStorage`). To receive her answers on your side, add an API route / form service later and call it from `submit()` in `src/components/invitation/InvitationExperience.tsx`.
