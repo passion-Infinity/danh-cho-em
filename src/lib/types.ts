@@ -11,6 +11,8 @@ export type SavedInvitation = {
   requests: string;
   message: string;
   savedAt: string;
+  /** Set once the answers have been emailed successfully. */
+  notified?: boolean;
 };
 
-export type DraftAnswers = Omit<SavedInvitation, "savedAt">;
+export type DraftAnswers = Omit<SavedInvitation, "savedAt" | "notified">;

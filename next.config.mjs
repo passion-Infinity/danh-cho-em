@@ -11,6 +11,7 @@ const nextConfig = {
   images: { unoptimized: true },
   // GitHub project pages live under /<repo>/
   basePath: isPages ? `/${repo}` : "",
+  env: { NEXT_PUBLIC_BASE_PATH: isPages ? `/${repo}` : "" },
   assetPrefix: isPages ? `/${repo}/` : undefined,
 };
 

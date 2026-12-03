@@ -2,17 +2,25 @@
 
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { CalendarHeart, ClipboardCopy, Heart, Pencil } from "lucide-react";
+import { CalendarHeart, Check, ClipboardCopy, Heart, Pencil } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { formatLong } from "@/lib/date";
 import { downloadICS, summaryText } from "@/lib/ics";
 import type { SavedInvitation } from "@/lib/types";
 import Button from "../ui/Button";
+import Countdown from "../ui/Countdown";
 import HeartBurst from "../ui/HeartBurst";
+import Memories from "../ui/Memories";
 
-type Props = { data: SavedInvitation; storageFailed: boolean; onEdit: () => void };
+type Props = {
+  data: SavedInvitation;
+  storageFailed: boolean;
+  sendStatus: "idle" | "sending" | "sent" | "failed";
+  onRetry: () => void;
+  onEdit: () => void;
+};
 
-export default function Confirmation({ data, storageFailed, onEdit }: Props) {
+export default function Confirmation({ data, storageFailed, sendStatus, onRetry, onEdit }: Props) {
   const c = siteConfig.copy.confirmation;
   const reduce = useReducedMotion();
   const [note, setNote] = useState("");
@@ -119,7 +127,48 @@ export default function Confirmation({ data, storageFailed, onEdit }: Props) {
         )}
       </motion.dl>
 
-      <p className="mt-9 max-w-md font-display text-2xl italic leading-snug text-mocha">{c.closing}</p>
+      <p
+        className="mt-5 min-h-[1.5rem] text-sm text-caramel"
+        role="status"
+        aria-live="polite"
+      >
+        {sendStatus === "sending" && c.sending}
+        {sendStatus === "sent" && c.sent}
+        {sendStatus === "failed" && (
+          <span className="text-muted">
+            {c.sendFailed}{" "}
+            <button type="button" onClick={onRetry} className="font-medium text-caramel underline underline-offset-4">
+              {c.retry}
+            </button>
+          </span>
+        )}
+      </p>
+
+      <Countdown date={data.date} />
+
+      <div className="card-surface mt-9 w-full px-6 py-6 text-left">
+        <p className="font-display text-xl italic text-caramel">{c.todoTitle}</p>
+        <ul className="mt-3 space-y-2.5">
+          {c.todo.map((t, i) => (
+            <motion.li
+              key={t}
+              initial={{ opacity: 0, x: -8 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 1 + i * 0.35 }}
+              className="flex items-start gap-3 text-[15px] leading-snug"
+            >
+              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-caramel text-cream">
+                <Check className="h-3 w-3" strokeWidth={3} aria-hidden />
+              </span>
+              {t}
+            </motion.li>
+          ))}
+        </ul>
+      </div>
+
+      <Memories />
+
+      <p className="mt-10 max-w-md font-display text-2xl italic leading-snug text-mocha">{c.closing}</p>
 
       <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row">
         <Button onClick={save}>

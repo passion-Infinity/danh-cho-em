@@ -53,6 +53,21 @@ export const siteConfig = {
   /** localStorage key for her saved answers. Bump the version to reset. */
   storageKey: "a-little-date-for-us:v1",
 
+  /**
+   * Her answers are emailed to you through FormSubmit (free, no backend needed).
+   * The FIRST submission triggers an activation email to this address: click
+   * the link in it once, and every later answer arrives in your inbox.
+   * Tip: after activating, FormSubmit gives you a private random alias; paste it
+   * into `endpointId` to keep your real address out of the public code.
+   */
+  notify: {
+    enabled: true,
+    email: "nguyenlamcongdanh02052000@gmail.com",
+    /** Optional: the random alias FormSubmit gives you after activation. */
+    endpointId: "",
+    subject: "She replied! ♡ A little date for us",
+  },
+
   /** Used as the title of the downloadable calendar event. */
   calendar: {
     eventTitle: "Our little date ♡",
@@ -73,6 +88,7 @@ export const siteConfig = {
       headline: "Shall we have a date?",
       message:
         "I'd love to spend this evening with you. Just us, good food, and beautiful moments.",
+      note: "I picked this day because I couldn't wait any longer, but you have the final say.",
       yes: "Yes! It's a date ♡",
       other: "I have another date in mind...",
       yesConfirmed: "Wonderful. It's a date.",
@@ -83,13 +99,14 @@ export const siteConfig = {
     },
     food: {
       headline: "Let's make your tummy happy!",
-      sub: "One very important question... what are you craving?",
+      sub: "One very important question... what are you craving? I'll handle the rest.",
       hint: "Pick as many as you like.",
+      wish: "Your wish is my plan. I'll take care of the rest.",
       empty: "Choose at least one little craving to continue.",
     },
     atmosphere: {
       headline: "What kind of evening are you dreaming of?",
-      sub: "Pick the one that feels most like you tonight.",
+      sub: "Leave the planning to me. I just want to know what feels like you.",
       empty: "Choose the mood you like most.",
     },
     extra: {
@@ -120,6 +137,17 @@ export const siteConfig = {
       headline: "Well, looks like we have a date!",
       closing:
         "I can't promise the perfect evening, but I can promise that I'll do my best to make it special.",
+      countdown: "A little countdown until our little adventure...",
+      todoTitle: "Now it's my turn. On my list:",
+      todo: [
+        "Finding the perfect table, just how you like it",
+        "Planning everything, so you only have to show up",
+        "Making sure you smile the whole evening",
+      ],
+      sending: "Sending your answers to me...",
+      sent: "Got them! I've read every word ♡",
+      sendFailed: "Hmm, your answers didn't reach me just now.",
+      retry: "Try sending again",
       save: "Save our little date ♡",
       saved: "Saved! Check your downloads.",
       copy: "Copy the details",
@@ -130,6 +158,15 @@ export const siteConfig = {
     },
     loading: "Just a moment...",
   },
+
+  /**
+   * Optional "Our Little Memories" polaroids on the confirmation page.
+   * Put photos in /public/memories and list them here, e.g.
+   *   { src: "/memories/01.jpg", caption: "our first trip" }
+   * Leave the list empty to hide the section.
+   */
+  memories: [] as { src: string; caption: string }[],
+  memoriesTitle: "Our little memories",
 
   foods: [
     { id: "seafood", label: "Seafood", emoji: "🦐", blurb: "Fresh seafood and a little seaside mood." },

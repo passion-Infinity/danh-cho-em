@@ -30,6 +30,7 @@ export function loadInvitation(): SavedInvitation | null {
       requests: str(data.requests),
       message: str(data.message, 2000),
       savedAt: str(data.savedAt, 40),
+      notified: data.notified === true,
     };
   } catch {
     return null;

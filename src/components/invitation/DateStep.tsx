@@ -78,7 +78,11 @@ export default function DateStep({ today, date, choice, onChange, onNext, stepIn
           {date ? `Selected: ${formatLong(date)}` : ""}
         </p>
 
-        <div className="mt-8 flex w-full flex-col gap-3 sm:flex-row sm:justify-center">
+        <p className="mt-5 max-w-xs text-center font-display text-lg italic leading-snug text-caramel">
+          {c.note}
+        </p>
+
+        <div className="mt-6 flex w-full flex-col gap-3 sm:flex-row sm:justify-center">
           <Button
             onClick={chooseSuggested}
             variant={confirmedSuggested ? "primary" : "soft"}

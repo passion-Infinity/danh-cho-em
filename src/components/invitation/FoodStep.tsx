@@ -38,9 +38,20 @@ export default function FoodStep({ value, onChange, onNext, onBack, stepInfo }: 
           <Button onClick={onNext} disabled={!ready}>
             Next →
           </Button>
-          <p className="text-sm text-muted" aria-live="polite">
-            {ready ? c.hint : c.empty}
-          </p>
+          <div aria-live="polite" className="min-h-[3.5rem] text-center">
+            {ready ? (
+              <motion.p
+                key="wish"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="font-display text-xl italic text-caramel"
+              >
+                {c.wish}
+              </motion.p>
+            ) : (
+              <p className="text-sm text-muted">{c.empty}</p>
+            )}
+          </div>
         </>
       }
     >

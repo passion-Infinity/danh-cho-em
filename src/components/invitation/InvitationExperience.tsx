@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import { siteConfig } from "@/config/site";
 import { todayInTimezone, type ISODate } from "@/lib/date";
+import { sendAnswers } from "@/lib/notify";
 import { loadInvitation, saveInvitation } from "@/lib/storage";
 import type { SavedInvitation } from "@/lib/types";
 import FloatingHearts from "../ui/FloatingHearts";
@@ -29,12 +30,14 @@ export default function InvitationExperience() {
   const [submitting, setSubmitting] = useState(false);
   const [saved, setSaved] = useState<SavedInvitation | null>(null);
   const [storageFailed, setStorageFailed] = useState(false);
+  const [sendStatus, setSendStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
 
   // Returning visitor: jump straight to her confirmation.
   useEffect(() => {
     const existing = loadInvitation();
     if (!existing) return;
     setSaved(existing);
+    setSendStatus(existing.notified ? "sent" : "failed");
     setDate(existing.date);
     setChoice(existing.dateChoice);
     setFoods(existing.foods);
@@ -55,27 +58,38 @@ export default function InvitationExperience() {
 
   const stepInfo = (s: Stage) => ({ step: STEP_ORDER.indexOf(s) + 1, total: TOTAL });
 
+  const deliver = useCallback(async (payload: SavedInvitation) => {
+    setSendStatus("sending");
+    const ok = await sendAnswers(payload);
+    setSendStatus(ok ? "sent" : "failed");
+    if (ok) {
+      const updated = { ...payload, notified: true };
+      saveInvitation(updated);
+      setSaved(updated);
+    }
+  }, []);
+
   const submit = () => {
     if (!choice || !foods.length || !atmosphere) return;
     setSubmitting(true);
+    const payload: SavedInvitation = {
+      date,
+      dateChoice: choice,
+      foods,
+      atmosphere,
+      place: extra.place.trim(),
+      time: extra.time.trim(),
+      requests: extra.requests.trim(),
+      message: extra.message.trim(),
+      savedAt: new Date().toISOString(),
+    };
+    setStorageFailed(!saveInvitation(payload));
+    setSaved(payload);
     // A short, deliberate beat so it feels like something is being sent.
     window.setTimeout(() => {
-      const payload: SavedInvitation = {
-        date,
-        dateChoice: choice,
-        foods,
-        atmosphere,
-        ...extra,
-        place: extra.place.trim(),
-        time: extra.time.trim(),
-        requests: extra.requests.trim(),
-        message: extra.message.trim(),
-        savedAt: new Date().toISOString(),
-      };
-      setStorageFailed(!saveInvitation(payload));
-      setSaved(payload);
       setSubmitting(false);
       go("confirmation");
+      void deliver(payload);
     }, 900);
   };
 
@@ -134,6 +148,8 @@ export default function InvitationExperience() {
             key="confirmation"
             data={saved}
             storageFailed={storageFailed}
+            sendStatus={sendStatus}
+            onRetry={() => saved && void deliver(saved)}
             onEdit={() => go("date")}
           />
         )}
