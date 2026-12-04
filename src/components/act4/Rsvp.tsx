@@ -7,6 +7,7 @@ import { copy } from "@/config/copy";
 import { todayInTimezone, formatLong, type ISODate } from "@/lib/date";
 import Button from "@/components/ui/Button";
 import Stage, { Eyebrow, Title } from "@/components/ui/Stage";
+import ChibiCouple from "@/components/ui/Chibi";
 import Calendar from "./Calendar";
 
 export type RsvpResult = { dodges: number; firstReach?: "no" | "maybe"; date: ISODate; dateChoice: "suggested" | "custom" };
@@ -72,8 +73,25 @@ export default function Rsvp({ onAccept, onDodge }: { onAccept: (r: RsvpResult) 
         </motion.div>
       ) : (
         <>
-          <div className="relative mt-8 h-[19rem] w-full" data-testid="rsvp-arena">
+          <ChibiCouple className="mt-5 w-48" him={cornered ? "happy" : dodges >= 2 ? "plead" : "happy"} her={dodges >= 2 ? "wink" : "happy"} />
+          <p className="mt-1 min-h-[2.75rem] max-w-xs text-sm text-gold-300" role="status" aria-live="polite">
+            <AnimatePresence mode="wait">
+              <motion.span key={cornered ? "c" : line} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="block">
+                {cornered ? c.cornered : line}
+              </motion.span>
+            </AnimatePresence>
+          </p>
+          <div className="relative mt-1 h-[19rem] w-full" data-testid="rsvp-arena">
             <div className="absolute inset-x-0 top-0 flex h-[48%] items-center justify-center">
+              <span
+                aria-hidden
+                className="pointer-events-none absolute rounded-full"
+                style={{
+                  width: 220 + dodges * 24,
+                  height: 120 + dodges * 16,
+                  background: `radial-gradient(closest-side, rgba(233,194,127,${Math.min(0.6, 0.22 + dodges * 0.06)}), rgba(233,194,127,0))`,
+                }}
+              />
               <motion.button
                 type="button"
                 data-testid="yes"
@@ -81,7 +99,6 @@ export default function Rsvp({ onAccept, onDodge }: { onAccept: (r: RsvpResult) 
                 animate={{ scale: grow }}
                 transition={{ type: "spring", stiffness: 260, damping: 14 }}
                 whileTap={{ scale: grow * 0.96 }}
-                style={{ boxShadow: `0 0 ${20 + dodges * 12}px ${2 + dodges * 3}px rgba(233,194,127,${Math.min(0.75, 0.3 + dodges * 0.07)})` }}
                 className="min-h-[52px] rounded-full bg-gradient-to-b from-gold-300 to-gold-500 px-8 text-[16px] font-bold text-night-900"
               >
                 {c.yes}
@@ -108,13 +125,7 @@ export default function Rsvp({ onAccept, onDodge }: { onAccept: (r: RsvpResult) 
                 </motion.button>
               ))}
           </div>
-          <p className="mt-2 min-h-[3rem] max-w-xs text-sm text-gold-300" role="status" aria-live="polite">
-            <AnimatePresence mode="wait">
-              <motion.span key={cornered ? "c" : line} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="block">
-                {cornered ? c.cornered : line}
-              </motion.span>
-            </AnimatePresence>
-          </p>
+
           <button type="button" onClick={() => setBusy(true)} className="mt-2 text-xs text-muted underline underline-offset-4">
             {c.busy}
           </button>

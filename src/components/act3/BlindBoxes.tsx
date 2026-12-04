@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { siteConfig } from "@/config/site";
 import { copy } from "@/config/copy";
+import { music } from "@/lib/music";
 import Button from "@/components/ui/Button";
 import Celebration from "@/components/ui/Celebration";
 import Stage, { Eyebrow, Title } from "@/components/ui/Stage";
@@ -38,6 +39,7 @@ export default function BlindBoxes({
       () => {
         setShaking(null);
         setBurst((b) => b + 1);
+        music.sparkle();
         onOpen(i);
       },
       reduce ? 50 : 700,

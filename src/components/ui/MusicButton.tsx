@@ -2,17 +2,32 @@
 
 import { useMusic } from "@/hooks/useMusic";
 import { copy } from "@/config/copy";
+import { SkipForward } from "lucide-react";
 
 /** Round "vinyl" button with animated equaliser bars while music plays. */
 export default function MusicButton() {
-  const { playing, toggle } = useMusic();
+  const { playing, title, toggle, music } = useMusic();
   return (
+    <div className="fixed right-4 top-4 z-40 flex items-center gap-2">
+      {playing && (
+        <>
+          <span className="hidden max-w-[9rem] truncate rounded-full bg-paper/70 px-3 py-1 text-[11px] text-muted backdrop-blur sm:block">{title}</span>
+          <button
+            type="button"
+            onClick={() => music.next()}
+            aria-label="Bài tiếp theo"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-milk/50 bg-paper/70 text-gold-300 backdrop-blur active:scale-95"
+          >
+            <SkipForward className="h-4 w-4" aria-hidden />
+          </button>
+        </>
+      )}
     <button
       type="button"
       onClick={toggle}
       aria-pressed={playing}
       aria-label={playing ? copy.teaser.music.on : copy.teaser.music.off}
-      className="fixed right-4 top-4 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-milk/50 bg-paper/70 shadow-soft backdrop-blur-md transition active:scale-95"
+      className="relative flex h-12 w-12 items-center justify-center rounded-full border border-milk/50 bg-paper/70 shadow-soft backdrop-blur-md transition active:scale-95"
     >
       <span
         aria-hidden
@@ -29,5 +44,6 @@ export default function MusicButton() {
         ))}
       </span>
     </button>
+    </div>
   );
 }

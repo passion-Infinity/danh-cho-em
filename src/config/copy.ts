@@ -41,12 +41,24 @@ export const copy = {
     blowMicOn: "Đang nghe hơi thở của em…",
     blowMicOff: "Mic không dùng được, lướt tay là được rồi",
     blowTap: "Hoặc chạm vào đây",
-    outTitle: "Chúc mừng sinh nhật em!",
-    message: [
-      "Cảm ơn bé iu đã sinh ra, đã lớn lên, và đã ghé vào cuộc đời anh.",
-      "Tuổi mới của em bắt đầu từ hôm nay. Anh chỉ xin một chỗ ngồi cạnh em trên mọi chuyến đi.",
-      "Điều ước ban nãy, anh xin góp sức biến thành thật. Còn bây giờ, mời bé iu xem vài món quà nhỏ.",
-    ],
+    outTitle: { before: "Chúc mừng sinh nhật em… hơi sớm một chút!", today: "Chúc mừng sinh nhật em!", after: "Chúc mừng sinh nhật em, dù anh tới trễ!" },
+    message: {
+      before: [
+        "Cảm ơn bé iu đã sinh ra, đã lớn lên, và đã ghé vào cuộc đời anh.",
+        "Chưa tới ngày thật nên đây chỉ là buổi tổng duyệt. Anh xin giữ chỗ cạnh em từ bây giờ, và cả trong năm tuổi mới.",
+        "Điều ước ban nãy, anh xin góp sức biến thành thật. Còn bây giờ, mời bé iu xem vài món quà nhỏ.",
+      ],
+      today: [
+        "Cảm ơn bé iu đã sinh ra, đã lớn lên, và đã ghé vào cuộc đời anh.",
+        "Tuổi mới của em bắt đầu từ hôm nay. Anh chỉ xin một chỗ ngồi cạnh em trên mọi chuyến đi.",
+        "Điều ước ban nãy, anh xin góp sức biến thành thật. Còn bây giờ, mời bé iu xem vài món quà nhỏ.",
+      ],
+      after: [
+        "Cảm ơn bé iu đã sinh ra, đã lớn lên, và đã ghé vào cuộc đời anh.",
+        "Tuổi mới của em đã chạy rồi, nhưng lời chúc của anh vẫn còn hạn sử dụng.",
+        "Điều ước ban nãy, anh xin góp sức biến thành thật. Còn bây giờ, mời bé iu xem vài món quà nhỏ.",
+      ],
+    },
     next: "Xem quà nhỏ",
   },
   memories: {
@@ -62,7 +74,7 @@ export const copy = {
     sub: "Mỗi hộp là một đặc quyền sinh nhật. Dùng thoải mái, hết hạn… không bao giờ.",
     tap: "Chạm để mở",
     left: (n: number) => `Còn ${n} hộp chưa mở`,
-    done: "Cả ba đặc quyền đều có giá trị trong cả ngày hôm nay. Anh xin ký tên bảo lãnh.",
+    done: "Ba đặc quyền này có hiệu lực suốt ngày sinh nhật và cả năm tuổi mới. Anh xin ký tên bảo lãnh.",
     next: "Còn một điều bí mật nữa",
   },
   scratch: {
@@ -104,6 +116,9 @@ export const copy = {
     food: "Em đang thèm gì?",
     foodHint: "Chọn tối đa 3",
     mood: "Không khí em muốn",
+    gift: "Em thích được anh tặng gì?",
+    giftHint: "Chọn thoải mái. Anh ghi vào sổ, không hỏi lại.",
+    giftNote: "Hoặc em tự ghi một món…",
     note: "Muốn nhắn anh điều gì không?",
     notePlaceholder: "Dị ứng, bài hát, điều ước… gì cũng được, anh sẽ đọc từng chữ.",
     send: "Chốt kèo",

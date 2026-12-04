@@ -13,7 +13,7 @@ function Face({ k }: { k: Keepsake }) {
       <div className="relative flex-1 overflow-hidden rounded-sm bg-gradient-to-br from-[#e9c27f] via-[#d98e7a] to-[#6a4c8c]">
         {k.src ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={k.src} alt={k.caption} className="h-full w-full object-cover" draggable={false} />
+          <img src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${k.src}`} alt={k.caption} className="h-full w-full object-cover object-[50%_30%]" draggable={false} />
         ) : (
           <span className="absolute inset-0 flex items-center justify-center text-6xl" aria-hidden>{k.emoji}</span>
         )}

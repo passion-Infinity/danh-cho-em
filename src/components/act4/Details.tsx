@@ -7,7 +7,7 @@ import { copy } from "@/config/copy";
 import Button from "@/components/ui/Button";
 import Stage, { Eyebrow, Title } from "@/components/ui/Stage";
 
-export type DetailsResult = { foods: string[]; mood: string; note: string };
+export type DetailsResult = { foods: string[]; mood: string; gifts: string[]; giftNote: string; note: string };
 
 function Chip({ on, children, onClick }: { on: boolean; children: React.ReactNode; onClick: () => void }) {
   return (
@@ -27,6 +27,8 @@ function Chip({ on, children, onClick }: { on: boolean; children: React.ReactNod
 export default function Details({ onSubmit }: { onSubmit: (r: DetailsResult) => void }) {
   const [foods, setFoods] = useState<string[]>([]);
   const [mood, setMood] = useState("");
+  const [gifts, setGifts] = useState<string[]>([]);
+  const [giftNote, setGiftNote] = useState("");
   const [note, setNote] = useState("");
   const [sending, setSending] = useState(false);
   const [i, setI] = useState(0);
@@ -35,7 +37,7 @@ export default function Details({ onSubmit }: { onSubmit: (r: DetailsResult) => 
   useEffect(() => {
     if (!sending) return;
     if (i >= copy.processing.length - 1) {
-      const t = window.setTimeout(() => onSubmit({ foods, mood, note }), 700);
+      const t = window.setTimeout(() => onSubmit({ foods, mood, gifts, giftNote, note }), 700);
       return () => clearTimeout(t);
     }
     const t = window.setTimeout(() => setI((n) => n + 1), 850);
@@ -85,6 +87,19 @@ export default function Details({ onSubmit }: { onSubmit: (r: DetailsResult) => 
               </Chip>
             ))}
           </div>
+        </fieldset>
+        <fieldset>
+          <legend className="mb-1 font-display text-lg text-mocha">{d.gift}</legend>
+          <p className="mb-3 text-xs text-muted">{d.giftHint}</p>
+          <div className="flex flex-wrap gap-2">
+            {siteConfig.gifts.map((g) => (
+              <Chip key={g.id} on={gifts.includes(g.id)} onClick={() => setGifts((a) => (a.includes(g.id) ? a.filter((x) => x !== g.id) : a.length >= 4 ? a : [...a, g.id]))}>
+                {g.emoji} {g.label}
+              </Chip>
+            ))}
+          </div>
+          <label htmlFor="giftNote" className="sr-only">{d.giftNote}</label>
+          <input id="giftNote" value={giftNote} onChange={(e) => setGiftNote(e.target.value)} placeholder={d.giftNote} className="field mt-3" />
         </fieldset>
         <div>
           <label htmlFor="note" className="mb-2 block font-display text-lg text-mocha">{d.note}</label>

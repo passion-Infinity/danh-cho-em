@@ -2,21 +2,15 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { siteConfig } from "@/config/site";
 import { copy } from "@/config/copy";
-import { todayInTimezone, parseISO } from "@/lib/date";
+import { birthdayPhase } from "@/lib/phase";
 import { useMusic } from "@/hooks/useMusic";
 import Stage from "@/components/ui/Stage";
 import IgniteHold from "./IgniteHold";
 
 function dayLine(): string {
-  const today = todayInTimezone(siteConfig.timezone);
-  const a = parseISO(today);
-  const b = parseISO(siteConfig.inviteDate);
-  const diff = Math.round((Date.UTC(b.y, b.m - 1, b.d) - Date.UTC(a.y, a.m - 1, a.d)) / 86400000);
-  if (diff > 0) return copy.teaser.before(diff);
-  if (diff === 0) return copy.teaser.today;
-  return copy.teaser.after;
+  const { phase, days } = birthdayPhase();
+  return phase === "before" ? copy.teaser.before(days) : phase === "today" ? copy.teaser.today : copy.teaser.after;
 }
 
 export default function Teaser({ onIgnite }: { onIgnite: () => void }) {

@@ -24,6 +24,7 @@ export async function sendAnswers(j: Journey): Promise<boolean> {
     "Thẻ cào mở lúc": j.scratchedAt ?? "-",
     "Món em thèm": j.foods.length ? j.foods.map(food).join(", ") : "-",
     "Không khí": j.mood ? mood(j.mood) : "-",
+    "Em muốn được tặng": [j.gifts.map((g) => siteConfig.gifts.find((x) => x.id === g)?.label ?? g).join(", "), j.giftNote].filter(Boolean).join(" — ") || "-",
     "Lời nhắn": j.note || "-",
     "Bắt đầu chơi lúc": j.startedAt ?? "-",
   });

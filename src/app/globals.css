@@ -69,3 +69,13 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+.chibi-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: chibi-blink 4.2s infinite;
+}
+@keyframes chibi-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.1); }
+}

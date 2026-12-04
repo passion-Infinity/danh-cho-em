@@ -5,6 +5,7 @@ import { AnimatePresence } from "framer-motion";
 import { siteConfig } from "@/config/site";
 import { isUnlocked, loadJourney, markUnlocked, saveJourney, type Journey as J, type Stage } from "@/lib/journey";
 import { sendAnswers } from "@/lib/notify";
+import { music } from "@/lib/music";
 import Ambience from "@/components/ui/Ambience";
 import MusicButton from "@/components/ui/MusicButton";
 import LockScreen from "@/components/act1/LockScreen";
@@ -57,6 +58,16 @@ export default function Journey() {
     setHost(siteConfig.preview.enabled && !!key && key === siteConfig.preview.key);
   }, []);
 
+  // music starts on her first touch anywhere (browsers forbid sound before a gesture)
+  useEffect(() => {
+    const kick = () => {
+      if (ref.current?.stage !== "lock") void music.start();
+      window.removeEventListener("pointerdown", kick);
+    };
+    window.addEventListener("pointerdown", kick);
+    return () => window.removeEventListener("pointerdown", kick);
+  }, []);
+
   const go = (stage: Stage) => update((d) => void (d.stage = stage));
 
   // silent, patient email delivery (retries while the pass is open)
@@ -97,6 +108,7 @@ export default function Journey() {
           key="lock"
           onUnlock={() => {
             markUnlocked();
+            void music.start();
             go("teaser");
           }}
         />
@@ -190,6 +202,8 @@ export default function Journey() {
             update((d) => {
               d.foods = r.foods;
               d.mood = r.mood;
+              d.gifts = r.gifts;
+              d.giftNote = r.giftNote;
               d.note = r.note;
               d.savedAt = new Date().toISOString();
               d.stage = "pass";

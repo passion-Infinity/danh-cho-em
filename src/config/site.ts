@@ -58,33 +58,48 @@ export const siteConfig = {
   storageKey: "a-little-date-for-us:v2",
 
   /**
-   * Nhạc: mặc định là nhạc hộp tổng hợp ngay trong trình duyệt (không cần file).
-   * Muốn dùng bài của riêng mình: bỏ file mp3 vào /public/music rồi điền đường dẫn.
+   * Nhạc: mặc định là nhạc hộp tự tạo trong trình duyệt (Für Elise, Canon, Greensleeves, Happy Birthday).
+   * Muốn dùng bài yêu thích: bỏ mp3 vào /public/music rồi thêm {title, src:"/music/ten.mp3"} vào tracks (phát lần lượt).
    */
-  music: { ambientSrc: "", festiveSrc: "" },
+  music: { tracks: [] as { title: string; src: string }[] },
 
   /** Số lần "trốn" tối đa của nút Từ chối trước khi chỉ còn một lựa chọn. */
   maxDodges: 7,
 
   /** ✎ Những tấm polaroid / thẻ kỷ niệm (4–6 tấm là đẹp). */
   keepsakes: [
-    { id: "k1", emoji: "🌙", caption: "Lần đầu mình nói chuyện đến khuya", back: "Hôm đó anh đã biết: người này anh muốn nghe thêm cả đời." },
-    { id: "k2", emoji: "🍜", caption: "Bữa ăn không cần chọn nhà hàng", back: "Ngồi đâu cũng ngon, miễn là em ngồi đối diện." },
-    { id: "k3", emoji: "🚗", caption: "Những chuyến anh làm tài xế", back: "Đón bé iu đi vui vẻ, đưa bé iu về bình an. Chức vụ này anh không nhường ai." },
-    { id: "k4", emoji: "✨", caption: "Em lúc cười", back: "Cái này không chụp lại được. Anh nhớ bằng tim." },
+    { id: "k1", src: "/memories/01.jpg", emoji: "👌", caption: "Mọi thứ về em đều OK", back: "Em giơ tay “OK” trước ống kính. Anh đồng ý: không có gì về em là không OK." },
+    { id: "k2", src: "/memories/02.jpg", emoji: "📚", caption: "Hiệu sách là hạnh phúc của em", back: "Em chọn sách, anh chọn đứng cạnh em. Phân công hoàn hảo." },
+    { id: "k3", src: "/memories/03.jpg", emoji: "🤝", caption: "Nắm tay đi cùng nhau", back: "Anh nhìn em, em nhìn đâu đó. Không sao, tay vẫn nắm chặt." },
+    { id: "k4", src: "/memories/04.jpg", emoji: "💙", caption: "Một trái tim, một ngón cái", back: "Em làm trái tim, anh giơ ngón cái. Chia việc rõ ràng, hợp tác ăn ý." },
+    { id: "k5", src: "/memories/05.jpg", emoji: "✨", caption: "Đêm lấp lánh", back: "Cả thành phố sáng đèn, vậy mà anh chỉ nhìn đúng một chỗ." },
   ] satisfies Keepsake[],
 
   /** ✎ Kho đặc quyền sinh nhật. Mỗi hộp quà nhận ngẫu nhiên 1, rồi nhớ luôn. */
   privileges: [
-    { id: "veto", emoji: "👑", title: "Quyền phủ quyết", text: "Hôm nay em nói không với bất kỳ ý kiến nào của anh. Anh chỉ được gật." },
-    { id: "driver", emoji: "🚗", title: "Tài xế riêng 24h", text: "Đón đưa tận cửa, mở cửa xe, và không được than xa." },
-    { id: "photo", emoji: "📸", title: "Nhiếp ảnh gia không lương", text: "Anh chụp cho đến khi em ưng. Không giới hạn số ảnh, không được nhăn mặt." },
-    { id: "song", emoji: "🎵", title: "Điểm bài", text: "Em chọn một bài, anh phải nghe hết với vẻ mặt đầy xúc động." },
-    { id: "dessert", emoji: "🍰", title: "Phần tráng miệng thứ hai", text: "Không ai được hỏi 'ăn thêm nữa à?' Đặc biệt là anh." },
-    { id: "hug", emoji: "🤗", title: "Ôm không cần lý do", text: "Dùng lúc nào cũng được, hiệu lực trong cả năm tuổi mới." },
-    { id: "late", emoji: "⏰", title: "Quyền đến muộn 15 phút", text: "Chỉ hôm nay thôi. Anh sẽ kiên nhẫn đứng đợi và không nhắn tin giục." },
-    { id: "wish", emoji: "🌠", title: "Một điều ước nhỏ", text: "Trong khả năng của anh. Với em thì khả năng của anh tự động nở ra." },
+    { id: "veto", emoji: "👑", title: "Phiếu phủ quyết", text: "Trong ngày sinh nhật, em nói “không” với mọi ý kiến của anh. Anh chỉ được gật." },
+    { id: "date2", emoji: "🎟️", title: "Phiếu hẹn thứ hai", text: "Một buổi hẹn nữa: em chọn nơi, chọn giờ, chọn cả món. Anh chỉ phụ trách xách túi và khen em." },
+    { id: "song", emoji: "🎵", title: "Bài hát của riêng em", text: "Em chọn một bài, anh nghe hết với vẻ mặt xúc động. Có thể kèm hát nhép nếu em yêu cầu." },
+    { id: "photo", emoji: "📸", title: "Nhiếp ảnh gia không lương", text: "Anh chụp đến khi em ưng. Không giới hạn số ảnh, cấm nhăn mặt." },
+    { id: "empty", emoji: "🎁", title: "Chiếc hộp trống", text: "Hộp này trống thật. Vì món quà hay nhất đang đứng chờ em trước cửa đó." },
+    { id: "dessert", emoji: "🍰", title: "Phần tráng miệng thứ hai", text: "Không ai được hỏi “ăn thêm nữa à?”. Đặc biệt là anh." },
+    { id: "hug", emoji: "🤗", title: "Ôm không cần lý do", text: "Dùng lúc nào cũng được. Hiệu lực suốt năm tuổi mới." },
+    { id: "letter", emoji: "💌", title: "Lời nhắn niêm phong", text: "Đọc khi em cần được dỗ: “Em giỏi lắm. Em xinh lắm. Anh tự hào về em lắm.” Anh ký tên bảo lãnh." },
+    { id: "osin", emoji: "🧺", title: "Anh làm osin một ngày", text: "Rửa chén, xách đồ, tìm chỗ gửi xe, và tuyệt đối không cằn nhằn." },
+    { id: "wish", emoji: "🌠", title: "Một điều ước nhỏ", text: "Trong khả năng của anh. Mà với em thì khả năng của anh tự động nở ra." },
   ] satisfies Privilege[],
+
+  /** Gợi ý quà để em chọn (hoặc tự ghi thêm). */
+  gifts: [
+    { id: "flowers", label: "Hoa", emoji: "💐" },
+    { id: "book", label: "Sách", emoji: "📚" },
+    { id: "jewelry", label: "Trang sức nhỏ", emoji: "💍" },
+    { id: "handmade", label: "Đồ tự làm", emoji: "🧶" },
+    { id: "trip", label: "Một chuyến đi", emoji: "🧳" },
+    { id: "beauty", label: "Mỹ phẩm / thơm thơm", emoji: "🌸" },
+    { id: "experience", label: "Trải nghiệm hai đứa", emoji: "🎟️" },
+    { id: "surprise", label: "Anh cứ bất ngờ đi", emoji: "🎁" },
+  ] satisfies FoodOption[],
 
   /** Chọn thêm sau khi em đồng ý — quán là bí mật của anh, em chỉ chọn gu. */
   foods: [

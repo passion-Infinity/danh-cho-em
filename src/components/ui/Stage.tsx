@@ -21,7 +21,7 @@ export default function Stage({
       animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
       exit={{ opacity: 0, y: reduce ? 0 : -14, filter: reduce ? "none" : "blur(8px)" }}
       transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-      className={`relative z-10 mx-auto flex min-h-[100dvh] w-full max-w-md flex-col items-center justify-center px-5 py-16 text-center ${className}`}
+      className={`relative z-10 mx-auto flex min-h-[100dvh] w-full max-w-md flex-col items-center justify-center px-5 pb-16 pt-24 text-center ${className}`}
     >
       {children}
     </motion.section>

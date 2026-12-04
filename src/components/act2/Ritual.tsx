@@ -6,6 +6,7 @@ import { Mic } from "lucide-react";
 import { copy } from "@/config/copy";
 import { useBlowDetector } from "@/hooks/useBlowDetector";
 import { music } from "@/lib/music";
+import { birthdayPhase } from "@/lib/phase";
 import Button from "@/components/ui/Button";
 import Celebration from "@/components/ui/Celebration";
 import Stage, { Eyebrow, Title } from "@/components/ui/Stage";
@@ -23,6 +24,7 @@ export default function Ritual({ onBlown, onDone }: { onBlown: (how: How) => voi
   const [flash, setFlash] = useState(false);
   const drag = useRef<{ x: number; path: number } | null>(null);
   const done = useRef(false);
+  const { phase: day } = birthdayPhase();
 
   const blowOut = (how: How) => {
     if (done.current) return;
@@ -115,15 +117,15 @@ export default function Ritual({ onBlown, onDone }: { onBlown: (how: How) => voi
         ) : (
           <motion.div key="msg" initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} className="w-full">
             <Cake lit={false} className="!w-[min(52vw,220px)]" />
-            <Title className="gold-text mt-4">{copy.ritual.outTitle}</Title>
+            <Title className="gold-text mt-4">{copy.ritual.outTitle[day]}</Title>
             <div className="card-surface mt-6 space-y-3 p-5 text-left text-[15px] leading-relaxed">
-              {copy.ritual.message.map((t, i) => (
+              {copy.ritual.message[day].map((t, i) => (
                 <motion.p key={t} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 + i * 1.1 }}>
                   {t}
                 </motion.p>
               ))}
             </div>
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 + copy.ritual.message.length * 1.1 }}>
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 + copy.ritual.message[day].length * 1.1 }}>
               <Button className="mt-6" onClick={onDone}>{copy.ritual.next}</Button>
             </motion.div>
           </motion.div>

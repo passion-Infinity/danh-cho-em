@@ -12,6 +12,7 @@ import Button from "@/components/ui/Button";
 import Countdown from "@/components/ui/Countdown";
 import Celebration from "@/components/ui/Celebration";
 import Stage from "@/components/ui/Stage";
+import ChibiCouple from "@/components/ui/Chibi";
 
 export default function Pass({ date, storageFailed, hostNote }: { date: ISODate; storageFailed?: boolean; hostNote?: string }) {
   const [saved, setSaved] = useState(false);
@@ -57,7 +58,8 @@ export default function Pass({ date, storageFailed, hostNote }: { date: ISODate;
         </div>
       </motion.article>
 
-      <p className="mt-5 max-w-xs font-display text-lg italic text-gold-300">{copy.pass.closing}</p>
+      <ChibiCouple className="mt-5 w-44" />
+      <p className="mt-2 max-w-xs font-display text-lg italic text-gold-300">{copy.pass.closing}</p>
       <div className="mt-5 flex flex-wrap justify-center gap-3">
         <Button
           onClick={() => {
