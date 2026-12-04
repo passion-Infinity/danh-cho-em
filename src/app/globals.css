@@ -6,6 +6,19 @@ html {
   background: #0f0c18;
   -webkit-tap-highlight-color: transparent;
   text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+/* Tablet and desktop: scale the whole (rem-based) layout up instead of leaving a tiny phone column. */
+@media (min-width: 768px) {
+  html {
+    font-size: 18px;
+  }
+}
+@media (min-width: 1100px) and (min-height: 760px) {
+  html {
+    font-size: 20px;
+  }
 }
 
 body {

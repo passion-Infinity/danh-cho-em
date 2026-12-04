@@ -65,7 +65,7 @@ export default function InviteCard({ open, onOpen, children }: { open: boolean; 
   const t = reduce ? 0.01 : 1;
 
   return (
-    <div className="relative mx-auto w-[min(88vw,360px)]" style={{ perspective: 1500 }}>
+    <div className="relative mx-auto w-[min(88vw,360px)] md:w-[min(88vw,460px)]" style={{ perspective: 1500 }}>
       <Defs />
 
       {/* inside page */}
