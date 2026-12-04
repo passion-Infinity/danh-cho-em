@@ -63,8 +63,8 @@ export const copy = {
   },
   memories: {
     eyebrow: "Chương 3 · Những điều nhỏ xinh",
-    title: "Vài khoảnh khắc của mình",
-    sub: "Chạm để lật, lướt để xem tấm tiếp theo.",
+    title: "Vài khoảnh khắc anh giữ riêng",
+    sub: "Chạm vào ảnh để biết lúc đó anh đã nghĩ gì.",
     seen: (a: number, b: number) => `${a}/${b} tấm`,
     next: "Còn quà nữa đó",
     hint: "Chạm để lật · lướt sang để đổi tấm",

@@ -68,11 +68,11 @@ export const siteConfig = {
 
   /** ✎ Những tấm polaroid / thẻ kỷ niệm (4–6 tấm là đẹp). */
   keepsakes: [
-    { id: "k1", src: "/memories/01.jpg", emoji: "👌", caption: "Mọi thứ về em đều OK", back: "Em giơ tay “OK” trước ống kính. Anh đồng ý: không có gì về em là không OK." },
-    { id: "k2", src: "/memories/02.jpg", emoji: "📚", caption: "Hiệu sách là hạnh phúc của em", back: "Em chọn sách, anh chọn đứng cạnh em. Phân công hoàn hảo." },
-    { id: "k3", src: "/memories/03.jpg", emoji: "🤝", caption: "Nắm tay đi cùng nhau", back: "Anh nhìn em, em nhìn đâu đó. Không sao, tay vẫn nắm chặt." },
-    { id: "k4", src: "/memories/04.jpg", emoji: "💙", caption: "Một trái tim, một ngón cái", back: "Em làm trái tim, anh giơ ngón cái. Chia việc rõ ràng, hợp tác ăn ý." },
-    { id: "k5", src: "/memories/05.jpg", emoji: "✨", caption: "Đêm lấp lánh", back: "Cả thành phố sáng đèn, vậy mà anh chỉ nhìn đúng một chỗ." },
+    { id: "k1", src: "/memories/01.jpg", emoji: "💐", caption: "Nhận hoa xong còn làm dấu OK", back: "Hoa thì anh tặng, nụ cười thì em tặng lại. Tính ra anh lời hơn nhiều." },
+    { id: "k2", src: "/memories/02.jpg", emoji: "📚", caption: "Vào hiệu sách là em bỏ quên anh", back: "Sách giảm 60% làm mắt em sáng hơn đèn trần. Anh đứng cạnh, giữ túi và giữ luôn nụ cười của em." },
+    { id: "k3", src: "/memories/03.jpg", emoji: "🤝", caption: "Em đi trước, anh theo sau", back: "Em kéo tay anh như thể biết rõ đường. Anh thì chẳng cần biết đường, cứ để em dắt đi đâu cũng được." },
+    { id: "k4", src: "/memories/04.jpg", emoji: "💙", caption: "Em làm trái tim, anh làm ngón cái", back: "Phân công rõ ràng: em lo dễ thương, anh lo xác nhận là dễ thương thật." },
+    { id: "k5", src: "/memories/05.jpg", emoji: "✨", caption: "Cả thành phố lấp lánh phía sau", back: "Đèn đường, tháp sáng, xe cộ ồn ào… vậy mà anh chỉ nhớ mỗi gương mặt em lúc đó." },
   ] satisfies Keepsake[],
 
   /** ✎ Kho đặc quyền sinh nhật. Mỗi hộp quà nhận ngẫu nhiên 1, rồi nhớ luôn. */
