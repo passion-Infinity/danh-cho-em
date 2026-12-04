@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { Cormorant_Garamond, Dancing_Script, Manrope } from "next/font/google";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
@@ -8,6 +8,13 @@ const serif = Cormorant_Garamond({
   weight: ["400", "500", "600"],
   style: ["normal", "italic"],
   variable: "--font-serif",
+  display: "swap",
+});
+
+const script = Dancing_Script({
+  subsets: ["latin", "vietnamese"],
+  weight: ["500", "600", "700"],
+  variable: "--font-script",
   display: "swap",
 });
 
@@ -32,7 +39,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="vi" className={`${serif.variable} ${sans.variable}`}>
+    <html lang="vi" className={`${serif.variable} ${sans.variable} ${script.variable}`}>
       <body>{children}</body>
     </html>
   );

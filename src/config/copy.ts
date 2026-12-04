@@ -45,21 +45,22 @@ export const copy = {
     outTitle: { before: "Sinh nhật em sắp tới rồi!", today: "Chúc mừng sinh nhật em!", after: "Chúc mừng sinh nhật em, dù anh tới trễ!" },
     message: {
       before: [
-        "Cảm ơn bé iu đã sinh ra đời, đã lớn lên thật rạng rỡ, và bước vào cuộc đời anh.",
-        "Anh đã đếm từng ngày để được đón tuổi mới cùng em. Tấm thiệp này anh gửi trước, để em biết tuổi mới của em đã có anh đứng chờ sẵn.",
-        "Anh sẽ dùng tất cả sự chân thành để cùng em biến những điều ước của em thành sự thật. Còn bây giờ, bé iu hãy mở những món quà nhỏ anh chuẩn bị riêng cho em nhé!",
+        "Cảm ơn cuộc đời đã mang bé iu đến, để em lớn lên thật dịu dàng và trở thành người thương của anh.",
+        "Anh đã mong ngày này từ rất lâu, để được đón tuổi mới cùng em. Tấm thiệp nhỏ này anh gửi trước, để em luôn yên tâm rằng trên chặng đường tuổi mới, đã có anh đứng chờ sẵn để nắm tay em.",
+        "Những điều em mong ước, cứ để anh ở bên cùng em thực hiện từng chút một. Giờ thì bé iu mở những món quà nhỏ anh dành riêng cho em nhé!",
       ],
       today: [
-        "Cảm ơn bé iu đã sinh ra đời, đã lớn lên thật rạng rỡ, và bước vào cuộc đời anh.",
-        "Hôm nay anh được đón tuổi mới cùng em. Tấm thiệp này là lời mời anh gửi tận tay, để hôm nay trở thành ngày đáng nhớ của em.",
-        "Anh sẽ dùng tất cả sự chân thành để cùng em biến những điều ước của em thành sự thật. Còn bây giờ, bé iu hãy mở những món quà nhỏ anh chuẩn bị riêng cho em nhé!",
+        "Cảm ơn cuộc đời đã mang bé iu đến, để em lớn lên thật dịu dàng và trở thành người thương của anh.",
+        "Anh đã mong ngày này từ rất lâu, và hôm nay anh được đón tuổi mới cùng em rồi. Tấm thiệp nhỏ này anh trao tận tay, để em luôn yên tâm rằng trên chặng đường tuổi mới, đã có anh đứng chờ sẵn để nắm tay em.",
+        "Những điều em mong ước, cứ để anh ở bên cùng em thực hiện từng chút một. Giờ thì bé iu mở những món quà nhỏ anh dành riêng cho em nhé!",
       ],
       after: [
-        "Cảm ơn bé iu đã sinh ra đời, đã lớn lên thật rạng rỡ, và bước vào cuộc đời anh.",
-        "Anh đã mong được đón tuổi mới cùng em. Tấm thiệp này đến muộn một chút, nhưng lời mời của anh thì vẫn còn nguyên giá trị.",
-        "Anh sẽ dùng tất cả sự chân thành để cùng em biến những điều ước của em thành sự thật. Còn bây giờ, bé iu hãy mở những món quà nhỏ anh chuẩn bị riêng cho em nhé!",
+        "Cảm ơn cuộc đời đã mang bé iu đến, để em lớn lên thật dịu dàng và trở thành người thương của anh.",
+        "Anh đã mong ngày này từ rất lâu, để được đón tuổi mới cùng em. Tấm thiệp nhỏ này đến muộn một chút, nhưng lời hứa trong đó thì vẫn nguyên vẹn: trên chặng đường tuổi mới, đã có anh đứng chờ sẵn để nắm tay em.",
+        "Những điều em mong ước, cứ để anh ở bên cùng em thực hiện từng chút một. Giờ thì bé iu mở những món quà nhỏ anh dành riêng cho em nhé!",
       ],
     },
+    signoff: "Yêu em,",
     next: "Mở quà nhỏ",
   },
   memories: {

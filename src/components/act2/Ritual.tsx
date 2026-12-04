@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { copy } from "@/config/copy";
+import { displayName } from "@/config/site";
 import { music } from "@/lib/music";
 import { birthdayPhase } from "@/lib/phase";
 import Button from "@/components/ui/Button";
@@ -129,9 +130,9 @@ export default function Ritual({ onBlown, onDone }: { onBlown: (how: How) => voi
           <motion.div key="card" initial={{ opacity: 0, y: 30, scale: 0.94 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ type: "spring", stiffness: 120, damping: 16 }} className="flex w-full flex-col items-center">
             <InviteCard open={cardOpen} onOpen={openCard}>
               <p className="text-[10px] font-semibold uppercase tracking-[0.32em] text-[#8a6a3a]">{c.cardLabel}</p>
-              <Title className="mt-3 !text-[#5a2038]">{c.outTitle[day]}</Title>
+              <h1 className="mt-3 font-script text-[2.3rem] font-semibold leading-tight text-[#7a2a4a]">{c.outTitle[day]}</h1>
               <div className="mx-auto my-4 h-px w-16 bg-gradient-to-r from-transparent via-gold-600 to-transparent" aria-hidden />
-              <div className="space-y-3 text-left text-[15px] leading-relaxed text-[#3a2a2f]">
+              <div className="space-y-3.5 text-left font-display text-[1.1rem] leading-[1.55] text-[#3a2a2f]">
                 {c.message[day].map((line, i) => (
                   <motion.p key={line} initial={{ opacity: 0, y: 8 }} animate={cardOpen ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }} transition={{ delay: cardOpen ? 1.1 + i * 1.1 : 0 }}>
                     {line}
@@ -139,12 +140,33 @@ export default function Ritual({ onBlown, onDone }: { onBlown: (how: How) => voi
                 ))}
               </div>
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: cardOpen ? 1 : 0 }} transition={{ delay: cardOpen ? 1.1 + c.message[day].length * 1.1 : 0 }} className={cardOpen ? "" : "pointer-events-none"}>
-                <Button className="mt-6" onClick={onDone}>{c.next}</Button>
+                <p className="mt-5 text-right font-display text-base italic text-[#6a4a3a]">{c.signoff}</p>
+                <p className="text-right font-script text-3xl font-semibold text-[#7a2a4a]">{displayName.him()}</p>
+                <Button className="mt-5" onClick={onDone}>{c.next}</Button>
               </motion.div>
             </InviteCard>
           </motion.div>
         )}
       </AnimatePresence>
+      {cardOpen && !reduce && (
+        <div aria-hidden className="pointer-events-none fixed inset-0 z-20 overflow-hidden">
+          {Array.from({ length: 16 }, (_, i) => (
+            <span
+              key={i}
+              className="absolute top-0 block"
+              style={{
+                left: `${(i * 61) % 100}%`,
+                width: 10 + (i % 3) * 3,
+                height: 14 + (i % 3) * 3,
+                borderRadius: "70% 0 70% 70%",
+                background: "linear-gradient(135deg, #ffd1de, #f283a5)",
+                ["--dx" as string]: `${(i % 2 ? 1 : -1) * (30 + (i % 5) * 18)}px`,
+                animation: `petal ${8 + (i % 5)}s linear ${(i * 0.7) % 6}s infinite`,
+              }}
+            />
+          ))}
+        </div>
+      )}
       <AnimatePresence>
         {flash && (
           <motion.div
