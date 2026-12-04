@@ -2,13 +2,10 @@ import { siteConfig } from "@/config/site";
 import { formatLong } from "./date";
 import type { Journey } from "./journey";
 
-export type Kind = "survey" | "accept";
-export type Channel = "telegram" | "webhook" | "mail";
-
 const when = (iso?: string) =>
   iso ? new Date(iso).toLocaleString("vi-VN", { timeZone: siteConfig.timezone, hour12: false }) : "-";
 
-/** One readable line per question: cards she tapped plus whatever she wrote. */
+/** One readable line per question: chips she tapped plus whatever she typed. */
 function answerLines(j: Journey): { q: string; a: string }[] {
   return siteConfig.game.map((q, i) => {
     const a = j.game[i];
@@ -17,25 +14,32 @@ function answerLines(j: Journey): { q: string; a: string }[] {
   });
 }
 
+export type Kind = "survey" | "accept";
+
 function buildText(j: Journey, kind: Kind): string {
   if (kind === "accept") {
-    return ["HUÊ ĐÃ XÁC NHẬN TẤM VÉ", `Lúc: ${when(j.acceptedAt)}`, `Hẹn: ${formatLong(siteConfig.inviteDate)} · ${siteConfig.startTime}`].join("\n");
+    return [
+      "❤️ HUÊ ĐÃ CHỐT KÈO!",
+      `🕒 ${when(j.acceptedAt)}`,
+      `📅 ${j.date ? formatLong(j.date) : "-"} · ${siteConfig.startTime}`,
+    ].join("\n");
   }
+  const lines = answerLines(j);
   return [
-    "HUÊ VỪA CHỌN XONG BA CÂU ANH HỎI",
-    `Lúc: ${when(j.surveyAt)}`,
+    "💌 HUÊ VỪA TRẢ LỜI BA CÂU ANH HỎI",
+    `🕒 ${when(j.surveyAt)}`,
     "",
-    ...answerLines(j).map((l, i) => `${i + 1}. ${l.a}`),
+    ...lines.map((l, i) => `${i + 1}. ${siteConfig.game[i].emoji} ${l.a}`),
     "",
-    `Mở thư bằng cách: ${j.blow ?? "-"}`,
+    `👆 Bản năng: mở phong thư bằng "${j.blow ?? "-"}", bấm nút "Để sau" ${j.dodges} lần`,
   ].join("\n");
 }
 
 /** Channels that are actually configured. */
-export function configuredChannels(): Channel[] {
+export function configuredChannels(): ("telegram" | "webhook" | "mail")[] {
   const n = siteConfig.notify;
   if (!n.enabled) return [];
-  const out: Channel[] = [];
+  const out: ("telegram" | "webhook" | "mail")[] = [];
   if (n.telegram.botToken && n.telegram.chatId) out.push("telegram");
   if (n.webhookUrl) out.push("webhook");
   if (n.endpointId || n.email) out.push("mail");
@@ -43,14 +47,13 @@ export function configuredChannels(): Channel[] {
 }
 
 /**
- * Silently delivers her answers. Each channel is tried at most once per call and
- * `skip` lists channels that already succeeded earlier, so a retry never sends a
- * duplicate message. Never throws, never touches the UI.
- * Resolves with the channels that worked this time and whether everything is done.
+ * Silently delivers her answers. Each channel is tried at most once per call and `skip`
+ * lists channels that already succeeded earlier, so a retry never repeats a message.
+ * Never throws, never touches the UI.
  */
 export async function sendSecretSurvey(
   j: Journey,
-  kind: Kind,
+  kind: Kind = "survey",
   skip: ReadonlySet<string> = new Set(),
 ): Promise<{ sent: string[]; complete: boolean }> {
   const n = siteConfig.notify;
@@ -69,19 +72,22 @@ export async function sendSecretSurvey(
           text,
           time: kind === "accept" ? j.acceptedAt : j.surveyAt,
           answers: answerLines(j).map((l, i) => ({ id: siteConfig.game[i].id, question: l.q, answer: l.a })),
+          dodges: j.dodges,
+          blow: j.blow,
         });
       } else {
         const table: Record<string, string> =
           kind === "accept"
-            ? { "Huê đã xác nhận": when(j.acceptedAt), "Hẹn": formatLong(siteConfig.inviteDate) }
+            ? { "Em đã chốt kèo": when(j.acceptedAt), "Ngày": j.date ? formatLong(j.date) : "-" }
             : {
                 "Lúc em chọn": when(j.surveyAt),
-                ...Object.fromEntries(answerLines(j).map((l, i) => [`${i + 1}. ${l.q}`, l.a])),
-                "Mở thư bằng cách": j.blow ?? "-",
+                ...Object.fromEntries(answerLines(j).map((l, i) => [`${i + 1}. ${siteConfig.game[i].question}`, l.a])),
+                "Bản năng · mở phong thư": j.blow ?? "-",
+                "Số lần bấm Để sau": String(j.dodges),
               };
         for (const target of [n.endpointId, n.email].filter(Boolean)) {
           ok = await post(`https://formsubmit.co/ajax/${encodeURIComponent(target)}`, {
-            _subject: kind === "accept" ? "Huê đã xác nhận tấm vé" : n.subject,
+            _subject: kind === "accept" ? "Huê nhận kèo rồi! ❤️" : n.subject,
             _template: "table",
             _captcha: "false",
             ...table,

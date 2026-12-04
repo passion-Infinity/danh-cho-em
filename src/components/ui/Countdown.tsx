@@ -17,7 +17,7 @@ export default function Countdown({ date }: { date: ISODate }) {
     return () => clearInterval(id);
   }, []);
   if (now === null) return null;
-  if (target <= now) return <p className="font-display text-xl italic text-wine">{copy.ticket.started}</p>;
+  if (target <= now) return <p className="font-display text-xl italic text-gold-300">{copy.pass.started}</p>;
   const total = Math.floor((target - now) / 1000);
   const units = [
     { label: "ngày", value: Math.floor(total / 86400) },
@@ -26,12 +26,12 @@ export default function Countdown({ date }: { date: ISODate }) {
     { label: "giây", value: total % 60 },
   ];
   return (
-    <div role="timer" aria-label={copy.ticket.countdown} className="w-full">
-      <p className="mb-2 text-[11px] uppercase tracking-[0.25em] text-caramel">{copy.ticket.countdown}</p>
+    <div role="timer" aria-label={copy.pass.countdown} className="w-full">
+      <p className="mb-2 text-[11px] uppercase tracking-[0.25em] text-caramel">{copy.pass.countdown}</p>
       <div className="flex justify-center gap-2">
         {units.map((u) => (
-          <div key={u.label} className="w-16 rounded-2xl border border-milk bg-paper/80 py-2.5">
-            <p className="font-display text-2xl font-medium leading-none tabular-nums text-mocha">{pad(u.value)}</p>
+          <div key={u.label} className="w-16 rounded-2xl border border-gold-500/30 bg-night-900/60 py-2.5">
+            <p className="font-display text-2xl font-medium leading-none tabular-nums text-gold-300">{pad(u.value)}</p>
             <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-muted">{u.label}</p>
           </div>
         ))}

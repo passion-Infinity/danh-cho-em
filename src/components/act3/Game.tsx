@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { copy } from "@/config/copy";
 import { siteConfig, type GameQuestion } from "@/config/site";
 import type { GameAnswer } from "@/lib/journey";
+import { music } from "@/lib/music";
 import Button from "@/components/ui/Button";
 import Stage, { Eyebrow, Title } from "@/components/ui/Stage";
 
@@ -28,6 +29,7 @@ export default function Game({ answers, onChange, onLock }: Props) {
   const slide = reduce ? 0 : 36;
 
   const toggle = (id: string) => {
+    music.sparkle();
     const has = a.pick.includes(id);
     const pick = has ? a.pick.filter((x) => x !== id) : [...a.pick, id].slice(-2);
     onChange(step, { ...a, pick });
@@ -40,7 +42,7 @@ export default function Game({ answers, onChange, onLock }: Props) {
           <motion.div key="intro" exit={{ opacity: 0, x: -slide }} className="flex w-full flex-col items-center">
             <Eyebrow>{c.eyebrow}</Eyebrow>
             <Title>{c.title}</Title>
-            <p className="mx-auto mt-5 max-w-sm font-display text-[1.15rem] leading-relaxed text-mocha">{c.intro}</p>
+            <p className="mx-auto mt-4 max-w-sm font-display text-[1.15rem] leading-relaxed text-mocha">{c.intro}</p>
             <Button className="mt-8" onClick={() => setStep(0)}>
               {c.start}
             </Button>
@@ -54,16 +56,17 @@ export default function Game({ answers, onChange, onLock }: Props) {
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             className="flex w-full flex-col items-center"
           >
-            <div className="w-full" aria-label={c.step(step + 1, qs.length)}>
-              <div className="h-px w-full bg-milk" aria-hidden>
-                <motion.div className="h-px bg-gold-500" initial={false} animate={{ width: `${((step + 1) / qs.length) * 100}%` }} transition={{ duration: 0.5 }} />
-              </div>
-              <p className="mt-2 text-right text-[11px] tracking-[0.2em] text-caramel">{c.step(step + 1, qs.length)}</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-caramel">{c.step(step + 1, qs.length)}</p>
+            <div className="mt-2 flex gap-1.5" aria-hidden>
+              {qs.map((_, i) => (
+                <span key={i} className={`h-1.5 rounded-full transition-all ${i === step ? "w-6 bg-gold-400" : i < step ? "w-1.5 bg-gold-500/70" : "w-1.5 bg-milk/40"}`} />
+              ))}
             </div>
-            <h2 className="mt-6 font-display text-[1.55rem] font-medium leading-snug text-mocha">{q!.question}</h2>
+            <span className="mt-5 text-4xl" aria-hidden>{q!.emoji}</span>
+            <h2 className="mt-2 font-display text-[1.5rem] font-medium leading-snug text-mocha">{q!.question}</h2>
             <p className="mt-2 text-xs text-muted">{c.pickHint}</p>
 
-            <div className="mt-5 grid w-full grid-cols-1 gap-2.5">
+            <div className="mt-4 grid w-full grid-cols-1 gap-2.5 min-[380px]:grid-cols-2">
               {q!.options.map((o) => {
                 const on = a.pick.includes(o.id);
                 return (
@@ -72,14 +75,12 @@ export default function Game({ answers, onChange, onLock }: Props) {
                     type="button"
                     aria-pressed={on}
                     onClick={() => toggle(o.id)}
-                    className={`min-h-[52px] rounded-xl border px-4 py-3 text-left text-[15px] leading-snug transition-colors ${
-                      on ? "border-gold-400 bg-champagne text-mocha shadow-soft" : "border-milk bg-paper text-mocha hover:border-gold-400"
+                    className={`flex min-h-[52px] items-center gap-2 rounded-2xl border px-3.5 py-2.5 text-left text-[14px] leading-snug transition-colors ${
+                      on ? "border-gold-400 bg-gold-400/20 text-mocha shadow-glow" : "border-milk/40 bg-paper/50 text-mocha hover:border-gold-500/60"
                     }`}
                   >
-                    <span className="flex items-center justify-between gap-3">
-                      <span>{o.label}</span>
-                      <span aria-hidden className={`h-2 w-2 shrink-0 rounded-full transition-colors ${on ? "bg-wine" : "bg-transparent"}`} />
-                    </span>
+                    <span className="text-xl" aria-hidden>{o.emoji}</span>
+                    <span>{o.label}</span>
                   </button>
                 );
               })}
@@ -95,11 +96,11 @@ export default function Game({ answers, onChange, onLock }: Props) {
               className="field mt-3 w-full text-[16px]"
             />
 
-            <p className="mt-4 min-h-[3.5rem] font-display text-[1.05rem] italic leading-snug text-caramel" role="status">
+            <p className="mt-4 min-h-[2.75rem] font-display text-[1.1rem] italic leading-snug text-gold-300" role="status">
               {answered ? q!.reply : ""}
             </p>
 
-            <Button variant={last ? "wine" : "primary"} className="mt-2 w-full max-w-xs" disabled={!answered} onClick={() => (last ? onLock() : setStep(step + 1))}>
+            <Button className="mt-2 w-full max-w-xs" disabled={!answered} onClick={() => (last ? onLock() : setStep(step + 1))}>
               {last ? c.lock : c.next}
             </Button>
             {!answered && <p className="mt-3 text-xs text-muted">{c.needPick}</p>}

@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 html {
-  background: #faf6f0;
+  background: #0f0c18;
   -webkit-tap-highlight-color: transparent;
   text-size-adjust: 100%;
 }
@@ -25,21 +25,20 @@ body {
   min-height: 100dvh;
   overflow-x: hidden;
   overscroll-behavior-y: none;
-  /* warm paper: soft light pool + faint grain */
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .33 0 0 0 0 .24 0 0 0 .10 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    radial-gradient(60rem 40rem at 50% -10%, rgba(255, 253, 248, 0.9), transparent 65%),
-    radial-gradient(50rem 36rem at 50% 115%, rgba(197, 155, 109, 0.18), transparent 62%);
+    radial-gradient(70rem 40rem at 50% 118%, rgba(227, 174, 110, 0.22), transparent 62%),
+    radial-gradient(50rem 36rem at 10% -10%, rgba(86, 64, 130, 0.35), transparent 60%),
+    linear-gradient(180deg, #0a0812 0%, #120e1f 55%, #1b1320 100%);
   background-attachment: fixed;
 }
 
 ::selection {
-  background: #c59b6d;
-  color: #2c221e;
+  background: #e3ae6e;
+  color: #0f0c18;
 }
 
 :focus-visible {
-  outline: 2px solid #8b2635;
+  outline: 2px solid #e9c27f;
   outline-offset: 3px;
   border-radius: 12px;
 }
@@ -51,10 +50,10 @@ body {
   }
   /* frosted-glass surface */
   .card-surface {
-    @apply rounded-3xl border border-milk/80 bg-paper/80 shadow-soft backdrop-blur-xl;
+    @apply rounded-3xl border border-milk/40 bg-paper/60 shadow-soft backdrop-blur-xl;
   }
   .field {
-    @apply w-full rounded-xl border border-milk bg-paper px-4 py-3.5 text-[16px] text-mocha transition placeholder:text-muted/60 focus:border-gold-400 focus:outline-none focus:ring-4 focus:ring-gold-400/20;
+    @apply w-full rounded-2xl border border-milk/50 bg-paper/60 px-4 py-3.5 text-[16px] text-mocha backdrop-blur transition placeholder:text-muted/60 focus:border-gold-400 focus:bg-paper/80 focus:outline-none focus:ring-4 focus:ring-gold-500/20;
   }
   /* things that must not scroll, select or pop a context menu while being touched */
   .no-touch-scroll {
@@ -64,7 +63,7 @@ body {
     user-select: none;
   }
   .gold-text {
-    background: linear-gradient(100deg, #8e6a3a 10%, #c59b6d 45%, #e6d2b0 55%, #a47a45 85%);
+    background: linear-gradient(100deg, #f6dda5 10%, #e3ae6e 40%, #fff1c9 55%, #d9a55b 80%);
     background-size: 200% auto;
     -webkit-background-clip: text;
     background-clip: text;
@@ -83,15 +82,28 @@ body {
   }
 }
 
-@keyframes rise {
-  from { transform: translate3d(0, 108vh, 0) scale(0.6); opacity: 0; }
-  12% { opacity: 0.9; }
-  to { transform: translate3d(var(--dx, 20px), -12vh, 0) scale(1); opacity: 0; }
+.chibi-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: chibi-blink 4.2s infinite;
+}
+@keyframes chibi-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.1); }
 }
 
-.paper {
-  background-color: #fffdf8;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .33 0 0 0 0 .24 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    linear-gradient(180deg, #fffdf8, #f8f0e2);
+@keyframes fall {
+  from { transform: translateY(-10px); opacity: 0; }
+  10% { opacity: 1; }
+  to { transform: translateY(330px); opacity: 0.2; }
+}
+
+@keyframes sheen {
+  from { background-position: 220% 0; }
+  to { background-position: -120% 0; }
+}
+@keyframes petal {
+  from { transform: translate3d(0, -12vh, 0) rotate(0deg); opacity: 0; }
+  8% { opacity: 0.95; }
+  to { transform: translate3d(var(--dx, 40px), 112vh, 0) rotate(520deg); opacity: 0.85; }
 }
