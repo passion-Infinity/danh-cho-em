@@ -58,8 +58,6 @@ export default function Celebration({
       const h = window.innerHeight;
       c.width = w * dpr;
       c.height = h * dpr;
-      c.style.width = `${w}px`;
-      c.style.height = `${h}px`;
       size.current = { w, h, dpr };
     };
     resize();
@@ -233,7 +231,7 @@ export default function Celebration({
     <canvas
       ref={canvasRef}
       aria-hidden
-      className="pointer-events-none fixed inset-0 z-30"
+      className="pointer-events-none fixed inset-0 z-30 h-full w-full"
     />
   );
 }
