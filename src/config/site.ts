@@ -68,7 +68,7 @@ export const siteConfig = {
   storageKey: "a-little-date-for-us:v2",
 
   /**
-   * Nhạc: mặc định là nhạc hộp tự tạo trong trình duyệt (Für Elise, Canon, Greensleeves, Happy Birthday).
+   * Nhạc: mặc định là nhạc hộp tự tạo trong trình duyệt (Jingle Bells, Silent Night, We Wish You a Merry Christmas, Happy Birthday).
    * Muốn dùng bài yêu thích: bỏ mp3 vào /public/music rồi thêm {title, src:"/music/ten.mp3"} vào tracks (phát lần lượt).
    */
   music: { tracks: [] as { title: string; src: string }[] },

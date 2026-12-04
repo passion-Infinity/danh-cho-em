@@ -24,7 +24,7 @@ export async function sendAnswers(j: Journey): Promise<boolean> {
     "Ngày": `${formatLong(j.date)} (${j.dateChoice === "custom" ? "em chọn ngày khác" : "đúng ngày anh hẹn"})`,
     "Số lần nút Từ chối/Suy nghĩ trốn": String(j.dodges),
     "BẢN NĂNG ĐẦU · nút em với tay trước": j.firstReach === "no" ? "Từ chối" : j.firstReach === "maybe" ? "Để em suy nghĩ" : "bấm thẳng đồng ý",
-    "BẢN NĂNG ĐẦU · cách thổi nến": j.blow ?? "-",
+    "BẢN NĂNG ĐẦU · cách mở hộp quà": j.blow ?? "-",
     "BẢN NĂNG ĐẦU · thứ tự mở hộp quà": order || "-",
     "Thẻ cào mở lúc": j.scratchedAt ?? "-",
     "Món em thèm": j.foods.length ? j.foods.map(food).join(", ") : "-",

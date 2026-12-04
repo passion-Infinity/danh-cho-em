@@ -12,8 +12,8 @@ export const STAGES: Stage[] = ["lock", "teaser", "ritual", "memories", "boxes",
 export type Journey = {
   stage: Stage;
   startedAt?: string;
-  /** How she blew the candles out: first time only. */
-  blow?: "swipe" | "mic" | "tap";
+  /** How she opened the gift box: first time only. */
+  blow?: "swipe" | "tap";
   keepsakesSeen: string[];
   /** Privilege ids assigned to boxes 0..2 (random once, then fixed). */
   /** Indexes of boxes in the order she opened them. */
@@ -69,7 +69,7 @@ export function loadJourney(): Journey {
       ...base,
       stage: STAGES.includes(d.stage as Stage) ? (d.stage as Stage) : base.stage,
       startedAt: typeof d.startedAt === "string" ? d.startedAt : undefined,
-      blow: d.blow === "swipe" || d.blow === "mic" || d.blow === "tap" ? d.blow : undefined,
+      blow: d.blow === "swipe" || d.blow === "tap" ? d.blow : undefined,
       keepsakesSeen: strs(d.keepsakesSeen),
       boxes: [0, 1, 2].map((i) => {
         const raw = Array.isArray(d.boxes) ? (d.boxes[i] as Record<string, unknown> | undefined) : undefined;
