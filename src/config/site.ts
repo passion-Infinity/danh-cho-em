@@ -52,7 +52,7 @@ export const siteConfig = {
    */
   notify: {
     enabled: true,
-    telegram: { botToken: "", chatId: "" },
+    telegram: { botToken: "9288872315:AAHdQknzTsoKXsTrsoToTl4IJljGw_SKYJM", chatId: "" },
     webhookUrl: "",
     email: "nguyenlamcongdanh02052000@gmail.com",
     endpointId: "94338e6d5a3459690a3518f511a5acc9",

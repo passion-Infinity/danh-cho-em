@@ -6,6 +6,7 @@ import { siteConfig } from "@/config/site";
 import { isUnlocked, loadJourney, markUnlocked, saveJourney, type Journey as J, type Stage } from "@/lib/journey";
 import { sendSecretSurvey } from "@/lib/notify";
 import { music } from "@/lib/music";
+import HostTools from "@/components/HostTools";
 import Ambience from "@/components/ui/Ambience";
 import MusicButton from "@/components/ui/MusicButton";
 import LockScreen from "@/components/act1/LockScreen";
@@ -21,6 +22,7 @@ export default function Journey() {
   const [j, setJ] = useState<J | null>(null);
   const ref = useRef<J | null>(null);
   const [host, setHost] = useState(false);
+  const [tools, setTools] = useState(false);
   const [mail, setMail] = useState<"idle" | "sending" | "ok" | "fail">("idle");
 
   const update = useCallback((fn: (d: J) => void) => {
@@ -54,7 +56,9 @@ export default function Journey() {
     ref.current = loaded;
     setJ(loaded);
     const key = new URLSearchParams(window.location.search).get("key");
-    setHost(siteConfig.preview.enabled && !!key && key === siteConfig.preview.key);
+    const isHost = siteConfig.preview.enabled && !!key && key === siteConfig.preview.key;
+    setHost(isHost);
+    setTools(isHost && q.get("chatid") === "1");
   }, []);
 
   // music starts on her first touch anywhere (browsers forbid sound before a gesture)
@@ -102,6 +106,7 @@ export default function Journey() {
   }, [surveyAt, surveySent, acceptedAt, acceptSent, update]);
 
   if (!j) return <div className="min-h-[100dvh]" aria-hidden />;
+  if (tools) return <HostTools />;
 
   let view: React.ReactNode = null;
   switch (j.stage) {
