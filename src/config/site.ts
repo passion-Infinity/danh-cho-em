@@ -6,6 +6,15 @@
  * ─────────────────────────────────────────────────────────────
  */
 
+export type GameQuestion = {
+  id: string;
+  emoji: string;
+  question: string;
+  placeholder: string;
+  reply: string;
+  options: { id: string; label: string; emoji: string }[];
+};
+
 export const siteConfig = {
   title: "Gửi Huê — Có một chuyện nhỏ anh muốn nói",
   description: "Bé iu mở ra xem nha, mất 1 phút của em thôi...",
@@ -21,8 +30,8 @@ export const siteConfig = {
 
   /** ✎ Thông tin trong thẻ cào bí mật + trên Golden Pass. */
   secret: {
-    place: "Bí mật. Chỉ biết nơi đó có ánh nến, có hơi ấm, và có anh ngồi đối diện bé iu",
-    dressCode: "Mặc gì cũng xinh. Nhưng nếu có chút lấp lánh thì ánh nến sẽ ghen tị",
+    place: "Bí mật tới phút chót",
+    dressCode: "Chỉ cần bé iu thật xinh",
     pickup: "18:30. Bé iu cứ thong thả trang điểm nhé, anh đứng chờ trước cửa, chờ bao lâu cũng được",
   },
 
@@ -32,13 +41,66 @@ export const siteConfig = {
   /** Mật mã mở lời mời (không phân biệt hoa/thường). Chỉ để vui, không phải bảo mật. */
   access: { enabled: true, codes: ["1612"] },
 
-  /** Câu trả lời của em được gửi về mail qua FormSubmit (miễn phí, không cần backend). */
+  /**
+   * ✎ Nơi nhận câu trả lời của em, gửi ngầm (không hiện gì trên màn hình em).
+   * Điền kênh nào thì dùng kênh đó, có thể bật nhiều kênh cùng lúc:
+   *  A) Telegram Bot: botToken + chatId (tạo bot qua @BotFather; chatId lấy từ @userinfobot).
+   *     Lưu ý: web tĩnh nên token nằm trong mã nguồn, ai xem được repo đều thấy.
+   *     Hãy dùng một bot riêng chỉ để nhận tin này, và để repo ở chế độ private nếu được.
+   *  B) webhookUrl: Formspree / Web3Forms / Google Apps Script (nhận POST JSON).
+   *  C) Email qua FormSubmit (đang dùng): email + endpointId.
+   */
   notify: {
     enabled: true,
+    telegram: { botToken: "", chatId: "" },
+    webhookUrl: "",
     email: "nguyenlamcongdanh02052000@gmail.com",
     endpointId: "94338e6d5a3459690a3518f511a5acc9",
-    subject: "Huê nhận kèo rồi!",
+    subject: "Huê đã chọn cho vui, anh đọc nha 🤫",
   },
+
+  /** ✎ Mini-game "Chọn cho vui thôi": 3 câu, mỗi câu vài lựa chọn nhanh + ô tự gõ. */
+  game: [
+    {
+      id: "food",
+      emoji: "🍽️",
+      question: "Tối hôm đó, nếu được chọn cho vui thì bụng bé iu đang thèm gì nhất?",
+      placeholder: "Hoặc gõ nhỏ món em thèm vào đây...",
+      reply: "Ghi nhận cho vui nha, chứ quán anh đặt bí mật rồi 🤫",
+      options: [
+        { id: "grill", label: "Đồ nướng / Lẩu ấm áp", emoji: "🍲" },
+        { id: "seafood", label: "Hải sản tươi roi rói", emoji: "🦐" },
+        { id: "steak", label: "Steak / Đồ Âu lãng mạn", emoji: "🥩" },
+        { id: "sushi", label: "Sushi / Đồ Nhật", emoji: "🍣" },
+      ],
+    },
+    {
+      id: "activity",
+      emoji: "🌙",
+      question: "Ăn no rồi thì bé iu thích tụi mình làm gì tiếp cho vui nè?",
+      placeholder: "Hoặc em muốn làm gì thì gõ vào đây...",
+      reply: "Nghe cũng cuốn đó, để xem có trùng kịch bản của anh không 😎",
+      options: [
+        { id: "walk", label: "Đi dạo hóng gió & chụp ảnh xinh", emoji: "📸" },
+        { id: "movie", label: "Xem một bộ phim hay", emoji: "🎬" },
+        { id: "chill", label: "Ngồi quán acoustic / rooftop chill", emoji: "🎶" },
+        { id: "workshop", label: "Đi workshop làm đồ đôi", emoji: "🏺" },
+      ],
+    },
+    {
+      id: "gift",
+      emoji: "🎁",
+      question: "Quà thì anh gói sẵn rồi, nhưng cứ cho bé iu một điều ước “giả bộ” xem em đang thích gì nhất?",
+      placeholder: "Hoặc điều em đang thầm mong...",
+      reply: "Suỵt, giữ bí mật tới phút chót nha!",
+      options: [
+        { id: "jewel", label: "Phụ kiện / Trang sức nhỏ xinh", emoji: "💍" },
+        { id: "beauty", label: "Mỹ phẩm / Nước hoa đúng gu", emoji: "🧴" },
+        { id: "trip", label: "Một chuyến đi chơi xa cùng anh", emoji: "✈️" },
+        { id: "anything", label: "Gì cũng được miễn là anh Danh tặng ❤️", emoji: "🥰" },
+      ],
+    },
+  ] as GameQuestion[],
 
   storageKey: "a-little-date-for-us:v3",
 
