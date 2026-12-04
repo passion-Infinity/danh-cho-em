@@ -1,54 +1,33 @@
 import { siteConfig } from "@/config/site";
 import { formatLong } from "./date";
-import { readFirst } from "./firstPicks";
-import type { SavedInvitation } from "./types";
+import type { Journey } from "./journey";
 
-const foodLabel = (id: string) => siteConfig.foods.find((f) => f.id === id)?.label ?? id;
-const atmoLabel = (id: string) => siteConfig.atmospheres.find((a) => a.id === id)?.label ?? id;
+const food = (id: string) => siteConfig.foods.find((f) => f.id === id)?.label ?? id;
+const mood = (id: string) => siteConfig.moods.find((m) => m.id === id)?.label ?? id;
+const priv = (id: string) => siteConfig.privileges.find((p) => p.id === id)?.title ?? id;
 
-/**
- * Emails her answers to the address in siteConfig.notify via FormSubmit.
- * Resolves true on success, false on any failure (never throws).
- */
-export async function sendAnswers(v: SavedInvitation): Promise<boolean> {
+/** Emails her answers via FormSubmit. Resolves true on success, never throws. */
+export async function sendAnswers(j: Journey): Promise<boolean> {
   const n = siteConfig.notify;
-  if (!n.enabled) return true;
-  const targets = [n.endpointId, n.email].filter(Boolean);
-  const f = readFirst();
-  const changed =
-    (f.foodFirstClick && !v.foods.includes(f.foodFirstClick)) ||
-    (f.foodAtNext && f.foodAtNext.join() !== v.foods.join()) ||
-    (f.atmoFirstClick && f.atmoFirstClick !== v.atmosphere) ||
-    (f.atmoAtNext && f.atmoAtNext !== v.atmosphere) ||
-    (f.dateAtNext && !f.dateAtNext.startsWith(v.date));
-  const labelFoods = (ids?: string[]) => (ids?.length ? ids.map(foodLabel).join(", ") : "-");
+  if (!n.enabled || !j.date) return true;
+  const order = j.boxOrder.map((i) => `${i + 1}: ${priv(j.boxPrivileges[i] ?? "?")}`).join("  ›  ");
   const body = JSON.stringify({
     _subject: n.subject,
     _template: "table",
     _captcha: "false",
-    Date: `${formatLong(v.date)} (${v.dateChoice === "suggested" ? "she said yes to your day" : "she picked another day"})`,
-    "Dinner (tournament winner, then runner-up)": v.foods.map(foodLabel).join("  >  "),
-    "Food duels (in order)": v.duels?.length ? v.duels.join("  |  ") : "-",
-    "Driver rating (pre-trip)": v.rating ? `${"★".repeat(v.rating)}${"☆".repeat(5 - v.rating)} (${v.rating}/5)` : "not rated",
-    Signed: v.signature ? "yes" : "no",
-    Mood: atmoLabel(v.atmosphere),
-    "Preferred time": v.time || "-",
-    "A place she loves": v.place || "-",
-    "Special requests": v.requests || "-",
-    "Her message": v.message || "-",
-    "Story chapters": v.story?.length ? v.story.join("  |  ") : "-",
-    "Answered at": v.savedAt,
-    "FIRST INSTINCT · date (first click)": f.dateFirstClick || "-",
-    "FIRST INSTINCT · date (when she pressed Next)": f.dateAtNext || "-",
-    "FIRST INSTINCT · first food she tapped": f.foodFirstClick ? foodLabel(f.foodFirstClick) : "-",
-    "FIRST INSTINCT · food (when she pressed Next)": labelFoods(f.foodAtNext),
-    "FIRST INSTINCT · first mood she tapped": f.atmoFirstClick ? atmoLabel(f.atmoFirstClick) : "-",
-    "FIRST INSTINCT · mood (when she pressed Next)": f.atmoAtNext ? atmoLabel(f.atmoAtNext) : "-",
-    "Changed her mind?": changed ? "Yes! Her final answers differ from her first instinct" : "No, same as her first instinct",
-    "Taps (food / mood / date changes / submits)": `${f.counts.foodClicks} / ${f.counts.atmoClicks} / ${f.counts.dateChanges} / ${f.counts.submits}`,
-    "First story picks (kept from her first run)": f.story?.length ? f.story.join("  |  ") : "-",
+    "Em đã đồng ý": j.acceptedAt ?? "-",
+    "Ngày": `${formatLong(j.date)} (${j.dateChoice === "custom" ? "em chọn ngày khác" : "đúng ngày anh hẹn"})`,
+    "Số lần nút Từ chối/Suy nghĩ trốn": String(j.dodges),
+    "BẢN NĂNG ĐẦU · nút em với tay trước": j.firstReach === "no" ? "Từ chối" : j.firstReach === "maybe" ? "Để em suy nghĩ" : "bấm thẳng đồng ý",
+    "BẢN NĂNG ĐẦU · cách thổi nến": j.blow ?? "-",
+    "BẢN NĂNG ĐẦU · thứ tự mở hộp quà": order || "-",
+    "Thẻ cào mở lúc": j.scratchedAt ?? "-",
+    "Món em thèm": j.foods.length ? j.foods.map(food).join(", ") : "-",
+    "Không khí": j.mood ? mood(j.mood) : "-",
+    "Lời nhắn": j.note || "-",
+    "Bắt đầu chơi lúc": j.startedAt ?? "-",
   });
-  for (const target of targets) {
+  for (const target of [n.endpointId, n.email].filter(Boolean)) {
     if (await post(target, body)) return true;
   }
   return false;

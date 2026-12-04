@@ -4,6 +4,8 @@ import { motion, useReducedMotion } from "framer-motion";
 
 type Props = {
   lit: boolean;
+  /** -1..1: how far the flames lean (swipe / breath). */
+  lean?: number;
   className?: string;
 };
 
@@ -21,7 +23,7 @@ const DRIPS_TOP = [
 ];
 
 /** An elegant two-tier cake drawn in SVG, with flickering (and extinguishable) candles. */
-export default function Cake({ lit, className = "" }: Props) {
+export default function Cake({ lit, lean = 0, className = "" }: Props) {
   const reduce = useReducedMotion();
   return (
     <div className={`relative mx-auto aspect-square w-[min(78vw,340px)] ${className}`}>
@@ -39,7 +41,7 @@ export default function Cake({ lit, className = "" }: Props) {
       <svg
         viewBox="0 0 320 320"
         role="img"
-        aria-label={lit ? "A birthday cake with three lit candles" : "A birthday cake with the candles blown out"}
+        aria-label={lit ? "Chiếc bánh sinh nhật với ba ngọn nến đang cháy" : "Chiếc bánh sinh nhật, nến đã được thổi tắt"}
         className="relative h-full w-full overflow-visible"
       >
         <defs>
@@ -110,8 +112,8 @@ export default function Cake({ lit, className = "" }: Props) {
               {/* flame */}
               <motion.g
                 initial={false}
-                animate={lit ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.15, y: -6 }}
-                transition={{ duration: reduce ? 0.01 : 0.55, delay: reduce ? 0 : i * 0.14, ease: "easeIn" }}
+                animate={lit ? { opacity: 1, scale: 1, rotate: lean * 32, skewX: lean * -18 } : { opacity: 0, scale: 0.15, y: -6 }}
+                transition={lit ? { type: "spring", stiffness: 260, damping: 14 } : { duration: reduce ? 0.01 : 0.55, delay: reduce ? 0 : i * 0.14, ease: "easeIn" }}
                 style={{ transformBox: "fill-box", transformOrigin: "50% 100%" }}
               >
                 <circle cx={c.x} cy={top - 18} r="22" fill="url(#flameGlow)" opacity="0.8" />
@@ -133,7 +135,7 @@ export default function Cake({ lit, className = "" }: Props) {
                     cx={c.x}
                     cy={top - 8}
                     r={3 + s}
-                    fill="#D9CDBD"
+                    fill="#CFC3D8"
                     initial={{ opacity: 0.55, y: 0, x: 0 }}
                     animate={{ opacity: 0, y: -44 - s * 12, x: (s - 1) * 9 }}
                     transition={{ duration: 2.2, delay: i * 0.14 + s * 0.2, ease: "easeOut" }}

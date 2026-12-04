@@ -20,7 +20,7 @@ type Particle = {
   vr: number;
 };
 
-const CONFETTI = ["#E9D6BD", "#A77B55", "#F1E9DD", "#D99A8B", "#E3B96B", "#C9A27E", "#F4C7A1"];
+const CONFETTI = ["#F6DDA5", "#E3AE6E", "#FFF1C9", "#F2A7A0", "#D9A55B", "#C9B8F0", "#FFD9B0"];
 const FIREWORK = ["#FFE2A3", "#F4B67A", "#F1E9DD", "#E8A2A0", "#E3B96B", "#FFD1B0"];
 const MAX_PARTICLES = 520;
 const rnd = (a: number, b: number) => a + Math.random() * (b - a);

@@ -27,12 +27,12 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#F1E9DD",
+  themeColor: "#0F0C18",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
+    <html lang="vi" className={`${serif.variable} ${sans.variable}`}>
       <body>{children}</body>
     </html>
   );

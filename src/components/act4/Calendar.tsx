@@ -20,7 +20,7 @@ type Props = {
   onChange: (iso: ISODate) => void;
 };
 
-const WEEKDAYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
+const WEEKDAYS = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
 
 /** A small, touch-friendly month calendar (Monday first). */
 export default function Calendar({ value, suggested, min, max, onChange }: Props) {
@@ -53,7 +53,7 @@ export default function Calendar({ value, suggested, min, max, onChange }: Props
           type="button"
           onClick={() => shift(-1)}
           disabled={!canPrev}
-          aria-label="Previous month"
+          aria-label="Tháng trước"
           className="flex h-11 w-11 items-center justify-center rounded-full text-mocha transition hover:bg-champagne disabled:opacity-30 disabled:hover:bg-transparent"
         >
           <ChevronLeft className="h-5 w-5" aria-hidden />
@@ -65,7 +65,7 @@ export default function Calendar({ value, suggested, min, max, onChange }: Props
           type="button"
           onClick={() => shift(1)}
           disabled={!canNext}
-          aria-label="Next month"
+          aria-label="Tháng sau"
           className="flex h-11 w-11 items-center justify-center rounded-full text-mocha transition hover:bg-champagne disabled:opacity-30 disabled:hover:bg-transparent"
         >
           <ChevronRight className="h-5 w-5" aria-hidden />
@@ -90,12 +90,12 @@ export default function Calendar({ value, suggested, min, max, onChange }: Props
               disabled={disabled}
               onClick={() => onChange(iso)}
               aria-pressed={selected}
-              aria-label={`${formatLong(iso)}${isSuggested ? ", the suggested date" : ""}`}
+              aria-label={`${formatLong(iso)}${isSuggested ? ", ngày anh hẹn" : ""}`}
               className={`relative mx-auto flex h-11 w-11 items-center justify-center rounded-full text-[15px] transition ${
                 selected
-                  ? "bg-mocha text-cream shadow-soft"
+                  ? "bg-gold-400 font-semibold text-night-900 shadow-glow"
                   : disabled
-                    ? "cursor-not-allowed text-milk"
+                    ? "cursor-not-allowed text-milk/60"
                     : "text-mocha hover:bg-champagne"
               }`}
             >
@@ -111,7 +111,7 @@ export default function Calendar({ value, suggested, min, max, onChange }: Props
         })}
       </div>
       <p className="mt-3 flex items-center justify-center gap-2 text-xs text-muted">
-        <span className="h-1.5 w-1.5 rounded-full bg-caramel" aria-hidden /> my first idea
+        <span className="h-1.5 w-1.5 rounded-full bg-caramel" aria-hidden /> ngày anh hẹn
       </p>
     </div>
   );

@@ -1,9 +1,9 @@
-import ExperienceSwitcher from "@/components/ExperienceSwitcher";
+import Journey from "@/components/Journey";
 
 export default function Page() {
   return (
     <main>
-      <ExperienceSwitcher />
+      <Journey />
     </main>
   );
 }

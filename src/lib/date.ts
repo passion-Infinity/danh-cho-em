@@ -52,7 +52,7 @@ export function daysInMonth(y: number, m: number): number {
 
 function fmt(iso: ISODate, options: Intl.DateTimeFormatOptions): string {
   const { y, m, d } = parseISO(iso);
-  return new Intl.DateTimeFormat("en-GB", { ...options, timeZone: "UTC" }).format(
+  return new Intl.DateTimeFormat("vi-VN", { ...options, timeZone: "UTC" }).format(
     new Date(Date.UTC(y, m - 1, d)),
   );
 }

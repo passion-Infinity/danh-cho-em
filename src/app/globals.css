@@ -2,12 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --cream: #f1e9dd;
-}
-
 html {
-  background: #f1e9dd;
+  background: #0f0c18;
   -webkit-tap-highlight-color: transparent;
   text-size-adjust: 100%;
 }
@@ -16,24 +12,21 @@ body {
   @apply bg-cream font-sans text-mocha antialiased;
   min-height: 100dvh;
   overflow-x: hidden;
+  overscroll-behavior-y: none;
   background-image:
-    radial-gradient(60rem 40rem at 15% -10%, rgba(233, 214, 189, 0.85), transparent 60%),
-    radial-gradient(50rem 36rem at 100% 100%, rgba(216, 196, 173, 0.55), transparent 60%);
+    radial-gradient(70rem 40rem at 50% 118%, rgba(227, 174, 110, 0.22), transparent 62%),
+    radial-gradient(50rem 36rem at 10% -10%, rgba(86, 64, 130, 0.35), transparent 60%),
+    linear-gradient(180deg, #0a0812 0%, #120e1f 55%, #1b1320 100%);
   background-attachment: fixed;
 }
 
-body.birthday-mode {
-  background-color: #3e3029;
-  background-image: none;
-}
-
 ::selection {
-  background: #e9d6bd;
-  color: #514034;
+  background: #e3ae6e;
+  color: #0f0c18;
 }
 
 :focus-visible {
-  outline: 2px solid #a77b55;
+  outline: 2px solid #e9c27f;
   outline-offset: 3px;
   border-radius: 12px;
 }
@@ -41,13 +34,28 @@ body.birthday-mode {
 @layer components {
   .font-display {
     @apply font-serif;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.005em;
   }
+  /* frosted-glass surface */
   .card-surface {
-    @apply rounded-3xl border border-milk/60 bg-paper/90 shadow-soft;
+    @apply rounded-3xl border border-milk/40 bg-paper/60 shadow-soft backdrop-blur-xl;
   }
   .field {
-    @apply w-full rounded-2xl border border-milk bg-paper/80 px-4 py-3.5 text-[15px] text-mocha shadow-[inset_0_1px_2px_rgba(81,64,52,0.06)] transition placeholder:text-muted/70 focus:border-caramel focus:bg-paper focus:outline-none focus:ring-4 focus:ring-champagne;
+    @apply w-full rounded-2xl border border-milk/50 bg-paper/60 px-4 py-3.5 text-[16px] text-mocha backdrop-blur transition placeholder:text-muted/60 focus:border-gold-400 focus:bg-paper/80 focus:outline-none focus:ring-4 focus:ring-gold-500/20;
+  }
+  /* things that must not scroll, select or pop a context menu while being touched */
+  .no-touch-scroll {
+    touch-action: none;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .gold-text {
+    background: linear-gradient(100deg, #f6dda5 10%, #e3ae6e 40%, #fff1c9 55%, #d9a55b 80%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 }
 
