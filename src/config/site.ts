@@ -36,9 +36,9 @@ export const siteConfig = {
 
   /** ✎ Thông tin trong thẻ cào bí mật + trên Golden Pass. */
   secret: {
-    place: "Một góc nhỏ ấm ánh nến — anh sẽ chở em tới tận nơi",
-    dressCode: "Màu em thích nhất, thêm một chút lấp lánh",
-    pickup: "18:30 — anh đứng trước cửa nhà em",
+    place: "Bí mật. Chỉ biết nơi đó có ánh nến, có hơi ấm, và có anh ngồi đối diện bé iu",
+    dressCode: "Mặc gì cũng xinh. Nhưng nếu có chút lấp lánh thì ánh nến sẽ ghen tị",
+    pickup: "18:30. Bé iu cứ thong thả trang điểm nhé, anh đứng chờ trước cửa, chờ bao lâu cũng được",
   },
 
   /** Chế độ xem của chủ nhà: ?key=<preview.key> (hiện trạng thái gửi mail). */
@@ -70,7 +70,7 @@ export const siteConfig = {
   keepsakes: [
     { id: "k1", emoji: "🌙", caption: "Lần đầu mình nói chuyện đến khuya", back: "Hôm đó anh đã biết: người này anh muốn nghe thêm cả đời." },
     { id: "k2", emoji: "🍜", caption: "Bữa ăn không cần chọn nhà hàng", back: "Ngồi đâu cũng ngon, miễn là em ngồi đối diện." },
-    { id: "k3", emoji: "🚗", caption: "Những chuyến anh làm tài xế", back: "Đón em đi vui vẻ, đưa em về bình an. Chức vụ này anh không nhường ai." },
+    { id: "k3", emoji: "🚗", caption: "Những chuyến anh làm tài xế", back: "Đón bé iu đi vui vẻ, đưa bé iu về bình an. Chức vụ này anh không nhường ai." },
     { id: "k4", emoji: "✨", caption: "Em lúc cười", back: "Cái này không chụp lại được. Anh nhớ bằng tim." },
   ] satisfies Keepsake[],
 
