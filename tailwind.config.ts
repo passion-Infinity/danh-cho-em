@@ -21,6 +21,7 @@ const config: Config = {
         champagne: "#3A2E40",
         muted: "#B5A596",
         gold: { 300: "#F6DDA5", 400: "#E9C27F", 500: "#D9A55B", 600: "#B9823D" },
+        lt: { cream: "#FBF5EA", beige: "#EADBC6", coffee: "#A47E64", blush: "#E8CBC3", gold: "#C8A15F", brown: "#4A2F25", wine: "#7B2D3B", muted: "#8A7566", paper: "#FFFBF3" },
         night: { 900: "#0A0812", 800: "#0F0C18", 700: "#171225" },
       },
       fontFamily: {
