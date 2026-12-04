@@ -11,8 +11,10 @@ export type MoodOption = { id: string; label: string; emoji: string };
 export type Privilege = { id: string; emoji: string; title: string; text: string };
 export type Keepsake = {
   id: string;
-  /** Ảnh thật: bỏ file vào /public/memories rồi điền "/memories/01.jpg". Để trống = thẻ chữ. */
+  /** Ảnh thật: bỏ file vào /public/memories rồi điền "/memories/01.jpg". */
   src?: string;
+  /** Hoặc một cảnh hoạt hình chibi có sẵn (dùng khi không có src). */
+  scene?: "winter" | "hands" | "candle" | "bouquet" | "heart";
   emoji: string;
   caption: string;
   /** Mặt sau của tấm polaroid. */
@@ -68,11 +70,11 @@ export const siteConfig = {
 
   /** ✎ Những tấm polaroid / thẻ kỷ niệm (4–6 tấm là đẹp). */
   keepsakes: [
-    { id: "k1", src: "/memories/01.jpg", emoji: "💐", caption: "Người giơ tay OK đáng yêu nhất", back: "Chỉ cần em cười là anh thấy mọi chuyện đều ổn." },
-    { id: "k2", src: "/memories/02.jpg", emoji: "📚", caption: "Em ở đâu, nơi đó tự nhiên dịu dàng", back: "Anh thích nhất là lúc em cười vu vơ mà chẳng biết có người đang nhìn." },
-    { id: "k3", src: "/memories/03.jpg", emoji: "🤝", caption: "Nắm tay em, đi đâu cũng thấy gần", back: "Đường xa cũng được, miễn tay em còn trong tay anh." },
-    { id: "k4", src: "/memories/04.jpg", emoji: "💙", caption: "Hai đứa, một trái tim, một ngón cái", back: "Em đáng yêu thế này, anh chỉ còn biết giơ ngón cái khen thôi." },
-    { id: "k5", src: "/memories/05.jpg", emoji: "✨", caption: "Đêm lạnh có em nên ấm", back: "Phố xá đông vui mấy cũng không bằng một khoảnh khắc có em bên cạnh." },
+    { id: "k1", scene: "winter", emoji: "🧣", caption: "Đêm lạnh có em nên ấm", back: "Phố xá đông vui mấy cũng không bằng một khoảnh khắc có em bên cạnh." },
+    { id: "k2", scene: "hands", emoji: "🤝", caption: "Nắm tay em, đi đâu cũng thấy gần", back: "Đường xa cũng được, miễn tay em còn trong tay anh." },
+    { id: "k3", scene: "candle", emoji: "🕯️", caption: "Một bàn nhỏ, hai ánh nến", back: "Anh không cần gì nhiều, chỉ cần một chỗ ngồi đối diện em." },
+    { id: "k4", scene: "bouquet", emoji: "💐", caption: "Em cười một cái là mọi chuyện đều ổn", back: "Hoa thì ai tặng cũng đẹp, nhưng người cầm hoa phải là em." },
+    { id: "k5", scene: "heart", emoji: "💙", caption: "Hai đứa, một trái tim, một ngón cái", back: "Em đáng yêu thế này, anh chỉ còn biết giơ ngón cái khen thôi." },
   ] satisfies Keepsake[],
 
   /** Những điều dễ thương của mùa đông, để anh biết em thật sự thích gì. */

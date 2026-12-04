@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { siteConfig, type Keepsake } from "@/config/site";
 import { copy } from "@/config/copy";
+import ChibiScene from "@/components/ui/ChibiScene";
 import Button from "@/components/ui/Button";
 import Stage, { Eyebrow, Title } from "@/components/ui/Stage";
 
@@ -11,7 +12,9 @@ function Face({ k }: { k: Keepsake }) {
   return (
     <div className="flex h-full flex-col rounded-md bg-[#f7efe0] p-3 pb-4 text-night-900 shadow-lift">
       <div className="relative flex-1 overflow-hidden rounded-sm bg-gradient-to-br from-[#e9c27f] via-[#d98e7a] to-[#6a4c8c]">
-        {k.src ? (
+        {k.scene && !k.src ? (
+          <ChibiScene scene={k.scene} />
+        ) : k.src ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${k.src}`} alt={k.caption} className="h-full w-full object-cover object-[50%_30%]" draggable={false} />
         ) : (
