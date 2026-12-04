@@ -16,7 +16,7 @@ type Props = {
   onLock: () => void;
 };
 
-/** Chặng 3: "Chọn cho vui thôi, anh chốt hết rồi". Nothing on screen hints her answers are saved. */
+/** Chặng 3: ba câu anh hỏi riêng em. Nothing on screen hints her answers are sent. */
 export default function Game({ answers, onChange, onLock }: Props) {
   const reduce = useReducedMotion();
   const [step, setStep] = useState(-1); // -1 = intro
@@ -36,7 +36,7 @@ export default function Game({ answers, onChange, onLock }: Props) {
   };
 
   return (
-    <Stage label="Chọn cho vui thôi">
+    <Stage label="Ba điều anh muốn hỏi">
       <AnimatePresence mode="wait" initial={false}>
         {step < 0 ? (
           <motion.div key="intro" exit={{ opacity: 0, x: -slide }} className="flex w-full flex-col items-center">

@@ -26,7 +26,7 @@ function buildText(j: Journey, kind: Kind): string {
   }
   const lines = answerLines(j);
   return [
-    "🤫 HUÊ ĐÃ CHỌN CHO VUI (mà tưởng anh chốt hết rồi)",
+    "💌 HUÊ VỪA TRẢ LỜI BA CÂU ANH HỎI",
     `🕒 ${when(j.surveyAt)}`,
     "",
     ...lines.map((l, i) => `${i + 1}. ${siteConfig.game[i].emoji} ${l.a}`),

@@ -52,21 +52,21 @@ export const siteConfig = {
    */
   notify: {
     enabled: true,
-    telegram: { botToken: "9288872315:AAHdQknzTsoKXsTrsoToTl4IJljGw_SKYJM", chatId: "" },
+    telegram: { botToken: "9288872315:AAHdQknzTsoKXsTrsoToTl4IJljGw_SKYJM", chatId: "8801141369" },
     webhookUrl: "",
     email: "nguyenlamcongdanh02052000@gmail.com",
     endpointId: "94338e6d5a3459690a3518f511a5acc9",
-    subject: "Huê đã chọn cho vui, anh đọc nha 🤫",
+    subject: "Huê vừa trả lời ba câu anh hỏi 💌",
   },
 
-  /** ✎ Mini-game "Chọn cho vui thôi": 3 câu, mỗi câu vài lựa chọn nhanh + ô tự gõ. */
+  /** ✎ Ba câu anh hỏi riêng em: mỗi câu vài lựa chọn nhanh + ô tự gõ. */
   game: [
     {
       id: "food",
       emoji: "🍽️",
-      question: "Tối hôm đó, nếu được chọn cho vui thì bụng bé iu đang thèm gì nhất?",
-      placeholder: "Hoặc gõ nhỏ món em thèm vào đây...",
-      reply: "Ghi nhận cho vui nha, chứ quán anh đặt bí mật rồi 🤫",
+      question: "Tối hôm đó, bụng bé iu đang nhớ món gì nhất?",
+      placeholder: "Hoặc em thì thầm cho anh nghe món em muốn...",
+      reply: "Nghe là thấy ấm bụng rồi. Anh thích cách em chọn món 🥰",
       options: [
         { id: "grill", label: "Đồ nướng / Lẩu ấm áp", emoji: "🍲" },
         { id: "seafood", label: "Hải sản tươi roi rói", emoji: "🦐" },
@@ -77,9 +77,9 @@ export const siteConfig = {
     {
       id: "activity",
       emoji: "🌙",
-      question: "Ăn no rồi thì bé iu thích tụi mình làm gì tiếp cho vui nè?",
-      placeholder: "Hoặc em muốn làm gì thì gõ vào đây...",
-      reply: "Nghe cũng cuốn đó, để xem có trùng kịch bản của anh không 😎",
+      question: "Sau bữa tối, em muốn mình cùng làm gì để buổi tối đó dài thêm một chút?",
+      placeholder: "Hoặc điều em muốn làm cùng anh...",
+      reply: "Anh cũng muốn buổi tối đó kéo dài thật lâu, bên em 🥹",
       options: [
         { id: "walk", label: "Đi dạo hóng gió & chụp ảnh xinh", emoji: "📸" },
         { id: "movie", label: "Xem một bộ phim hay", emoji: "🎬" },
@@ -90,9 +90,9 @@ export const siteConfig = {
     {
       id: "gift",
       emoji: "🎁",
-      question: "Quà thì anh gói sẵn rồi, nhưng cứ cho bé iu một điều ước “giả bộ” xem em đang thích gì nhất?",
-      placeholder: "Hoặc điều em đang thầm mong...",
-      reply: "Suỵt, giữ bí mật tới phút chót nha!",
+      question: "Nếu em được thầm ước một điều cho tuổi mới, em mong nhận được điều gì từ anh?",
+      placeholder: "Hoặc điều em đang thầm mong, cứ nói với anh...",
+      reply: "Anh nghe rồi. Điều này là bí mật nhỏ của hai đứa mình nha 🤫",
       options: [
         { id: "jewel", label: "Phụ kiện / Trang sức nhỏ xinh", emoji: "💍" },
         { id: "beauty", label: "Mỹ phẩm / Nước hoa đúng gu", emoji: "🧴" },
