@@ -41,11 +41,11 @@ export const copy = {
     blowMicOn: "Đang nghe hơi thở của em…",
     blowMicOff: "Mic không dùng được, lướt tay là được rồi",
     blowTap: "Hoặc chạm vào đây",
-    outTitle: { before: "Chúc mừng sinh nhật em… hơi sớm một chút!", today: "Chúc mừng sinh nhật em!", after: "Chúc mừng sinh nhật em, dù anh tới trễ!" },
+    outTitle: { before: "Sinh nhật em sắp tới rồi!", today: "Chúc mừng sinh nhật em!", after: "Chúc mừng sinh nhật em, dù anh tới trễ!" },
     message: {
       before: [
         "Cảm ơn bé iu đã sinh ra, đã lớn lên, và đã ghé vào cuộc đời anh.",
-        "Chưa tới ngày thật nên đây chỉ là buổi tổng duyệt. Anh xin giữ chỗ cạnh em từ bây giờ, và cả trong năm tuổi mới.",
+        "Anh đã đếm từng ngày đến sinh nhật em. Cây nến này anh thắp trước, để điều ước của em lên đường sớm một chút.",
         "Điều ước ban nãy, anh xin góp sức biến thành thật. Còn bây giờ, mời bé iu xem vài món quà nhỏ.",
       ],
       today: [

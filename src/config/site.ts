@@ -68,11 +68,11 @@ export const siteConfig = {
 
   /** ✎ Những tấm polaroid / thẻ kỷ niệm (4–6 tấm là đẹp). */
   keepsakes: [
-    { id: "k1", src: "/memories/01.jpg", emoji: "💐", caption: "Em giơ tay OK, anh thì không OK nổi", back: "Hoa thì anh mua, còn nụ cười này là em tự mang tới. Anh nhận hết, không trả lại đâu." },
-    { id: "k2", src: "/memories/02.jpg", emoji: "📚", caption: "Em đọc sách, còn anh đọc em", back: "Em chọn từng cuốn sách rất kỹ. Anh thì chỉ chọn một người, chọn xong là không đổi." },
-    { id: "k3", src: "/memories/03.jpg", emoji: "🤝", caption: "Tay em nằm gọn trong tay anh", back: "Em muốn nhìn đi đâu cũng được, miễn đừng buông tay. Anh nắm đủ chặt cho cả hai." },
-    { id: "k4", src: "/memories/04.jpg", emoji: "💙", caption: "Trái tim của em, ngón cái của anh", back: "Em gửi anh một trái tim. Anh gửi lại một lời khen duy nhất: em là nhất." },
-    { id: "k5", src: "/memories/05.jpg", emoji: "✨", caption: "Đêm lạnh mà có em nên ấm", back: "Đèn thành phố sáng rực nhưng anh không ngắm. Anh còn bận ngắm người đứng cạnh." },
+    { id: "k1", src: "/memories/01.jpg", emoji: "💐", caption: "Người giơ tay OK đáng yêu nhất", back: "Chỉ cần em cười là anh thấy mọi chuyện đều ổn." },
+    { id: "k2", src: "/memories/02.jpg", emoji: "📚", caption: "Em ở đâu, nơi đó tự nhiên dịu dàng", back: "Anh thích nhất là lúc em cười vu vơ mà chẳng biết có người đang nhìn." },
+    { id: "k3", src: "/memories/03.jpg", emoji: "🤝", caption: "Nắm tay em, đi đâu cũng thấy gần", back: "Đường xa cũng được, miễn tay em còn trong tay anh." },
+    { id: "k4", src: "/memories/04.jpg", emoji: "💙", caption: "Hai đứa, một trái tim, một ngón cái", back: "Em đáng yêu thế này, anh chỉ còn biết giơ ngón cái khen thôi." },
+    { id: "k5", src: "/memories/05.jpg", emoji: "✨", caption: "Đêm lạnh có em nên ấm", back: "Phố xá đông vui mấy cũng không bằng một khoảnh khắc có em bên cạnh." },
   ] satisfies Keepsake[],
 
   /** Những điều dễ thương của mùa đông, để anh biết em thật sự thích gì. */
