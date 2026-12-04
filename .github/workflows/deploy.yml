@@ -24,7 +24,8 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
-      - run: npm run build
+      # next/font downloads Google Fonts at build time; retry once if that request flakes
+      - run: npm run build || (sleep 20 && npm run build)
         env:
           GITHUB_PAGES: "true"
       - uses: actions/upload-pages-artifact@v3

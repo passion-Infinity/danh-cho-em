@@ -14,6 +14,7 @@ Next.js 14 · TypeScript · Tailwind · Framer Motion · static export (Vercel h
 - `src/config/site.ts` – ngày giờ, tên, **thông tin thẻ cào (`secret`)**, polaroid (`keepsakes`), mật mã, email nhận kết quả, nhạc (`music`). Mục có ✎ là nội dung mẫu cần sửa.
 - `src/config/copy.ts` – toàn bộ lời thoại.
 - Polaroid mặc định là cảnh hoạt hình chibi (`scene`); muốn dùng ảnh thật thì bỏ vào `public/memories/` rồi điền `src` trong `keepsakes`. Nhạc riêng: bỏ mp3 vào `public/music/` rồi thêm `{ title, src: "/music/ten.mp3" }` vào `music.tracks` (phát lần lượt, có nút chuyển bài). Mặc định là nhạc hộp tự tạo (Für Elise, Canon, Greensleeves, Happy Birthday). Nhạc tự bật ở lần chạm đầu tiên vì trình duyệt không cho phát tiếng trước khi người dùng chạm.
+- Chơi lại từ đầu trên máy anh: mở `/?key=<key>&reset=1` (xoá tiến trình đã lưu trên máy đó).
 - Đổi `preview.key`, rồi mở `/?key=<key>` để thấy trạng thái gửi mail ở Golden Pass.
 
 ## Email

@@ -38,6 +38,17 @@ export default function Journey() {
 
   // initial load
   useEffect(() => {
+    // host tool: ?key=<preview.key>&reset=1 wipes saved progress on this device so you can replay from the start
+    const q = new URLSearchParams(window.location.search);
+    if (siteConfig.preview.enabled && q.get("key") === siteConfig.preview.key && q.get("reset") === "1") {
+      try {
+        window.localStorage.removeItem(siteConfig.storageKey);
+        window.localStorage.removeItem(`${siteConfig.storageKey}:unlocked`);
+      } catch {
+        /* ignore */
+      }
+      window.history.replaceState(null, "", `${window.location.pathname}?key=${encodeURIComponent(siteConfig.preview.key)}`);
+    }
     const loaded = loadJourney();
     const gate = siteConfig.access.enabled && !isUnlocked();
     if (gate) loaded.stage = "lock";
