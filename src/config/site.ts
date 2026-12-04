@@ -1,6 +1,6 @@
 /**
  * ─────────────────────────────────────────────────────────────
- *  A LITTLE DATE FOR US — cấu hình chính (settings + dữ liệu)
+ *  MỘT LÁ THƯ GỬI HUÊ — cấu hình chính (settings + dữ liệu)
  *  Mọi câu chữ nằm ở ./copy.ts. Những chỗ có dấu ✎ là nội dung
  *  mẫu: hãy sửa thành của riêng anh trước khi gửi link.
  * ─────────────────────────────────────────────────────────────
@@ -8,16 +8,15 @@
 
 export type GameQuestion = {
   id: string;
-  emoji: string;
   question: string;
   placeholder: string;
   reply: string;
-  options: { id: string; label: string; emoji: string }[];
+  options: { id: string; label: string }[];
 };
 
 export const siteConfig = {
-  title: "Gửi Huê — Có một chuyện nhỏ anh muốn nói",
-  description: "Bé iu mở ra xem nha, mất 1 phút của em thôi...",
+  title: "Gửi Huê — Một lá thư đến sớm trước giờ G",
+  description: "Người gửi: Anh Danh. Chạm để mở niêm phong...",
   timezone: "Asia/Ho_Chi_Minh",
 
   /** Ngày hẹn (YYYY-MM-DD) và giờ bắt đầu. Cũng là sinh nhật em. */
@@ -25,14 +24,16 @@ export const siteConfig = {
   startTime: "19:00",
   durationHours: 3,
 
-  /** ✎ Tên hiển thị trên Golden Pass. Để trống = "Em" / "Anh". */
+  /** ✎ Tên hiển thị. Để trống = "Em" / "Anh". */
   names: { her: "Huê", him: "Danh" },
 
-  /** ✎ Thông tin trong thẻ cào bí mật + trên Golden Pass. */
+  /**
+   * ✎ Nội dung trên tấm vé. Ngày giờ lấy từ inviteDate + startTime ở trên
+   * (muốn đổi ngày hay giờ thì sửa hai dòng đó).
+   */
   secret: {
-    place: "Bí mật tới phút chót",
-    dressCode: "Chỉ cần bé iu thật xinh",
-    pickup: "18:30. Bé iu cứ thong thả trang điểm nhé, anh đứng chờ trước cửa, chờ bao lâu cũng được",
+    place: "Bí mật. Anh Danh sẽ qua tận nơi đón em",
+    dressCode: "Bất cứ bộ đồ nào khiến em thấy mình xinh đẹp và thoải mái nhất",
   },
 
   /** Chế độ xem của chủ nhà: ?key=<preview.key> (hiện trạng thái gửi mail). */
@@ -56,53 +57,50 @@ export const siteConfig = {
     webhookUrl: "",
     email: "nguyenlamcongdanh02052000@gmail.com",
     endpointId: "94338e6d5a3459690a3518f511a5acc9",
-    subject: "Huê vừa trả lời ba câu anh hỏi 💌",
+    subject: "Huê vừa chọn xong ba câu anh hỏi",
   },
 
-  /** ✎ Ba câu anh hỏi riêng em: mỗi câu vài lựa chọn nhanh + ô tự gõ. */
+  /** ✎ Ba câu hỏi ở chặng 3: mỗi câu vài thẻ chọn nhanh + ô tự viết. */
   game: [
     {
       id: "food",
-      emoji: "🍽️",
-      question: "Tối hôm đó, bụng bé iu đang nhớ món gì nhất?",
-      placeholder: "Hoặc em thì thầm cho anh nghe món em muốn...",
-      reply: "Nghe là thấy ấm bụng rồi. Anh thích cách em chọn món 🥰",
+      question: "Nếu được chọn cho vui, tối hôm đó em đang muốn thưởng thức hương vị gì nhất?",
+      placeholder: "Hoặc viết món em đang thèm vào đây...",
+      reply: "Anh ghi nhận để chấm điểm độ hiểu nhau nha, còn quán thì anh giữ bí mật tới phút chót.",
       options: [
-        { id: "grill", label: "Đồ nướng / Lẩu ấm áp", emoji: "🍲" },
-        { id: "seafood", label: "Hải sản tươi roi rói", emoji: "🦐" },
-        { id: "steak", label: "Steak / Đồ Âu lãng mạn", emoji: "🥩" },
-        { id: "sushi", label: "Sushi / Đồ Nhật", emoji: "🍣" },
+        { id: "grill", label: "Đồ nướng hoặc lẩu ấm áp" },
+        { id: "seafood", label: "Hải sản tươi ngon" },
+        { id: "european", label: "Bữa tối kiểu Âu lãng mạn" },
+        { id: "japanese", label: "Ẩm thực Nhật tinh tế" },
       ],
     },
     {
       id: "activity",
-      emoji: "🌙",
-      question: "Sau bữa tối, em muốn mình cùng làm gì để buổi tối đó dài thêm một chút?",
-      placeholder: "Hoặc điều em muốn làm cùng anh...",
-      reply: "Anh cũng muốn buổi tối đó kéo dài thật lâu, bên em 🥹",
+      question: "Sau bữa tối, điều gì sẽ khiến buổi hẹn của tụi mình trọn vẹn hơn?",
+      placeholder: "Hoặc một ý tưởng khác của riêng em...",
+      reply: "Một lựa chọn rất đúng gu em. Để xem có trùng với lịch trình anh đã sắp xếp không nhé.",
       options: [
-        { id: "walk", label: "Đi dạo hóng gió & chụp ảnh xinh", emoji: "📸" },
-        { id: "movie", label: "Xem một bộ phim hay", emoji: "🎬" },
-        { id: "chill", label: "Ngồi quán acoustic / rooftop chill", emoji: "🎶" },
-        { id: "workshop", label: "Đi workshop làm đồ đôi", emoji: "🏺" },
+        { id: "walk", label: "Dạo phố hóng gió và chụp vài tấm hình" },
+        { id: "movie", label: "Cùng xem một bộ phim hay" },
+        { id: "chill", label: "Ngồi một góc acoustic hoặc rooftop yên tĩnh" },
+        { id: "craft", label: "Cùng làm một món đồ nhỏ kỷ niệm" },
       ],
     },
     {
       id: "gift",
-      emoji: "🎁",
-      question: "Nếu em được thầm ước một điều cho tuổi mới, em mong nhận được điều gì từ anh?",
-      placeholder: "Hoặc điều em đang thầm mong, cứ nói với anh...",
-      reply: "Anh nghe rồi. Điều này là bí mật nhỏ của hai đứa mình nha 🤫",
+      question: "Quà thì anh đã gói ghém xong xuôi rồi, nhưng nếu được ước thêm một điều nhỏ, em đang thích gì?",
+      placeholder: "Hoặc điều em đang thầm mong muốn...",
+      reply: "Suỵt, giữ bí mật này giữa hai đứa mình thôi nha.",
       options: [
-        { id: "jewel", label: "Phụ kiện / Trang sức nhỏ xinh", emoji: "💍" },
-        { id: "beauty", label: "Mỹ phẩm / Nước hoa đúng gu", emoji: "🧴" },
-        { id: "trip", label: "Một chuyến đi chơi xa cùng anh", emoji: "✈️" },
-        { id: "anything", label: "Gì cũng được miễn là anh Danh tặng ❤️", emoji: "🥰" },
+        { id: "accessory", label: "Một món phụ kiện nhỏ xinh" },
+        { id: "perfume", label: "Nước hoa hoặc món đồ chăm sóc bản thân" },
+        { id: "trip", label: "Một chuyến đi trốn cùng anh" },
+        { id: "together", label: "Chỉ cần ở cạnh anh là đủ rồi" },
       ],
     },
   ] as GameQuestion[],
 
-  storageKey: "a-little-date-for-us:v3",
+  storageKey: "a-little-date-for-us:v4",
 
   /**
    * Nhạc: mặc định là nhạc hộp tự tạo trong trình duyệt (Jingle Bells, Silent Night, We Wish You a Merry Christmas, Happy Birthday).

@@ -1,11 +1,11 @@
 import type { Config } from "tailwindcss";
 
 /**
- * "Midnight Sparkle & Warm Candlelight".
+ * "Giấy mỹ thuật & ánh nến".
  * Token names are kept semantic so components read the same in any theme:
- *   cream     page background        mocha     main text (warm ivory)
+ *   cream     page background        mocha     main text (warm charcoal brown)
  *   paper     glass surface base     muted     secondary text
- *   milk      hairlines / borders    caramel   candle-gold accent
+ *   milk      hairlines / borders    caramel   bronze accent for small labels
  *   champagne soft highlight surface
  */
 const config: Config = {
@@ -13,26 +13,26 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        cream: "#0F0C18",
-        paper: "#1D1727",
-        milk: "#8A7360",
-        mocha: "#F3E6CF",
-        caramel: "#E3AE6E",
-        champagne: "#3A2E40",
-        muted: "#B5A596",
-        gold: { 300: "#F6DDA5", 400: "#E9C27F", 500: "#D9A55B", 600: "#B9823D" },
-        night: { 900: "#0A0812", 800: "#0F0C18", 700: "#171225" },
+        cream: "#FAF6F0",
+        paper: "#FFFCF7",
+        milk: "#D9C7AE",
+        mocha: "#2C221E",
+        caramel: "#9A7442",
+        champagne: "#F1E7D6",
+        muted: "#7A6A5E",
+        wine: "#8B2635",
+        gold: { 300: "#E6D2B0", 400: "#C59B6D", 500: "#B08650", 600: "#8E6A3A" },
+        night: { 900: "#2C221E", 800: "#3A2E28", 700: "#4A3C34" },
       },
       fontFamily: {
         serif: ["var(--font-serif)", "Georgia", "serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-        script: ["var(--font-script)", "cursive"],
       },
       borderRadius: { "4xl": "2rem" },
       boxShadow: {
-        soft: "0 10px 30px -12px rgba(0,0,0,0.55)",
-        lift: "0 22px 50px -18px rgba(0,0,0,0.7)",
-        glow: "0 0 40px -4px rgba(233,194,127,0.55)",
+        soft: "0 10px 30px -14px rgba(44,34,30,0.22)",
+        lift: "0 24px 50px -22px rgba(44,34,30,0.35)",
+        glow: "0 0 30px -6px rgba(197,155,109,0.55)",
       },
       keyframes: {
         flicker: {
@@ -50,6 +50,10 @@ const config: Config = {
           "45%": { transform: "rotate(-3deg) translateY(-2px)" },
           "60%": { transform: "rotate(0deg)" },
         },
+        pulseGlow: {
+          "0%,100%": { boxShadow: "0 0 0 0 rgba(139,38,53,0.0), 0 0 14px 2px rgba(139,38,53,0.28)" },
+          "50%": { boxShadow: "0 0 0 6px rgba(139,38,53,0.06), 0 0 26px 6px rgba(139,38,53,0.42)" },
+        },
         spinSlow: { to: { transform: "rotate(360deg)" } },
         eq: { "0%,100%": { transform: "scaleY(0.3)" }, "50%": { transform: "scaleY(1)" } },
         shimmer: { "0%": { backgroundPosition: "200% 0" }, "100%": { backgroundPosition: "-200% 0" } },
@@ -59,6 +63,7 @@ const config: Config = {
         glow: "glow 3.6s ease-in-out infinite",
         wiggle: "wiggle 2.6s ease-in-out infinite",
         spinSlow: "spinSlow 5s linear infinite",
+        pulseGlow: "pulseGlow 3s ease-in-out infinite",
         eq: "eq 0.9s ease-in-out infinite",
         shimmer: "shimmer 5s linear infinite",
       },

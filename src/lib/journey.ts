@@ -1,8 +1,7 @@
-import { isValidISO, type ISODate } from "./date";
 import { siteConfig } from "@/config/site";
 
-export type Stage = "lock" | "hook" | "ritual" | "game" | "ticket" | "pass";
-export const STAGES: Stage[] = ["lock", "hook", "ritual", "game", "ticket", "pass"];
+export type Stage = "lock" | "ritual" | "game" | "ticket";
+export const STAGES: Stage[] = ["lock", "ritual", "game", "ticket"];
 
 export type GameAnswer = { pick: string[]; text: string };
 
@@ -15,22 +14,20 @@ export type Journey = {
   startedAt?: string;
   /** First time: how she opened the envelope. */
   blow?: "swipe" | "tap";
-  /** How many times she tried to press the "Để sau" button. */
-  dodges: number;
   /** Answers to the mini-game questions, in config order. */
   game: GameAnswer[];
-  /** When she locked her answers; the survey is sent silently from then on. */
+  /** When she locked her answers (the silent send starts from here). */
   surveyAt?: string;
-  surveySent?: boolean;
-  date?: ISODate;
+  /** When she confirmed the ticket. */
   acceptedAt?: string;
-  acceptSent?: boolean;
+  /** Delivery receipts like "survey:telegram", so a retry never repeats a channel that already worked. */
+  sentTo: string[];
   /** Set when her answers could not be stored on this device. */
   storageFailed?: boolean;
 };
 
 const emptyGame = (): GameAnswer[] => siteConfig.game.map(() => ({ pick: [], text: "" }));
-const empty = (): Journey => ({ stage: "lock", dodges: 0, game: emptyGame() });
+const empty = (): Journey => ({ stage: "lock", game: emptyGame(), sentTo: [] });
 
 const key = () => siteConfig.storageKey;
 const unlockKey = () => `${siteConfig.storageKey}:unlocked`;
@@ -46,7 +43,6 @@ export function loadJourney(): Journey {
       stage: STAGES.includes(d.stage as Stage) ? (d.stage as Stage) : "lock",
       startedAt: typeof d.startedAt === "string" ? d.startedAt : undefined,
       blow: d.blow === "swipe" || d.blow === "tap" ? d.blow : undefined,
-      dodges: Number.isFinite(Number(d.dodges)) ? Math.max(0, Math.min(99, Number(d.dodges))) : 0,
       game: siteConfig.game.map((q, i) => {
         const r = (g[i] ?? {}) as Record<string, unknown>;
         const ids = q.options.map((o) => o.id);
@@ -56,10 +52,8 @@ export function loadJourney(): Journey {
         };
       }),
       surveyAt: typeof d.surveyAt === "string" ? d.surveyAt : undefined,
-      surveySent: d.surveySent === true,
-      date: isValidISO(d.date) ? d.date : undefined,
       acceptedAt: typeof d.acceptedAt === "string" ? d.acceptedAt : undefined,
-      acceptSent: d.acceptSent === true,
+      sentTo: Array.isArray(d.sentTo) ? d.sentTo.filter((x): x is string => typeof x === "string").slice(0, 12) : [],
     };
   } catch {
     return empty();

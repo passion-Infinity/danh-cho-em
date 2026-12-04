@@ -41,12 +41,12 @@ export default function HostTools() {
       <button onClick={check} disabled={busy} className="min-h-[48px] rounded-full bg-gold-400 px-7 font-semibold text-night-900">
         {busy ? "Đang tìm…" : "Tìm chatId của anh"}
       </button>
-      {err && <p className="text-sm text-gold-300">{err}</p>}
-      {chats && chats.length === 0 && <p className="text-sm text-gold-300">Chưa thấy tin nhắn nào. Anh nhắn “hi” cho bot rồi bấm lại nhé.</p>}
+      {err && <p className="text-sm text-wine">{err}</p>}
+      {chats && chats.length === 0 && <p className="text-sm text-wine">Chưa thấy tin nhắn nào. Anh nhắn “hi” cho bot rồi bấm lại nhé.</p>}
       {chats?.map((c) => (
         <p key={c.id} className="rounded-2xl border border-gold-400/60 px-5 py-3 text-mocha">
           {c.name && <span className="block text-xs text-muted">{c.name}</span>}
-          <span className="select-all font-display text-3xl text-gold-300">{c.id}</span>
+          <span className="select-all font-display text-3xl text-wine">{c.id}</span>
         </p>
       ))}
     </main>

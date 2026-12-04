@@ -24,7 +24,7 @@ export function buildICS(date: ISODate): string {
     `DTEND:${end}`,
     `SUMMARY:${esc(copy.calendarEvent.title)}`,
     `LOCATION:${esc(s.place)}`,
-    `DESCRIPTION:${esc(`${copy.pass.dress}: ${s.dressCode}\n${copy.pass.pickup}: ${s.pickup}`)}`,
+    `DESCRIPTION:${esc(`${copy.ticket.dress}: ${s.dressCode}`)}`,
     "BEGIN:VALARM",
     "TRIGGER:-PT3H",
     "ACTION:DISPLAY",

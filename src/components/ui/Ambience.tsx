@@ -4,14 +4,12 @@ import { useEffect, useRef } from "react";
 import { useReducedMotion } from "framer-motion";
 
 /**
- * Fixed background canvas: faint twinkling stars + slow golden fireflies.
+ * Fixed background canvas: a few slow motes of gold dust in warm light.
  * Capped at 2x DPR, paused when the tab is hidden, static when reduced motion.
  */
-export default function Ambience({ warmth = 0 }: { warmth?: number }) {
+export default function Ambience() {
   const ref = useRef<HTMLCanvasElement>(null);
   const reduce = useReducedMotion();
-  const warm = useRef(warmth);
-  warm.current = warmth;
 
   useEffect(() => {
     const canvas = ref.current;
@@ -19,60 +17,45 @@ export default function Ambience({ warmth = 0 }: { warmth?: number }) {
     if (!canvas || !ctx) return;
     let w = 0;
     let h = 0;
-    let dpr = 1;
     const r = (a: number, b: number) => a + Math.random() * (b - a);
-    type Star = { x: number; y: number; s: number; p: number; v: number };
-    type Fly = { x: number; y: number; a: number; sp: number; p: number; s: number };
-    let stars: Star[] = [];
-    let flies: Fly[] = [];
+    type Mote = { x: number; y: number; s: number; sp: number; p: number; d: number };
+    let motes: Mote[] = [];
 
     const resize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = window.innerWidth;
       h = window.innerHeight;
       canvas.width = w * dpr;
       canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.round(Math.min(110, (w * h) / 9000));
-      stars = Array.from({ length: n }, () => ({ x: r(0, w), y: r(0, h), s: r(0.4, 1.5), p: r(0, 6.28), v: r(0.6, 1.8) }));
-      flies = Array.from({ length: w < 600 ? 12 : 20 }, () => ({ x: r(0, w), y: r(0, h), a: r(0, 6.28), sp: r(6, 16), p: r(0, 6.28), s: r(1.4, 3) }));
+      const n = w < 600 ? 14 : 24;
+      motes = Array.from({ length: n }, () => ({ x: r(0, w), y: r(0, h), s: r(1.2, 3), sp: r(4, 10), p: r(0, 6.28), d: r(-3, 3) }));
     };
     resize();
     window.addEventListener("resize", resize);
 
-    let raf = 0;
-    let last = performance.now();
     const draw = (t: number, dt: number) => {
       ctx.clearRect(0, 0, w, h);
-      for (const s of stars) {
-        const tw = reduce ? 0.7 : 0.45 + 0.55 * Math.sin(t / 1000 * s.v + s.p);
-        ctx.globalAlpha = Math.max(0.08, tw) * 0.9;
-        ctx.fillStyle = "#fff4dc";
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.s, 0, 6.283);
-        ctx.fill();
-      }
-      for (const f of flies) {
+      for (const m of motes) {
         if (!reduce) {
-          f.a += r(-0.6, 0.6) * dt;
-          f.x += Math.cos(f.a) * f.sp * dt;
-          f.y += Math.sin(f.a) * f.sp * dt - 2 * dt;
-          if (f.x < -20) f.x = w + 20;
-          if (f.x > w + 20) f.x = -20;
-          if (f.y < -20) f.y = h + 20;
-          if (f.y > h + 20) f.y = -20;
+          m.y -= m.sp * dt;
+          m.x += m.d * dt + Math.sin(t / 2600 + m.p) * 4 * dt;
+          if (m.y < -10) {
+            m.y = h + 10;
+            m.x = r(0, w);
+          }
         }
-        const o = 0.35 + 0.65 * Math.abs(Math.sin(t / 1400 + f.p));
-        const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.s * 6);
-        g.addColorStop(0, `rgba(255,214,140,${0.85 * o * (0.6 + warm.current * 0.4)})`);
-        g.addColorStop(1, "rgba(255,190,100,0)");
-        ctx.globalAlpha = 1;
+        const o = 0.25 + 0.4 * Math.abs(Math.sin(t / 2200 + m.p));
+        const g = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.s * 4);
+        g.addColorStop(0, `rgba(197,155,109,${o})`);
+        g.addColorStop(1, "rgba(197,155,109,0)");
         ctx.fillStyle = g;
-        ctx.fillRect(f.x - f.s * 6, f.y - f.s * 6, f.s * 12, f.s * 12);
+        ctx.fillRect(m.x - m.s * 4, m.y - m.s * 4, m.s * 8, m.s * 8);
       }
-      ctx.globalAlpha = 1;
     };
 
+    let raf = 0;
+    let last = performance.now();
     const loop = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;

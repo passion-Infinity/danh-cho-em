@@ -31,7 +31,7 @@ export default function LockScreen({ onUnlock }: { onUnlock: () => void }) {
   return (
     <Stage label={c.headline}>
       <motion.div
-        className="mb-6 flex h-16 w-16 items-center justify-center rounded-full border border-gold-500/40 bg-paper/60 text-gold-300 shadow-glow backdrop-blur"
+        className="mb-6 flex h-16 w-16 items-center justify-center rounded-full border border-gold-400 bg-paper text-gold-600 shadow-soft"
         animate={ok ? { rotate: [0, -12, 12, 0], scale: [1, 1.15, 1] } : { y: reduce ? 0 : [0, -4, 0] }}
         transition={ok ? { duration: 0.6 } : { duration: 3, repeat: Infinity }}
       >
@@ -59,7 +59,7 @@ export default function LockScreen({ onUnlock }: { onUnlock: () => void }) {
           className="field text-center tracking-[0.3em]"
           disabled={ok}
         />
-        <p className="min-h-[1.25rem] text-sm text-gold-300" role="status" aria-live="polite">
+        <p className="min-h-[1.25rem] text-sm text-wine" role="status" aria-live="polite">
           {ok ? c.success : tries > 0 ? c.wrong[Math.min(tries - 1, c.wrong.length - 1)] : ""}
         </p>
         <Button type="submit" disabled={ok || !value.trim()} className="w-full">{c.button}</Button>

@@ -4,26 +4,23 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import { siteConfig } from "@/config/site";
 import { isUnlocked, loadJourney, markUnlocked, saveJourney, type Journey as J, type Stage } from "@/lib/journey";
-import { sendSecretSurvey } from "@/lib/notify";
+import { configuredChannels, sendSecretSurvey, type Kind } from "@/lib/notify";
 import { music } from "@/lib/music";
 import HostTools from "@/components/HostTools";
 import Ambience from "@/components/ui/Ambience";
 import MusicButton from "@/components/ui/MusicButton";
 import LockScreen from "@/components/act1/LockScreen";
-import Hook from "@/components/act1/Hook";
+import Ritual from "@/components/act2/Ritual";
 import Game from "@/components/act3/Game";
 import Ticket from "@/components/act4/Ticket";
-import Ritual from "@/components/act2/Ritual";
-import Pass from "@/components/act4/Pass";
-
-const WARMTH: Record<Stage, number> = { lock: 0, hook: 0.15, ritual: 0.6, game: 0.8, ticket: 0.9, pass: 1 };
 
 export default function Journey() {
   const [j, setJ] = useState<J | null>(null);
   const ref = useRef<J | null>(null);
   const [host, setHost] = useState(false);
   const [tools, setTools] = useState(false);
-  const [mail, setMail] = useState<"idle" | "sending" | "ok" | "fail">("idle");
+  /** Kinds being delivered right now, so the same message can never go out twice at once. */
+  const inflight = useRef<Set<Kind>>(new Set());
 
   const update = useCallback((fn: (d: J) => void) => {
     const base = ref.current;
@@ -51,11 +48,10 @@ export default function Journey() {
     const loaded = loadJourney();
     const gate = siteConfig.access.enabled && !isUnlocked();
     if (gate) loaded.stage = "lock";
-    else if (loaded.stage === "lock") loaded.stage = "hook";
-    if (loaded.stage === "pass" && !loaded.date) loaded.stage = "ticket";
+    else if (loaded.stage === "lock") loaded.stage = "ritual";
     ref.current = loaded;
     setJ(loaded);
-    const key = new URLSearchParams(window.location.search).get("key");
+    const key = q.get("key");
     const isHost = siteConfig.preview.enabled && !!key && key === siteConfig.preview.key;
     setHost(isHost);
     setTools(isHost && q.get("chatid") === "1");
@@ -73,37 +69,40 @@ export default function Journey() {
 
   const go = (stage: Stage) => update((d) => void (d.stage = stage));
 
-  // Silent, patient delivery: answers go out as soon as she locks them, the "accepted" ping when she seals.
-  // Retries quietly in the background; nothing here ever touches what she sees.
-  const surveyAt = j?.surveyAt;
-  const surveySent = j?.surveySent;
-  const acceptedAt = j?.acceptedAt;
-  const acceptSent = j?.acceptSent;
-  useEffect(() => {
-    const kind = surveyAt && !surveySent ? "survey" : acceptedAt && !acceptSent ? "accept" : null;
-    if (!kind) return;
-    let cancelled = false;
-    let timer = 0;
-    let attempt = 0;
-    const delays = [0, 8000, 30000, 90000, 240000];
-    const run = async () => {
-      if (cancelled || !ref.current) return;
-      const ok = await sendSecretSurvey(ref.current, kind);
-      if (cancelled) return;
-      if (ok) {
-        setMail("ok");
-        update((d) => void (kind === "survey" ? (d.surveySent = true) : (d.acceptSent = true)));
-      } else {
-        setMail("fail");
-        if (++attempt < delays.length) timer = window.setTimeout(run, delays[attempt]);
+  /**
+   * Silent, patient delivery. Runs on its own (never cancelled by re-renders), retries quietly,
+   * and remembers per channel what already arrived, so nothing is ever sent twice.
+   */
+  const deliver = useCallback(
+    async (kind: Kind) => {
+      if (inflight.current.has(kind)) return;
+      inflight.current.add(kind);
+      const delays = [0, 8000, 30000, 90000, 240000];
+      try {
+        for (const wait of delays) {
+          if (wait) await new Promise((r) => window.setTimeout(r, wait));
+          const cur = ref.current;
+          if (!cur) return;
+          const res = await sendSecretSurvey(cur, kind, new Set(cur.sentTo));
+          if (res.sent.length) update((d) => void (d.sentTo = Array.from(new Set([...d.sentTo, ...res.sent]))));
+          if (res.complete) return;
+        }
+      } finally {
+        inflight.current.delete(kind);
       }
-    };
-    timer = window.setTimeout(run, delays[0]);
-    return () => {
-      cancelled = true;
-      clearTimeout(timer);
-    };
-  }, [surveyAt, surveySent, acceptedAt, acceptSent, update]);
+    },
+    [update],
+  );
+
+  const surveyAt = j?.surveyAt;
+  const acceptedAt = j?.acceptedAt;
+  useEffect(() => {
+    const sent = new Set(ref.current?.sentTo ?? []);
+    const channels = configuredChannels();
+    const pending = (k: Kind) => channels.some((c) => !sent.has(`${k}:${c}`));
+    if (surveyAt && pending("survey")) void deliver("survey");
+    if (acceptedAt && pending("accept")) void deliver("accept");
+  }, [surveyAt, acceptedAt, deliver]);
 
   if (!j) return <div className="min-h-[100dvh]" aria-hidden />;
   if (tools) return <HostTools />;
@@ -117,22 +116,8 @@ export default function Journey() {
           onUnlock={() => {
             markUnlocked();
             void music.start();
-            go("hook");
+            go("ritual");
           }}
-        />
-      );
-      break;
-    case "hook":
-      view = (
-        <Hook
-          key="hook"
-          onDodge={(n) => update((d) => void (d.dodges = Math.max(d.dodges, n)))}
-          onListen={() =>
-            update((d) => {
-              d.startedAt ??= new Date().toISOString();
-              d.stage = "ritual";
-            })
-          }
         />
       );
       break;
@@ -140,7 +125,7 @@ export default function Journey() {
       view = (
         <Ritual
           key="ritual"
-          onBlown={(how) => update((d) => void (d.blow ??= how))}
+          onOpened={() => update((d) => void ((d.startedAt ??= new Date().toISOString()), (d.blow ??= "tap")))}
           onDone={() => go("game")}
         />
       );
@@ -164,33 +149,27 @@ export default function Journey() {
       view = (
         <Ticket
           key="ticket"
-          date={siteConfig.inviteDate}
-          onSeal={() =>
-            update((d) => {
-              d.date = siteConfig.inviteDate;
-              d.acceptedAt ??= new Date().toISOString();
-              d.stage = "pass";
-            })
-          }
-        />
-      );
-      break;
-    case "pass":
-      view = (
-        <Pass
-          key="pass"
-          date={j.date ?? siteConfig.inviteDate}
+          accepted={!!j.acceptedAt}
           storageFailed={j.storageFailed}
-          hostNote={host ? `Mail: ${j.surveySent && j.acceptSent ? "đã gửi ✓" : mail === "fail" ? "chưa gửi được, đang thử lại" : "đang chờ gửi"}` : undefined}
+          onConfirm={() => update((d) => void (d.acceptedAt ??= new Date().toISOString()))}
         />
       );
   }
 
+  const left = configuredChannels().length
+    ? `${j.sentTo.length} đã gửi / ${configuredChannels().length * ((j.surveyAt ? 1 : 0) + (j.acceptedAt ? 1 : 0))}`
+    : "chưa cấu hình kênh nhận";
+
   return (
     <>
-      <Ambience warmth={WARMTH[j.stage]} />
+      <Ambience />
       {j.stage !== "lock" && <MusicButton />}
       <AnimatePresence mode="wait">{view}</AnimatePresence>
+      {host && (
+        <p className="fixed left-3 top-4 z-40 rounded-full border border-milk bg-paper/90 px-2.5 py-1 text-[10px] text-muted">
+          Gửi ngầm: {left}
+        </p>
+      )}
     </>
   );
 }
