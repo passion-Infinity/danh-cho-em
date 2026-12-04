@@ -67,8 +67,8 @@ export function downloadPassPNG(date: ISODate): void {
   ctx.fillText(copy.pass.admit.toUpperCase(), W / 2, 150);
   ctx.fillStyle = gold;
   ctx.font = "italic 600 88px Georgia, serif";
-  ctx.fillText("Birthday", W / 2, 270);
-  ctx.fillText("Golden Pass", W / 2, 360);
+  ctx.fillText("Vé hẹn hò", W / 2, 270);
+  ctx.fillText("sinh nhật", W / 2, 360);
 
   ctx.fillStyle = "#F3E6CF";
   ctx.font = "500 40px Georgia, serif";
@@ -117,7 +117,7 @@ export function downloadPassPNG(date: ISODate): void {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "birthday-golden-pass.png";
+    a.download = "ve-hen-ho-sinh-nhat.png";
     document.body.appendChild(a);
     a.click();
     a.remove();

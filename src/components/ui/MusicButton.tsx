@@ -26,7 +26,7 @@ export default function MusicButton() {
       type="button"
       onClick={toggle}
       aria-pressed={playing}
-      aria-label={playing ? copy.teaser.music.on : copy.teaser.music.off}
+      aria-label={playing ? copy.hook.music.on : copy.hook.music.off}
       className="relative flex h-12 w-12 items-center justify-center rounded-full border border-milk/50 bg-paper/70 shadow-soft backdrop-blur-md transition active:scale-95"
     >
       <span

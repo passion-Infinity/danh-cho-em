@@ -28,6 +28,7 @@ export const metadata: Metadata = {
   title: siteConfig.title,
   description: siteConfig.description,
   // A private page for one person: keep it out of search engines.
+  openGraph: { title: siteConfig.title, description: siteConfig.description, type: "website", locale: "vi_VN" },
   robots: { index: false, follow: false },
 };
 

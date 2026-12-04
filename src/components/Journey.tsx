@@ -9,16 +9,12 @@ import { music } from "@/lib/music";
 import Ambience from "@/components/ui/Ambience";
 import MusicButton from "@/components/ui/MusicButton";
 import LockScreen from "@/components/act1/LockScreen";
-import Teaser from "@/components/act1/Teaser";
+import Hook from "@/components/act1/Hook";
+import Gifts from "@/components/act3/Gifts";
 import Ritual from "@/components/act2/Ritual";
-import Polaroids from "@/components/act3/Polaroids";
-import BlindBoxes from "@/components/act3/BlindBoxes";
-import ScratchCard from "@/components/act3/ScratchCard";
-import Rsvp from "@/components/act4/Rsvp";
-import Details from "@/components/act4/Details";
 import Pass from "@/components/act4/Pass";
 
-const WARMTH: Record<Stage, number> = { lock: 0, teaser: 0.1, ritual: 0.5, memories: 0.6, boxes: 0.8, scratch: 0.8, rsvp: 0.9, details: 1, pass: 1 };
+const WARMTH: Record<Stage, number> = { lock: 0, hook: 0.15, ritual: 0.6, gifts: 0.85, pass: 1 };
 
 export default function Journey() {
   const [j, setJ] = useState<J | null>(null);
@@ -52,8 +48,8 @@ export default function Journey() {
     const loaded = loadJourney();
     const gate = siteConfig.access.enabled && !isUnlocked();
     if (gate) loaded.stage = "lock";
-    else if (loaded.stage === "lock") loaded.stage = "teaser";
-    if (loaded.stage === "pass" && !loaded.date) loaded.stage = "rsvp";
+    else if (loaded.stage === "lock") loaded.stage = "hook";
+    if (loaded.stage === "pass" && !loaded.date) loaded.stage = "gifts";
     ref.current = loaded;
     setJ(loaded);
     const key = new URLSearchParams(window.location.search).get("key");
@@ -111,16 +107,17 @@ export default function Journey() {
           onUnlock={() => {
             markUnlocked();
             void music.start();
-            go("teaser");
+            go("hook");
           }}
         />
       );
       break;
-    case "teaser":
+    case "hook":
       view = (
-        <Teaser
-          key="teaser"
-          onIgnite={() =>
+        <Hook
+          key="hook"
+          onDodge={(n) => update((d) => void (d.dodges = Math.max(d.dodges, n)))}
+          onListen={() =>
             update((d) => {
               d.startedAt ??= new Date().toISOString();
               d.stage = "ritual";
@@ -134,75 +131,22 @@ export default function Journey() {
         <Ritual
           key="ritual"
           onBlown={(how) => update((d) => void (d.blow ??= how))}
-          onDone={() => go("memories")}
+          onDone={() => go("gifts")}
         />
       );
       break;
-    case "memories":
+    case "gifts":
       view = (
-        <Polaroids
-          key="memories"
-          seen={j.keepsakesSeen}
-          onSeen={(id) => update((d) => void (d.keepsakesSeen = Array.from(new Set([...d.keepsakesSeen, id]))))}
- onDone={() => go("boxes")}
-        />
-      );
-      break;
-    case "boxes":
-      view = (
-        <BlindBoxes
-          key="boxes"
-          answers={j.boxes}
-          order={j.boxOrder}
-          onOpen={(i) => update((d) => void (d.boxOrder = d.boxOrder.includes(i) ? d.boxOrder : [...d.boxOrder, i]))}
-          onSave={(i, pick, note) => update((d) => void (d.boxes = d.boxes.map((b, k) => (k === i ? { pick, note, done: true } : b))))}
-          onDone={() => go("scratch")}
-        />
-      );
-      break;
-    case "scratch":
-      view = (
-        <ScratchCard
-          key="scratch"
-          revealed={!!j.scratchedAt}
-          onReveal={() => update((d) => void (d.scratchedAt ??= new Date().toISOString()))}
-          onDone={() => go("rsvp")}
-        />
-      );
-      break;
-    case "rsvp":
-      view = (
-        <Rsvp
-          key="rsvp"
-          onDodge={(n, first) => update((d) => {
-            d.dodges = Math.max(d.dodges, n);
-            d.firstReach ??= first;
-          })}
-          onAccept={(r) =>
+        <Gifts
+          key="gifts"
+          opened={j.opened}
+          wish={j.wish}
+          onOpen={(i) => update((d) => void (d.opened = d.opened.includes(i) ? d.opened : [...d.opened, i]))}
+          onWish={(t) => update((d) => void (d.wish = t))}
+          onSeal={() =>
             update((d) => {
-              d.dodges = Math.max(d.dodges, r.dodges);
-              d.firstReach ??= r.firstReach;
-              d.date = r.date;
-              d.dateChoice = r.dateChoice;
+              d.date = siteConfig.inviteDate;
               d.acceptedAt ??= new Date().toISOString();
-              d.stage = "details";
-            })
-          }
-        />
-      );
-      break;
-    case "details":
-      view = (
-        <Details
-          key="details"
-          onSubmit={(r) =>
-            update((d) => {
-              d.foods = r.foods;
-              d.mood = r.mood;
-              d.winter = r.winter;
-              d.joy = r.joy;
-              d.note = r.note;
-              d.savedAt = new Date().toISOString();
               d.stage = "pass";
             })
           }

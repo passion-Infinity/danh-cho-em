@@ -141,7 +141,7 @@ export default function Ritual({ onBlown, onDone }: { onBlown: (how: How) => voi
               </div>
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: cardOpen ? 1 : 0 }} transition={{ delay: cardOpen ? 1.1 + c.message[day].length * 1.1 : 0 }} className={cardOpen ? "" : "pointer-events-none"}>
                 <p className="mt-5 text-right font-display text-base italic text-[#6a4a3a]">{c.signoff}</p>
-                <p className="text-right font-script text-3xl font-semibold text-[#7a2a4a]">{displayName.him()}</p>
+                <p className="text-right font-script text-3xl font-semibold text-[#7a2a4a]">{displayName.sign()}</p>
                 <Button className="mt-5" onClick={onDone}>{c.next}</Button>
               </motion.div>
             </InviteCard>

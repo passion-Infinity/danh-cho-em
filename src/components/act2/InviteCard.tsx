@@ -24,7 +24,7 @@ function Defs() {
 /** Gold curl drawn in each corner. */
 export function Corner({ className }: { className: string }) {
   return (
-    <svg viewBox="0 0 40 40" aria-hidden className={`absolute h-9 w-9 ${className}`}>
+    <svg viewBox="0 0 40 40" aria-hidden className={`pointer-events-none absolute h-9 w-9 ${className}`}>
       <path d="M3 37 V16 Q3 3 16 3 H37" fill="none" stroke="url(#foil)" strokeWidth="1.6" strokeLinecap="round" />
       <path d="M9 37 V20 Q9 9 20 9 H37" fill="none" stroke="url(#foil)" strokeWidth="0.8" strokeLinecap="round" opacity="0.7" />
       <circle cx="3" cy="37" r="2" fill="url(#foil)" />
@@ -91,7 +91,7 @@ export default function InviteCard({ open, onOpen, children }: { open: boolean; 
           />
         )}
         <div className="relative rounded-[1.25rem] border border-gold-600/50 px-5 pb-8 pt-9">
-          <span className="absolute inset-1.5 rounded-[1rem] border border-gold-600/20" aria-hidden />
+          <span className="pointer-events-none absolute inset-1.5 rounded-[1rem] border border-gold-600/20" aria-hidden />
           <Corner className="left-1.5 top-1.5" />
           <Corner className="right-1.5 top-1.5 rotate-90" />
           <Corner className="bottom-1.5 right-1.5 rotate-180" />
