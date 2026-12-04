@@ -78,7 +78,7 @@ export const siteConfig = {
 
   /** ✎ Những tấm polaroid / thẻ kỷ niệm (4–6 tấm là đẹp). */
   keepsakes: [
-    { id: "k1", scene: "winter", emoji: "🧣", caption: "Mùa đông này, mình cùng đi nơi thật lạnh nhé", back: "Nghĩ đến chuyến đi sắp tới là anh háo hức như trẻ con chờ Tết. Có em đi cùng thì nơi lạnh mấy anh cũng thấy ấm." },
+    { id: "k1", scene: "winter", emoji: "🧣", caption: "Mùa đông này, mình cùng đi nơi thật lạnh nhé", back: "Chuyến đi sắp tới là điều anh mong chờ từng ngày. Được cùng em đến một nơi thật lạnh, anh thấy lòng mình ấm hơn bất cứ mùa nào." },
     { id: "k2", scene: "hands", emoji: "🤝", caption: "Nắm tay em, đi đâu cũng thấy gần", back: "Đường xa cũng được, miễn tay em còn trong tay anh." },
     { id: "k3", scene: "candle", emoji: "🕯️", caption: "Một bàn nhỏ, hai ánh nến", back: "Anh không cần gì nhiều, chỉ cần một chỗ ngồi đối diện em." },
     { id: "k4", scene: "bouquet", emoji: "💐", caption: "Em cười một cái, anh nhẹ cả lòng", back: "Mỗi lần anh hỏi em có chuyện gì, em đều cười thật tươi và vui vẻ. Anh vui lắm, mà cũng nhẹ nhõm lắm." },
