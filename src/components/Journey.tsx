@@ -20,15 +20,6 @@ import Pass from "@/components/act4/Pass";
 
 const WARMTH: Record<Stage, number> = { lock: 0, teaser: 0.1, ritual: 0.5, memories: 0.6, boxes: 0.8, scratch: 0.8, rsvp: 0.9, details: 1, pass: 1 };
 
-const shuffle = <T,>(a: T[]) => {
-  const r = [...a];
-  for (let i = r.length - 1; i > 0; i--) {
-    const k = Math.floor(Math.random() * (i + 1));
-    [r[i], r[k]] = [r[k], r[i]];
-  }
-  return r;
-};
-
 export default function Journey() {
   const [j, setJ] = useState<J | null>(null);
   const ref = useRef<J | null>(null);
@@ -142,27 +133,22 @@ export default function Journey() {
           key="memories"
           seen={j.keepsakesSeen}
           onSeen={(id) => update((d) => void (d.keepsakesSeen = Array.from(new Set([...d.keepsakesSeen, id]))))}
-          onDone={() =>
-            update((d) => {
-              if (d.boxPrivileges.length < 3) d.boxPrivileges = shuffle(siteConfig.privileges.map((p) => p.id)).slice(0, 3);
-              d.stage = "boxes";
-            })
-          }
+ onDone={() => go("boxes")}
         />
       );
       break;
-    case "boxes": {
+    case "boxes":
       view = (
         <BlindBoxes
           key="boxes"
-          assigned={j.boxPrivileges.length >= 3 ? j.boxPrivileges : shuffle(siteConfig.privileges.map((p) => p.id)).slice(0, 3)}
-          opened={j.boxOrder}
+          answers={j.boxes}
+          order={j.boxOrder}
           onOpen={(i) => update((d) => void (d.boxOrder = d.boxOrder.includes(i) ? d.boxOrder : [...d.boxOrder, i]))}
+          onSave={(i, pick, note) => update((d) => void (d.boxes = d.boxes.map((b, k) => (k === i ? { pick, note, done: true } : b))))}
           onDone={() => go("scratch")}
         />
       );
       break;
-    }
     case "scratch":
       view = (
         <ScratchCard
@@ -204,8 +190,6 @@ export default function Journey() {
               d.mood = r.mood;
               d.winter = r.winter;
               d.joy = r.joy;
-              d.gifts = r.gifts;
-              d.giftNote = r.giftNote;
               d.note = r.note;
               d.savedAt = new Date().toISOString();
               d.stage = "pass";

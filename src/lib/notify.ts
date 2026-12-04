@@ -4,13 +4,18 @@ import type { Journey } from "./journey";
 
 const food = (id: string) => siteConfig.foods.find((f) => f.id === id)?.label ?? id;
 const mood = (id: string) => siteConfig.moods.find((m) => m.id === id)?.label ?? id;
-const priv = (id: string) => siteConfig.privileges.find((p) => p.id === id)?.title ?? id;
+const boxText = (i: number, j: Journey) => {
+  const b = siteConfig.boxes[i];
+  const a = j.boxes[i];
+  const picks = a.pick.map((id) => b.options.find((o) => o.id === id)?.label ?? id).join(", ");
+  return [picks, a.note].filter(Boolean).join(" — ") || "-";
+};
 
 /** Emails her answers via FormSubmit. Resolves true on success, never throws. */
 export async function sendAnswers(j: Journey): Promise<boolean> {
   const n = siteConfig.notify;
   if (!n.enabled || !j.date) return true;
-  const order = j.boxOrder.map((i) => `${i + 1}: ${priv(j.boxPrivileges[i] ?? "?")}`).join("  ›  ");
+  const order = j.boxOrder.map((i) => siteConfig.boxes[i].title).join("  ›  ");
   const body = JSON.stringify({
     _subject: n.subject,
     _template: "table",
@@ -26,7 +31,9 @@ export async function sendAnswers(j: Journey): Promise<boolean> {
     "Không khí": j.mood ? mood(j.mood) : "-",
     "Mùa đông em thích": j.winter.map((w) => siteConfig.winter.find((x) => x.id === w)?.label ?? w).join(", ") || "-",
     "Điều nhỏ làm em vui": j.joy || "-",
-    "Em muốn được tặng": [j.gifts.map((g) => siteConfig.gifts.find((x) => x.id === g)?.label ?? g).join(", "), j.giftNote].filter(Boolean).join(" — ") || "-",
+    "Hộp 1 · Chuyến du lịch em thích": boxText(0, j),
+    "Hộp 2 · Món đồ em muốn mua": boxText(1, j),
+    "Hộp 3 · Điều em muốn thực hiện": boxText(2, j),
     "Lời nhắn": j.note || "-",
     "Bắt đầu chơi lúc": j.startedAt ?? "-",
   });

@@ -16,9 +16,10 @@ export type Journey = {
   blow?: "swipe" | "mic" | "tap";
   keepsakesSeen: string[];
   /** Privilege ids assigned to boxes 0..2 (random once, then fixed). */
-  boxPrivileges: string[];
   /** Indexes of boxes in the order she opened them. */
   boxOrder: number[];
+  /** Answers for the 3 boxes: [trip, buy, dream]. */
+  boxes: { pick: string[]; note: string; done: boolean }[];
   scratchedAt?: string;
   /** Which dodge button she reached for first. */
   firstReach?: "no" | "maybe";
@@ -31,8 +32,6 @@ export type Journey = {
   mood: string;
   winter: string[];
   joy: string;
-  gifts: string[];
-  giftNote: string;
   note: string;
   savedAt?: string;
   notified?: boolean;
@@ -43,15 +42,13 @@ export type Journey = {
 const empty = (): Journey => ({
   stage: "lock",
   keepsakesSeen: [],
-  boxPrivileges: [],
   boxOrder: [],
+  boxes: [0, 1, 2].map(() => ({ pick: [], note: "", done: false })),
   dodges: 0,
   foods: [],
   mood: "",
   winter: [],
   joy: "",
-  gifts: [],
-  giftNote: "",
   note: "",
 });
 
@@ -74,7 +71,15 @@ export function loadJourney(): Journey {
       startedAt: typeof d.startedAt === "string" ? d.startedAt : undefined,
       blow: d.blow === "swipe" || d.blow === "mic" || d.blow === "tap" ? d.blow : undefined,
       keepsakesSeen: strs(d.keepsakesSeen),
-      boxPrivileges: strs(d.boxPrivileges, 3),
+      boxes: [0, 1, 2].map((i) => {
+        const raw = Array.isArray(d.boxes) ? (d.boxes[i] as Record<string, unknown> | undefined) : undefined;
+        const opts = siteConfig.boxes[i].options.map((o) => o.id);
+        return {
+          pick: strs(raw?.pick, 3).filter((x) => opts.includes(x)),
+          note: typeof raw?.note === "string" ? raw.note.slice(0, 600) : "",
+          done: raw?.done === true,
+        };
+      }),
       boxOrder: Array.isArray(d.boxOrder) ? d.boxOrder.filter((n): n is number => n === 0 || n === 1 || n === 2) : [],
       scratchedAt: typeof d.scratchedAt === "string" ? d.scratchedAt : undefined,
       firstReach: d.firstReach === "no" || d.firstReach === "maybe" ? d.firstReach : undefined,
@@ -86,8 +91,6 @@ export function loadJourney(): Journey {
       mood: typeof d.mood === "string" && moodIds.includes(d.mood) ? d.mood : "",
       winter: strs(d.winter, 4).filter((w) => siteConfig.winter.some((x) => x.id === w)),
       joy: typeof d.joy === "string" ? d.joy.slice(0, 1000) : "",
-      gifts: strs(d.gifts, 4).filter((g) => siteConfig.gifts.some((x) => x.id === g)),
-      giftNote: typeof d.giftNote === "string" ? d.giftNote.slice(0, 1000) : "",
       note: typeof d.note === "string" ? d.note.slice(0, 2000) : "",
       savedAt: typeof d.savedAt === "string" ? d.savedAt : undefined,
       notified: d.notified === true,

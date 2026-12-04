@@ -8,7 +8,15 @@
 
 export type FoodOption = { id: string; label: string; emoji: string };
 export type MoodOption = { id: string; label: string; emoji: string };
-export type Privilege = { id: string; emoji: string; title: string; text: string };
+export type BoxConfig = {
+  id: string;
+  emoji: string;
+  title: string;
+  question: string;
+  placeholder: string;
+  reply: string;
+  options: FoodOption[];
+};
 export type Keepsake = {
   id: string;
   /** Ảnh thật: bỏ file vào /public/memories rồi điền "/memories/01.jpg". */
@@ -70,11 +78,11 @@ export const siteConfig = {
 
   /** ✎ Những tấm polaroid / thẻ kỷ niệm (4–6 tấm là đẹp). */
   keepsakes: [
-    { id: "k1", scene: "winter", emoji: "🧣", caption: "Đêm lạnh có em nên ấm", back: "Phố xá đông vui mấy cũng không bằng một khoảnh khắc có em bên cạnh." },
+    { id: "k1", scene: "winter", emoji: "🧣", caption: "Mùa đông này, mình cùng đi nơi thật lạnh nhé", back: "Nghĩ đến chuyến đi sắp tới là anh háo hức như trẻ con chờ Tết. Có em đi cùng thì nơi lạnh mấy anh cũng thấy ấm." },
     { id: "k2", scene: "hands", emoji: "🤝", caption: "Nắm tay em, đi đâu cũng thấy gần", back: "Đường xa cũng được, miễn tay em còn trong tay anh." },
     { id: "k3", scene: "candle", emoji: "🕯️", caption: "Một bàn nhỏ, hai ánh nến", back: "Anh không cần gì nhiều, chỉ cần một chỗ ngồi đối diện em." },
-    { id: "k4", scene: "bouquet", emoji: "💐", caption: "Em cười một cái là mọi chuyện đều ổn", back: "Hoa thì ai tặng cũng đẹp, nhưng người cầm hoa phải là em." },
-    { id: "k5", scene: "heart", emoji: "💙", caption: "Hai đứa, một trái tim, một ngón cái", back: "Em đáng yêu thế này, anh chỉ còn biết giơ ngón cái khen thôi." },
+    { id: "k4", scene: "bouquet", emoji: "💐", caption: "Em cười một cái, anh nhẹ cả lòng", back: "Mỗi lần anh hỏi em có chuyện gì, em đều cười thật tươi và vui vẻ. Anh vui lắm, mà cũng nhẹ nhõm lắm." },
+    { id: "k5", scene: "heart", emoji: "🤝", caption: "Làm cùng nhau, nghĩ cùng nhau", back: "Khó khăn nào mình cũng ngồi xuống cùng nhau tìm cách. Ưu tiên cho nhau là điều anh luôn đặt lên hàng đầu." },
   ] satisfies Keepsake[],
 
   /** Những điều dễ thương của mùa đông, để anh biết em thật sự thích gì. */
@@ -89,31 +97,46 @@ export const siteConfig = {
     { id: "cuddle", label: "Được ôm cho đỡ lạnh", emoji: "🫶" },
   ] satisfies FoodOption[],
 
-  /** ✎ Kho đặc quyền sinh nhật. Mỗi hộp quà nhận ngẫu nhiên 1, rồi nhớ luôn. */
-  privileges: [
-    { id: "veto", emoji: "👑", title: "Phiếu phủ quyết", text: "Trong ngày sinh nhật, em nói “không” với mọi ý kiến của anh. Anh chỉ được gật." },
-    { id: "date2", emoji: "🎟️", title: "Phiếu hẹn thứ hai", text: "Một buổi hẹn nữa: em chọn nơi, chọn giờ, chọn cả món. Anh chỉ phụ trách xách túi và khen em." },
-    { id: "song", emoji: "🎵", title: "Bài hát của riêng em", text: "Em chọn một bài, anh nghe hết với vẻ mặt xúc động. Có thể kèm hát nhép nếu em yêu cầu." },
-    { id: "photo", emoji: "📸", title: "Nhiếp ảnh gia không lương", text: "Anh chụp đến khi em ưng. Không giới hạn số ảnh, cấm nhăn mặt." },
-    { id: "empty", emoji: "🎁", title: "Chiếc hộp trống", text: "Hộp này trống thật. Vì món quà hay nhất đang đứng chờ em trước cửa đó." },
-    { id: "dessert", emoji: "🍰", title: "Phần tráng miệng thứ hai", text: "Không ai được hỏi “ăn thêm nữa à?”. Đặc biệt là anh." },
-    { id: "hug", emoji: "🤗", title: "Ôm không cần lý do", text: "Dùng lúc nào cũng được. Hiệu lực suốt năm tuổi mới." },
-    { id: "letter", emoji: "💌", title: "Lời nhắn niêm phong", text: "Đọc khi em cần được dỗ: “Em giỏi lắm. Em xinh lắm. Anh tự hào về em lắm.” Anh ký tên bảo lãnh." },
-    { id: "osin", emoji: "🧺", title: "Anh làm osin một ngày", text: "Rửa chén, xách đồ, tìm chỗ gửi xe, và tuyệt đối không cằn nhằn." },
-    { id: "wish", emoji: "🌠", title: "Một điều ước nhỏ", text: "Trong khả năng của anh. Mà với em thì khả năng của anh tự động nở ra." },
-  ] satisfies Privilege[],
+  /** Ba hộp quà bí ẩn: mỗi hộp giấu một câu hỏi nhỏ để anh hiểu em thật sự muốn gì. */
+  boxes: [
+    {
+      id: "trip", emoji: "🧳", title: "Chuyến du lịch em thích",
+      question: "Mùa đông này, em muốn cùng anh đến nơi nào?",
+      placeholder: "Hoặc một nơi em đã mơ từ lâu…",
+      reply: "Anh ghi vào sổ rồi. Nơi này nằm đầu danh sách chuyến đi của anh.",
+      options: [
+        { id: "dalat", label: "Đà Lạt", emoji: "🌲" }, { id: "sapa", label: "Sa Pa", emoji: "⛰️" },
+        { id: "korea", label: "Hàn Quốc ngắm tuyết", emoji: "❄️" }, { id: "japan", label: "Nhật Bản", emoji: "🗻" },
+        { id: "sea", label: "Biển yên tĩnh", emoji: "🌊" }, { id: "homestay", label: "Homestay giữa rừng", emoji: "🏡" },
+        { id: "decide", label: "Anh chọn đi", emoji: "🎲" },
+      ],
+    },
+    {
+      id: "buy", emoji: "🛍️", title: "Món đồ em muốn mua",
+      question: "Món nào em đang thầm muốn mua?",
+      placeholder: "Món em ngắm mãi mà chưa dám bấm mua…",
+      reply: "Anh nhớ rồi. Em đừng mua trước nhé, để anh còn có cái mà bất ngờ.",
+      options: [
+        { id: "coat", label: "Áo khoác ấm", emoji: "🧥" }, { id: "shoes", label: "Giày mới", emoji: "👟" },
+        { id: "bag", label: "Túi xách", emoji: "👜" }, { id: "books", label: "Sách", emoji: "📚" },
+        { id: "beauty", label: "Mỹ phẩm, nước hoa", emoji: "🌸" }, { id: "tech", label: "Đồ công nghệ", emoji: "🎧" },
+        { id: "home", label: "Đồ trang trí nhà", emoji: "🕯️" },
+      ],
+    },
+    {
+      id: "dream", emoji: "🌠", title: "Điều em muốn thực hiện",
+      question: "Trong năm tuổi mới, em muốn làm điều gì?",
+      placeholder: "Điều em vẫn giữ trong lòng, anh xin được nghe…",
+      reply: "Điều này anh xin được cùng em thực hiện, một phần cũng được.",
+      options: [
+        { id: "far", label: "Đi một chuyến thật xa", emoji: "✈️" }, { id: "learn", label: "Học điều mới", emoji: "🎨" },
+        { id: "rest", label: "Nghỉ ngơi thật nhiều", emoji: "😴" }, { id: "cook", label: "Thử nấu món mới", emoji: "🍳" },
+        { id: "family", label: "Thêm thời gian cho gia đình", emoji: "🏡" }, { id: "self", label: "Làm một việc vì chính mình", emoji: "💪" },
+        { id: "together", label: "Cùng anh làm một điều gì đó", emoji: "💞" },
+      ],
+    },
+  ] satisfies BoxConfig[],
 
-  /** Gợi ý quà để em chọn (hoặc tự ghi thêm). */
-  gifts: [
-    { id: "flowers", label: "Hoa", emoji: "💐" },
-    { id: "book", label: "Sách", emoji: "📚" },
-    { id: "jewelry", label: "Trang sức nhỏ", emoji: "💍" },
-    { id: "handmade", label: "Đồ tự làm", emoji: "🧶" },
-    { id: "trip", label: "Một chuyến đi", emoji: "🧳" },
-    { id: "beauty", label: "Mỹ phẩm / thơm thơm", emoji: "🌸" },
-    { id: "experience", label: "Trải nghiệm hai đứa", emoji: "🎟️" },
-    { id: "surprise", label: "Anh cứ bất ngờ đi", emoji: "🎁" },
-  ] satisfies FoodOption[],
 
   /** Chọn thêm sau khi em đồng ý — quán là bí mật của anh, em chỉ chọn gu. */
   foods: [

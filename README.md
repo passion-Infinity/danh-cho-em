@@ -7,11 +7,11 @@ Next.js 14 · TypeScript · Tailwind · Framer Motion · static export (Vercel h
 1. **Mật mã** → màn khoá kính mờ (`access.codes`).
 2. **Chương 1** – bầu trời sao, bật nhạc, *giữ 2 giây* để thắp sáng.
 3. **Chương 2** – ước một điều, *lướt tay qua ngọn lửa* (hoặc thổi mic / chạm) để thổi nến → pháo hoa + nhạc sinh nhật + lời chúc.
-4. **Chương 3** – polaroid (chạm lật, lướt đổi), 3 hộp quà đặc quyền (ngẫu nhiên một lần rồi nhớ), thẻ cào bí mật (địa điểm / dress code / giờ đón).
+4. **Chương 3** – polaroid (chạm lật, lướt đổi), 3 hộp quà bí ẩn (mỗi hộp là một câu hỏi: chuyến du lịch, món đồ muốn mua, điều muốn thực hiện), thẻ cào bí mật (địa điểm / dress code / giờ đón).
 5. **Chương 4** – lời mời: nút Từ chối / Để suy nghĩ trốn tay, nút Đồng ý to dần → chọn gu → **Birthday Golden Pass** (đếm ngược, tải PNG, thêm lịch).
 
 ## Chỉnh nội dung
-- `src/config/site.ts` – ngày giờ, tên, **thông tin thẻ cào (`secret`)**, polaroid (`keepsakes`), đặc quyền (`privileges`), mật mã, email nhận kết quả, nhạc (`music`). Mục có ✎ là nội dung mẫu cần sửa.
+- `src/config/site.ts` – ngày giờ, tên, **thông tin thẻ cào (`secret`)**, polaroid (`keepsakes`), mật mã, email nhận kết quả, nhạc (`music`). Mục có ✎ là nội dung mẫu cần sửa.
 - `src/config/copy.ts` – toàn bộ lời thoại.
 - Polaroid mặc định là cảnh hoạt hình chibi (`scene`); muốn dùng ảnh thật thì bỏ vào `public/memories/` rồi điền `src` trong `keepsakes`. Nhạc riêng: bỏ mp3 vào `public/music/` rồi thêm `{ title, src: "/music/ten.mp3" }` vào `music.tracks` (phát lần lượt, có nút chuyển bài). Mặc định là nhạc hộp tự tạo (Für Elise, Canon, Greensleeves, Happy Birthday). Nhạc tự bật ở lần chạm đầu tiên vì trình duyệt không cho phát tiếng trước khi người dùng chạm.
 - Đổi `preview.key`, rồi mở `/?key=<key>` để thấy trạng thái gửi mail ở Golden Pass.
