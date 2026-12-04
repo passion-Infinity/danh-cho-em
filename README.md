@@ -6,7 +6,7 @@ Next.js 14 · TypeScript · Tailwind · Framer Motion · static export (Vercel h
 ## Hành trình
 1. **Mật mã** → màn khoá kính mờ (`access.codes`).
 2. **Chương 1** – bầu trời sao, bật nhạc, *giữ 2 giây* để thắp sáng.
-3. **Chương 2** – ước một điều bên hai ngọn nến, *kéo dải ruy băng lên* (hoặc chạm) để mở hộp quà → tấm thiệp mời bay ra + pháo hoa + nhạc sinh nhật + lời chúc.
+3. **Chương 2** – phong thư có con dấu sáp (chạm hoặc vuốt lên) → thiệp mời hai nếp (chạm để mở như quyển sách) → lời nhắn + pháo hoa + nhạc sinh nhật.
 4. **Chương 3** – polaroid (chạm lật, lướt đổi), 3 hộp quà bí ẩn (mỗi hộp là một câu hỏi: chuyến du lịch, món đồ muốn mua, điều muốn thực hiện), thẻ cào bí mật (địa điểm / dress code / giờ đón).
 5. **Chương 4** – lời mời: nút Từ chối / Để suy nghĩ trốn tay, nút Đồng ý to dần → chọn gu → **Birthday Golden Pass** (đếm ngược, tải PNG, thêm lịch).
 

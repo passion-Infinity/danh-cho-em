@@ -8,32 +8,42 @@ import { birthdayPhase } from "@/lib/phase";
 import Button from "@/components/ui/Button";
 import Celebration from "@/components/ui/Celebration";
 import Stage, { Eyebrow, Title } from "@/components/ui/Stage";
-import GiftBox from "./GiftBox";
+import InviteCard from "./InviteCard";
 
-type Phase = "wish" | "open" | "card";
+type Phase = "envelope" | "card";
 type How = "swipe" | "tap";
 
-const PULL_PX = 90;
-
+/** Envelope that opens, then a two-fold invitation card. */
 export default function Ritual({ onBlown, onDone }: { onBlown: (how: How) => void; onDone: () => void }) {
   const reduce = useReducedMotion();
   const { phase: day } = birthdayPhase();
-  const [phase, setPhase] = useState<Phase>("wish");
-  const [lit, setLit] = useState(true);
-  const [opened, setOpened] = useState(false);
-  const [pull, setPull] = useState(0);
+  const [phase, setPhase] = useState<Phase>("envelope");
+  const [envOpen, setEnvOpen] = useState(false);
+  const [cardOpen, setCardOpen] = useState(false);
   const [burst, setBurst] = useState(0);
   const [flash, setFlash] = useState(false);
-  const drag = useRef<{ y: number } | null>(null);
-  const done = useRef(false);
+  const startY = useRef<number | null>(null);
+  const busy = useRef(false);
+  const how = useRef<How>("tap");
   const c = copy.ritual;
+  const t = reduce ? 0.01 : 1;
 
-  const openBox = (how: How) => {
-    if (done.current) return;
-    done.current = true;
-    setPull(0);
-    setLit(false);
-    setOpened(true);
+  const openEnvelope = (h: How) => {
+    if (busy.current) return;
+    busy.current = true;
+    how.current = h;
+    setEnvOpen(true);
+    try {
+      navigator.vibrate?.([20, 30, 40]);
+    } catch {
+      /* ignore */
+    }
+    window.setTimeout(() => setPhase("card"), reduce ? 200 : 1500);
+  };
+
+  const openCard = () => {
+    if (cardOpen) return;
+    setCardOpen(true);
     setFlash(true);
     setBurst((b) => b + 1);
     music.setMode("festive");
@@ -43,93 +53,96 @@ export default function Ritual({ onBlown, onDone }: { onBlown: (how: How) => voi
     } catch {
       /* ignore */
     }
-    onBlown(how);
+    onBlown(how.current);
     window.setTimeout(() => setFlash(false), 700);
-    window.setTimeout(() => setPhase("card"), reduce ? 300 : 1900);
-  };
-
-  const down = (e: React.PointerEvent) => {
-    e.currentTarget.setPointerCapture?.(e.pointerId);
-    drag.current = { y: e.clientY };
-  };
-  const move = (e: React.PointerEvent) => {
-    const d = drag.current;
-    if (!d) return;
-    const p = Math.max(0, Math.min(1, (d.y - e.clientY) / PULL_PX));
-    setPull(p);
-    if (p >= 1) openBox("swipe");
-  };
-  const up = () => {
-    drag.current = null;
-    if (!done.current) setPull(0);
   };
 
   return (
-    <Stage label="Mở hộp quà">
+    <Stage label="Thiệp mời">
       <Celebration trigger={burst} />
       <AnimatePresence mode="wait">
-        {phase !== "card" ? (
-          <motion.div key="box" exit={{ opacity: 0, scale: 0.96 }} className="flex w-full flex-col items-center">
-            <AnimatePresence mode="wait">
-              <motion.div key={phase} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mb-6">
-                <Eyebrow>{c.eyebrow}</Eyebrow>
-                <Title>{phase === "wish" ? c.wishTitle : c.openTitle}</Title>
-                <p className="mx-auto mt-3 max-w-xs text-[15px] text-muted">{phase === "wish" ? c.wishSub : c.openSub}</p>
+        {phase === "envelope" ? (
+          <motion.div key="env" exit={{ opacity: 0, scale: 0.96 }} className="flex w-full flex-col items-center">
+            <Eyebrow>{c.eyebrow}</Eyebrow>
+            <Title>{c.envTitle}</Title>
+            <p className="mx-auto mt-3 max-w-xs text-[15px] text-muted">{c.envSub}</p>
+
+            <div
+              data-testid="flame-zone"
+              className="no-touch-scroll relative mt-10 h-[13rem] w-[min(86vw,320px)]"
+              style={{ perspective: 1000 }}
+              onPointerDown={(e) => (startY.current = e.clientY)}
+              onPointerMove={(e) => {
+                if (startY.current !== null && startY.current - e.clientY > 50) {
+                  startY.current = null;
+                  openEnvelope("swipe");
+                }
+              }}
+              onPointerUp={() => (startY.current = null)}
+              onPointerCancel={() => (startY.current = null)}
+            >
+              {/* envelope back */}
+              <div className="absolute inset-0 rounded-xl bg-gradient-to-b from-[#e8d5ab] to-[#cdb283] shadow-lift" />
+              {/* card sliding out */}
+              <motion.div
+                initial={false}
+                animate={envOpen ? { y: -86 } : { y: 0 }}
+                transition={{ duration: 0.9 * t, delay: envOpen ? 0.45 * t : 0, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute inset-x-5 top-4 flex h-[10.5rem] flex-col items-center justify-center rounded-md border border-gold-500/60 bg-[#f7efe0] text-night-900"
+              >
+                <span className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#8a6a3a]">{c.coverKicker}</span>
+                <span className="mt-1 font-display text-2xl italic text-[#8a4a5a]">♡</span>
               </motion.div>
-            </AnimatePresence>
-
-            <div className="relative">
-              <GiftBox lit={lit} pull={pull} open={opened} />
-              {phase === "open" && !opened && (
-                <div
-                  data-testid="flame-zone"
-                  onPointerDown={down}
-                  onPointerMove={move}
-                  onPointerUp={up}
-                  onPointerCancel={up}
-                  className="no-touch-scroll absolute inset-x-[12%] top-[10%] h-[48%] cursor-grab"
-                  aria-hidden
-                />
-              )}
-            </div>
-
-            {phase === "wish" ? (
-              <Button className="mt-8" onClick={() => setPhase("open")}>{c.wishDone}</Button>
-            ) : (
-              <div className="mt-8 flex flex-col items-center gap-3">
-                <motion.span aria-hidden className="text-2xl" animate={reduce || opened ? {} : { y: [0, -8, 0] }} transition={{ duration: 1.6, repeat: Infinity }}>
-                  ☝️
-                </motion.span>
-                <button type="button" onClick={() => openBox("tap")} className="text-xs text-muted underline underline-offset-4">
-                  {c.openTap}
-                </button>
+              {/* front pockets */}
+              <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-xl">
+                <div className="absolute inset-0 bg-gradient-to-b from-[#f2e3c2] to-[#d9c394]" style={{ clipPath: "polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%)" }} />
+                <div className="absolute inset-0 bg-[#ead8b0]" style={{ clipPath: "polygon(0 100%, 0 0, 50% 58%, 100% 0, 100% 100%)", opacity: 0.0 }} />
+                <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#cdb283] to-transparent opacity-60" />
               </div>
-            )}
+              {/* top flap */}
+              <motion.div
+                initial={false}
+                animate={envOpen ? { rotateX: 180, opacity: [1, 1, 0] } : { rotateX: 0, opacity: 1 }}
+                transition={{ duration: 0.8 * t, ease: "easeInOut", opacity: { duration: 0.8 * t, times: [0, 0.6, 1] } }}
+                className="absolute inset-x-0 top-0 h-[58%]"
+                style={{ transformOrigin: "top center", transformStyle: "preserve-3d", zIndex: envOpen ? 0 : 5 }}
+              >
+                <div className="absolute inset-0 rounded-t-xl bg-gradient-to-b from-[#f8ecd0] to-[#dcc698]" style={{ clipPath: "polygon(0 0, 100% 0, 50% 100%)", backfaceVisibility: "hidden" }} />
+                <div className="absolute inset-0 bg-[#cdb283]" style={{ clipPath: "polygon(0 0, 100% 0, 50% 100%)", backfaceVisibility: "hidden", transform: "rotateX(180deg)" }} />
+              </motion.div>
+              {/* wax seal */}
+              <motion.button
+                type="button"
+                onClick={() => openEnvelope("tap")}
+                aria-label={c.sealLabel}
+                animate={envOpen ? { scale: 0, opacity: 0 } : reduce ? {} : { scale: [1, 1.08, 1] }}
+                transition={envOpen ? { duration: 0.3 } : { duration: 1.8, repeat: Infinity }}
+                className="absolute left-1/2 top-[58%] z-10 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-2xl text-[#ffe9ec] shadow-lift"
+                style={{ background: "radial-gradient(circle at 35% 30%, #e0526f, #8c1f3d)" }}
+              >
+                <span aria-hidden>♡</span>
+              </motion.button>
+            </div>
+            <p className="mt-8 text-xs text-muted">{c.envHint}</p>
           </motion.div>
         ) : (
-          <motion.article
-            key="card"
-            initial={{ opacity: 0, y: 40, scale: 0.92, rotate: -2 }}
-            animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
-            transition={{ type: "spring", stiffness: 120, damping: 16 }}
-            className="w-full rounded-3xl border border-gold-400/60 bg-gradient-to-b from-[#2b2036] to-[#15101f] p-1.5 shadow-glow"
-          >
-            <div className="rounded-[1.3rem] border border-gold-500/40 px-5 py-7">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.32em] text-caramel">{c.cardLabel}</p>
-              <Title className="gold-text mt-3">{c.outTitle[day]}</Title>
-              <div className="mx-auto my-4 h-px w-16 bg-gradient-to-r from-transparent via-gold-400 to-transparent" aria-hidden />
-              <div className="space-y-3 text-left text-[15px] leading-relaxed text-mocha">
-                {c.message[day].map((t, i) => (
-                  <motion.p key={t} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 + i * 1.1 }}>
-                    {t}
+          <motion.div key="card" initial={{ opacity: 0, y: 30, scale: 0.94 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ type: "spring", stiffness: 120, damping: 16 }} className="flex w-full flex-col items-center">
+            <InviteCard open={cardOpen} onOpen={openCard}>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.32em] text-[#8a6a3a]">{c.cardLabel}</p>
+              <Title className="mt-3 !text-[#5a2038]">{c.outTitle[day]}</Title>
+              <div className="mx-auto my-4 h-px w-16 bg-gradient-to-r from-transparent via-gold-600 to-transparent" aria-hidden />
+              <div className="space-y-3 text-left text-[15px] leading-relaxed text-[#3a2a2f]">
+                {c.message[day].map((line, i) => (
+                  <motion.p key={line} initial={{ opacity: 0, y: 8 }} animate={cardOpen ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }} transition={{ delay: cardOpen ? 1.1 + i * 1.1 : 0 }}>
+                    {line}
                   </motion.p>
                 ))}
               </div>
-              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 + c.message[day].length * 1.1 }}>
+              <motion.div initial={{ opacity: 0 }} animate={{ opacity: cardOpen ? 1 : 0 }} transition={{ delay: cardOpen ? 1.1 + c.message[day].length * 1.1 : 0 }} className={cardOpen ? "" : "pointer-events-none"}>
                 <Button className="mt-6" onClick={onDone}>{c.next}</Button>
               </motion.div>
-            </div>
-          </motion.article>
+            </InviteCard>
+          </motion.div>
         )}
       </AnimatePresence>
       <AnimatePresence>
@@ -138,10 +151,10 @@ export default function Ritual({ onBlown, onDone }: { onBlown: (how: How) => voi
             aria-hidden
             className="pointer-events-none fixed inset-0 z-30"
             initial={{ opacity: 0 }}
-            animate={{ opacity: 0.8 }}
+            animate={{ opacity: 0.7 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            style={{ background: "radial-gradient(circle at 50% 40%, #fff6dc, rgba(246,221,165,0.55) 45%, transparent 75%)" }}
+            style={{ background: "radial-gradient(circle at 50% 40%, #fff6dc, rgba(246,221,165,0.5) 45%, transparent 75%)" }}
           />
         )}
       </AnimatePresence>
