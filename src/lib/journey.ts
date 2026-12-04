@@ -29,6 +29,8 @@ export type Journey = {
   acceptedAt?: string;
   foods: string[];
   mood: string;
+  winter: string[];
+  joy: string;
   gifts: string[];
   giftNote: string;
   note: string;
@@ -46,6 +48,8 @@ const empty = (): Journey => ({
   dodges: 0,
   foods: [],
   mood: "",
+  winter: [],
+  joy: "",
   gifts: [],
   giftNote: "",
   note: "",
@@ -80,6 +84,8 @@ export function loadJourney(): Journey {
       acceptedAt: typeof d.acceptedAt === "string" ? d.acceptedAt : undefined,
       foods: strs(d.foods, 3).filter((f) => foodIds.includes(f)),
       mood: typeof d.mood === "string" && moodIds.includes(d.mood) ? d.mood : "",
+      winter: strs(d.winter, 4).filter((w) => siteConfig.winter.some((x) => x.id === w)),
+      joy: typeof d.joy === "string" ? d.joy.slice(0, 1000) : "",
       gifts: strs(d.gifts, 4).filter((g) => siteConfig.gifts.some((x) => x.id === g)),
       giftNote: typeof d.giftNote === "string" ? d.giftNote.slice(0, 1000) : "",
       note: typeof d.note === "string" ? d.note.slice(0, 2000) : "",

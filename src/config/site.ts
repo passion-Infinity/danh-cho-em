@@ -68,12 +68,24 @@ export const siteConfig = {
 
   /** ✎ Những tấm polaroid / thẻ kỷ niệm (4–6 tấm là đẹp). */
   keepsakes: [
-    { id: "k1", src: "/memories/01.jpg", emoji: "💐", caption: "Nhận hoa xong còn làm dấu OK", back: "Hoa thì anh tặng, nụ cười thì em tặng lại. Tính ra anh lời hơn nhiều." },
-    { id: "k2", src: "/memories/02.jpg", emoji: "📚", caption: "Vào hiệu sách là em bỏ quên anh", back: "Sách giảm 60% làm mắt em sáng hơn đèn trần. Anh đứng cạnh, giữ túi và giữ luôn nụ cười của em." },
-    { id: "k3", src: "/memories/03.jpg", emoji: "🤝", caption: "Em đi trước, anh theo sau", back: "Em kéo tay anh như thể biết rõ đường. Anh thì chẳng cần biết đường, cứ để em dắt đi đâu cũng được." },
-    { id: "k4", src: "/memories/04.jpg", emoji: "💙", caption: "Em làm trái tim, anh làm ngón cái", back: "Phân công rõ ràng: em lo dễ thương, anh lo xác nhận là dễ thương thật." },
-    { id: "k5", src: "/memories/05.jpg", emoji: "✨", caption: "Cả thành phố lấp lánh phía sau", back: "Đèn đường, tháp sáng, xe cộ ồn ào… vậy mà anh chỉ nhớ mỗi gương mặt em lúc đó." },
+    { id: "k1", src: "/memories/01.jpg", emoji: "💐", caption: "Em giơ tay OK, anh thì không OK nổi", back: "Hoa thì anh mua, còn nụ cười này là em tự mang tới. Anh nhận hết, không trả lại đâu." },
+    { id: "k2", src: "/memories/02.jpg", emoji: "📚", caption: "Em đọc sách, còn anh đọc em", back: "Em chọn từng cuốn sách rất kỹ. Anh thì chỉ chọn một người, chọn xong là không đổi." },
+    { id: "k3", src: "/memories/03.jpg", emoji: "🤝", caption: "Tay em nằm gọn trong tay anh", back: "Em muốn nhìn đi đâu cũng được, miễn đừng buông tay. Anh nắm đủ chặt cho cả hai." },
+    { id: "k4", src: "/memories/04.jpg", emoji: "💙", caption: "Trái tim của em, ngón cái của anh", back: "Em gửi anh một trái tim. Anh gửi lại một lời khen duy nhất: em là nhất." },
+    { id: "k5", src: "/memories/05.jpg", emoji: "✨", caption: "Đêm lạnh mà có em nên ấm", back: "Đèn thành phố sáng rực nhưng anh không ngắm. Anh còn bận ngắm người đứng cạnh." },
   ] satisfies Keepsake[],
+
+  /** Những điều dễ thương của mùa đông, để anh biết em thật sự thích gì. */
+  winter: [
+    { id: "tea", label: "Trà gừng, sữa nóng", emoji: "🍵" },
+    { id: "scarf", label: "Khăn len, áo ấm", emoji: "🧣" },
+    { id: "movie", label: "Nằm trong chăn xem phim", emoji: "🎬" },
+    { id: "walk", label: "Đi dạo đêm se lạnh", emoji: "🌙" },
+    { id: "hotfood", label: "Lẩu, cháo, món nóng", emoji: "🍲" },
+    { id: "sweet", label: "Bánh ngọt, socola nóng", emoji: "🍫" },
+    { id: "book", label: "Sách và nến thơm", emoji: "🕯️" },
+    { id: "cuddle", label: "Được ôm cho đỡ lạnh", emoji: "🫶" },
+  ] satisfies FoodOption[],
 
   /** ✎ Kho đặc quyền sinh nhật. Mỗi hộp quà nhận ngẫu nhiên 1, rồi nhớ luôn. */
   privileges: [

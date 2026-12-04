@@ -202,6 +202,8 @@ export default function Journey() {
             update((d) => {
               d.foods = r.foods;
               d.mood = r.mood;
+              d.winter = r.winter;
+              d.joy = r.joy;
               d.gifts = r.gifts;
               d.giftNote = r.giftNote;
               d.note = r.note;

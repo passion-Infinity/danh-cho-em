@@ -7,7 +7,7 @@ import { copy } from "@/config/copy";
 import Button from "@/components/ui/Button";
 import Stage, { Eyebrow, Title } from "@/components/ui/Stage";
 
-export type DetailsResult = { foods: string[]; mood: string; gifts: string[]; giftNote: string; note: string };
+export type DetailsResult = { foods: string[]; mood: string; winter: string[]; joy: string; gifts: string[]; giftNote: string; note: string };
 
 function Chip({ on, children, onClick }: { on: boolean; children: React.ReactNode; onClick: () => void }) {
   return (
@@ -27,6 +27,8 @@ function Chip({ on, children, onClick }: { on: boolean; children: React.ReactNod
 export default function Details({ onSubmit }: { onSubmit: (r: DetailsResult) => void }) {
   const [foods, setFoods] = useState<string[]>([]);
   const [mood, setMood] = useState("");
+  const [winter, setWinter] = useState<string[]>([]);
+  const [joy, setJoy] = useState("");
   const [gifts, setGifts] = useState<string[]>([]);
   const [giftNote, setGiftNote] = useState("");
   const [note, setNote] = useState("");
@@ -37,7 +39,7 @@ export default function Details({ onSubmit }: { onSubmit: (r: DetailsResult) => 
   useEffect(() => {
     if (!sending) return;
     if (i >= copy.processing.length - 1) {
-      const t = window.setTimeout(() => onSubmit({ foods, mood, gifts, giftNote, note }), 700);
+      const t = window.setTimeout(() => onSubmit({ foods, mood, winter, joy, gifts, giftNote, note }), 700);
       return () => clearTimeout(t);
     }
     const t = window.setTimeout(() => setI((n) => n + 1), 850);
@@ -88,6 +90,21 @@ export default function Details({ onSubmit }: { onSubmit: (r: DetailsResult) => 
             ))}
           </div>
         </fieldset>
+        <fieldset>
+          <legend className="mb-1 font-display text-lg text-mocha">{d.winter}</legend>
+          <p className="mb-3 text-xs text-muted">{d.winterHint}</p>
+          <div className="flex flex-wrap gap-2">
+            {siteConfig.winter.map((w) => (
+              <Chip key={w.id} on={winter.includes(w.id)} onClick={() => setWinter((a) => (a.includes(w.id) ? a.filter((x) => x !== w.id) : a.length >= 4 ? a : [...a, w.id]))}>
+                {w.emoji} {w.label}
+              </Chip>
+            ))}
+          </div>
+        </fieldset>
+        <div>
+          <label htmlFor="joy" className="mb-2 block font-display text-lg text-mocha">{d.joy}</label>
+          <textarea id="joy" rows={2} value={joy} onChange={(e) => setJoy(e.target.value)} placeholder={d.joyPlaceholder} className="field resize-none" />
+        </div>
         <fieldset>
           <legend className="mb-1 font-display text-lg text-mocha">{d.gift}</legend>
           <p className="mb-3 text-xs text-muted">{d.giftHint}</p>
