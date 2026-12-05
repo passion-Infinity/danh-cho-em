@@ -1,8 +1,38 @@
 "use client";
 
+import { useLayoutEffect, useRef, useState } from "react";
 import { Heart } from "lucide-react";
 import ChibiCouple from "./Chibi";
 import Photo from "./Photo";
+
+/** Chữ mặt sau tự co lại cho vừa khung, không bao giờ bị cắt. */
+function FitText({ text }: { text: string }) {
+  const box = useRef<HTMLDivElement>(null);
+  const p = useRef<HTMLParagraphElement>(null);
+  const [size, setSize] = useState(17.6);
+  useLayoutEffect(() => {
+    const b = box.current, t = p.current;
+    if (!b || !t) return;
+    const fit = () => {
+      let f = 17.6;
+      t.style.fontSize = f + "px";
+      while (f > 10 && t.offsetHeight > b.clientHeight) {
+        f -= 0.4;
+        t.style.fontSize = f + "px";
+      }
+      setSize(f);
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(b);
+    return () => ro.disconnect();
+  }, [text]);
+  return (
+    <div ref={box} className="flex min-h-0 flex-1 items-center overflow-y-auto">
+      <p ref={p} style={{ fontSize: size }} className="w-full font-display italic leading-relaxed">{text}</p>
+    </div>
+  );
+}
 
 /** Thẻ polaroid lật được: mặt trước là ảnh (hoặc hình vẽ), mặt sau là lời anh viết. */
 export default function Polaroid({
@@ -36,10 +66,10 @@ export default function Polaroid({
             />
             {!flipped && <span className="pointer-events-none absolute right-5 top-5 rounded-full bg-night-900/70 px-2.5 py-1 text-[10px] font-semibold text-gold-300">{hint}</span>}
           </div>
-          <div className="flip-face paper-card absolute inset-0 flex flex-col justify-center overflow-hidden rounded-md p-5 text-center" style={{ transform: "rotateY(180deg)" }}>
+          <div className="flip-face paper-card absolute inset-0 flex flex-col overflow-hidden rounded-md px-4 pb-3 pt-4 text-center" style={{ transform: "rotateY(180deg)" }}>
             <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8a6a3a]">{kicker}</p>
-            <p className={`mt-3 font-display italic leading-relaxed ${back.length > 400 ? "text-[0.84rem]" : back.length > 220 ? "text-[0.95rem]" : "text-[1.1rem]"}`}>{back}</p>
-            <Heart className="mx-auto mt-4 h-4 w-4 text-[#7a2a4a]/70" strokeWidth={1.5} aria-hidden />
+            <FitText text={back} />
+            <Heart className="mx-auto mt-2 h-4 w-4 shrink-0 text-[#7a2a4a]/70" strokeWidth={1.5} aria-hidden />
           </div>
         </div>
       </button>
