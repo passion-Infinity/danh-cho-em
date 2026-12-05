@@ -11,7 +11,7 @@ export const siteConfig = {
   description: "Bé iu mở ra xem nha, mất 1 phút của em thôi...",
   timezone: "Asia/Ho_Chi_Minh",
 
-  /** Ngày hẹn (YYYY-MM-DD) và giờ bắt đầu. Cũng là sinh nhật em. */
+  /** Ngày hẹn (YYYY-MM-DD) và giờ bắt đầu. Dịp Giáng sinh của hai đứa. */
   inviteDate: "2026-12-16",
   startTime: "18:30",
   durationHours: 3,

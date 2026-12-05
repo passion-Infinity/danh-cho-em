@@ -25,6 +25,8 @@ export default function Ambience({ warmth = 0 }: { warmth?: number }) {
     type Fly = { x: number; y: number; a: number; sp: number; p: number; s: number };
     let stars: Star[] = [];
     let flies: Fly[] = [];
+    type Snow = { x: number; y: number; s: number; v: number; d: number; p: number };
+    let snow: Snow[] = [];
 
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -36,6 +38,7 @@ export default function Ambience({ warmth = 0 }: { warmth?: number }) {
       const n = Math.round(Math.min(110, (w * h) / 9000));
       stars = Array.from({ length: n }, () => ({ x: r(0, w), y: r(0, h), s: r(0.4, 1.5), p: r(0, 6.28), v: r(0.6, 1.8) }));
       flies = Array.from({ length: w < 600 ? 12 : 20 }, () => ({ x: r(0, w), y: r(0, h), a: r(0, 6.28), sp: r(6, 16), p: r(0, 6.28), s: r(1.4, 3) }));
+      snow = Array.from({ length: w < 600 ? 45 : 90 }, () => ({ x: r(0, w), y: r(0, h), s: r(0.8, 2.8), v: r(14, 40), d: r(8, 22), p: r(0, 6.28) }));
     };
     resize();
     window.addEventListener("resize", resize);
@@ -69,6 +72,18 @@ export default function Ambience({ warmth = 0 }: { warmth?: number }) {
         ctx.globalAlpha = 1;
         ctx.fillStyle = g;
         ctx.fillRect(f.x - f.s * 6, f.y - f.s * 6, f.s * 12, f.s * 12);
+      }
+      ctx.fillStyle = "#ffffff";
+      for (const f of snow) {
+        if (!reduce) {
+          f.y += f.v * dt;
+          f.x += Math.sin(t / 1500 + f.p) * f.d * dt;
+          if (f.y > h + 6) { f.y = -6; f.x = r(0, w); }
+        }
+        ctx.globalAlpha = 0.35 + f.s * 0.18;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.s, 0, 6.283);
+        ctx.fill();
       }
       ctx.globalAlpha = 1;
     };
