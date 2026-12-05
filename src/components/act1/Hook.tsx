@@ -9,8 +9,8 @@ import Stage from "@/components/ui/Stage";
 
 /** Where the "Để sau" button runs off to on each attempt (px from its resting spot). */
 const SPOTS = [
-  { x: 92, y: -4 },
-  { x: -92, y: 6 },
+  { x: 62, y: -4 },
+  { x: -62, y: 6 },
 ];
 
 /**
@@ -104,7 +104,7 @@ export default function Hook({ onListen, onDodge }: { onListen: () => void; onDo
                 onPointerEnter={(e) => e.pointerType === "mouse" && dodge()}
                 onPointerDown={dodge}
                 onClick={(e) => e.detail === 0 && dodge()}
-                className="absolute left-1/2 top-0 -ml-[3rem] min-h-[44px] w-24 rounded-full px-4 text-sm text-muted underline-offset-4 hover:underline"
+                className="absolute left-1/2 top-0 -ml-[5rem] min-h-[44px] w-40 whitespace-nowrap rounded-full px-4 text-sm text-muted underline-offset-4 hover:underline"
               >
                 {c.later}
               </motion.button>

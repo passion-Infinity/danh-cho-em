@@ -109,8 +109,8 @@ export const MEMORIES = [
   },
   {
     id: "wish",
-    photo: "",
-    position: "50% 50%",
+    photo: "wish",
+    position: "50% 60%",
     kicker: "Khoảnh khắc anh mong có",
     caption: "Một khoảng trời rộng, và em",
     back: "Anh muốn ngồi cạnh em, nhìn ra một khoảng trời thật rộng, và chẳng cần nói gì nhiều.",
