@@ -48,7 +48,7 @@ export default function PlanTicket({ plan, onEdit, countdown = false, stamp = fa
           initial={{ scale: 2.6, opacity: 0, rotate: -30 }}
           animate={{ scale: 1, opacity: 1, rotate: -14 }}
           transition={{ type: "spring", stiffness: 220, damping: 14, delay: 2.2 }}
-          className="pointer-events-none absolute right-4 top-5 z-20 grid h-[4.6rem] w-[4.6rem] place-items-center rounded-full border-[3px] border-[#d4506d] text-center font-display text-[0.8rem] font-bold uppercase leading-tight tracking-wide text-[#e9708a] shadow-[0_0_18px_rgba(212,80,109,0.45)]"
+          className="pointer-events-none absolute right-4 top-[4.7rem] z-20 grid h-[3.5rem] w-[3.5rem] place-items-center rounded-full border-2 border-[#d4506d] text-center font-display text-[0.55rem] font-bold uppercase leading-tight tracking-wide text-[#e9708a] shadow-[0_0_18px_rgba(212,80,109,0.45)]"
         >
           Em<br />đồng ý<br />♡
         </motion.div>
