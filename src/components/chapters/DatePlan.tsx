@@ -14,12 +14,12 @@ export default function DatePlan({ plan, onEdit, onNext, onReview }: { plan: Pla
     <Stage label="Buổi hẹn của mình" top>
       <Eyebrow>{c.eyebrow}</Eyebrow>
       <Title>{c.title}</Title>
-      <p className="mb-6 mt-2 max-w-xs text-[15px] text-muted">{c.sub}</p>
+      <p className="mb-3 mt-1.5 max-w-xs text-[14px] text-muted [@media(max-height:940px)]:hidden">{c.sub}</p>
       <PlanTicket plan={plan} onEdit={onEdit} />
-      <Button className="mt-8" onClick={onNext}>
+      <Button className="mt-4" onClick={onNext}>
         {c.next} <ArrowRight className="h-4 w-4" aria-hidden />
       </Button>
-      <Button variant="ghost" className="mt-2 border-transparent" onClick={onReview}>
+      <Button variant="ghost" className="mt-0 border-transparent" onClick={onReview}>
         {c.review}
       </Button>
     </Stage>

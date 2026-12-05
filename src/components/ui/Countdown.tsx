@@ -27,10 +27,10 @@ export default function Countdown({ date }: { date: ISODate }) {
   ];
   return (
     <div role="timer" aria-label={copy.pass.countdown} className="w-full">
-      <p className="mb-2 text-[11px] uppercase tracking-[0.25em] text-caramel">{copy.pass.countdown}</p>
+      <p className="mb-1.5 text-[11px] uppercase tracking-[0.25em] text-caramel">{copy.pass.countdown}</p>
       <div className="flex justify-center gap-2">
         {units.map((u) => (
-          <div key={u.label} className="w-16 rounded-2xl border border-gold-500/30 bg-night-900/60 py-2.5">
+          <div key={u.label} className="w-16 rounded-xl border border-gold-500/30 bg-night-900/60 py-1.5">
             <p className="font-display text-2xl font-medium leading-none tabular-nums text-gold-300">{pad(u.value)}</p>
             <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-muted">{u.label}</p>
           </div>

@@ -46,7 +46,7 @@ export default function Choices({
     <Stage label="Em thích gì" top>
       <Eyebrow>{c.eyebrow}</Eyebrow>
       {only === undefined && (
-        <div className="mb-4 flex gap-1.5" aria-label={`Nhóm ${step + 1}/${ORDER.length}`}>
+        <div className="mb-3 flex gap-1.5" aria-label={`Nhóm ${step + 1}/${ORDER.length}`}>
           {ORDER.map((k, i) => (
             <span key={k} className={`h-1.5 rounded-full transition-all ${i === step ? "w-8 bg-gold-400" : i < step ? "w-4 bg-gold-500/70" : "w-4 bg-milk/40"}`} />
           ))}
@@ -54,15 +54,15 @@ export default function Choices({
       )}
       <AnimatePresence mode="wait" initial={false}>
         <motion.div key={key} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.3 }} className="w-full">
-          {step === 0 && only === undefined && <p className="mx-auto mb-5 max-w-sm font-display text-[1.05rem] leading-relaxed text-mocha">{c.lead}</p>}
+          {step === 0 && only === undefined && <p className="mx-auto mb-3 max-w-sm font-display text-[0.95rem] leading-snug text-mocha">{c.lead}</p>}
           {key === "food" && (
-            <div className="mx-auto mb-4 w-28 -rotate-2 rounded-sm bg-[#f7efe0] p-1.5 pb-4 shadow-lift">
+            <div className="mx-auto mb-3 hidden w-20 -rotate-2 [@media(min-height:980px)]:block rounded-sm bg-[#f7efe0] p-1.5 pb-4 shadow-lift">
               <Photo name="dinner" position="50% 45%" className="aspect-[4/5] rounded-[2px]" />
             </div>
           )}
-          <Title className="!text-[1.7rem]">{meta.title}</Title>
-          <p className="mx-auto mb-5 mt-2 max-w-xs text-[14px] text-muted">{meta.sub}</p>
-          <div className="grid w-full grid-cols-2 gap-3 text-left">
+          <Title className="!text-[1.45rem]">{meta.title}</Title>
+          <p className="mx-auto mb-4 mt-1.5 max-w-xs text-[13.5px] text-muted">{meta.sub}</p>
+          <div className="grid w-full grid-cols-3 gap-2 text-left">
             {LISTS[key].map((o, i) => (
               <Chip key={o.id} i={i} opt={o} on={plan[key].includes(o.id)} onClick={() => toggle(o.id)} />
             ))}
@@ -71,7 +71,7 @@ export default function Choices({
           {key === "mood" && <OtherField value={plan.moodOther} onChange={(v) => onPlan({ moodOther: v })} placeholder={c.moodOther} />}
         </motion.div>
       </AnimatePresence>
-      <div className="mt-6 flex items-center gap-3">
+      <div className="mt-5 flex items-center gap-3">
         {only === undefined && step > 0 && (
           <Button variant="ghost" onClick={() => setStep(step - 1)}>Trước</Button>
         )}

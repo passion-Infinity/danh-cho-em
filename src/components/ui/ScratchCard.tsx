@@ -90,9 +90,9 @@ export default function ScratchCard({
 
   return (
     <div className="w-full">
-      <div className="paper-card relative min-h-[8.5rem] overflow-hidden rounded-2xl px-5 py-5 text-center">
+      <div className="paper-card relative min-h-[5.4rem] overflow-hidden rounded-2xl px-4 py-3 text-center">
         <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#8a6a3a]">{kicker}</p>
-        <p className="mt-2 font-display text-[1.08rem] italic leading-relaxed">{text}</p>
+        <p className="mt-1 font-display text-[1rem] italic leading-relaxed">{text}</p>
         {glit.map((g) => (
           <span key={g.id} aria-hidden className="pointer-events-none absolute z-10 block h-2 w-2 -translate-x-1/2 -translate-y-1/2 animate-ping rounded-full bg-gold-300 shadow-[0_0_10px_#f6dda5]" style={{ left: g.x, top: g.y }} />
         ))}
@@ -123,7 +123,7 @@ export default function ScratchCard({
             setDone(true);
             onReveal();
           }}
-          className="mt-1.5 w-full py-1.5 text-center text-xs font-semibold text-caramel underline-offset-4 hover:underline"
+          className="w-full py-1 text-center text-xs font-semibold text-caramel underline-offset-4 hover:underline"
         >
           {fast}
         </button>

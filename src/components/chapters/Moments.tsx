@@ -36,9 +36,9 @@ export default function Moments({ plan, onPlan, onNext, editing }: { plan: Plan;
     <Stage label="Những điều nhỏ" top>
       <Eyebrow>{c.eyebrow}</Eyebrow>
       <Title>{c.title}</Title>
-      <p className="mx-auto mt-2 max-w-xs text-[15px] text-muted">{c.sub}</p>
+      <p className="mx-auto mt-1.5 max-w-xs text-[14px] text-muted">{c.sub}</p>
 
-      <div className="mt-7 w-full">
+      <div className="mt-4 w-full">
         <AnimatePresence mode="wait" initial={false} custom={dir}>
           <motion.div
             key={m.id}
@@ -62,7 +62,7 @@ export default function Moments({ plan, onPlan, onNext, editing }: { plan: Plan;
         </AnimatePresence>
       </div>
 
-      <div className="mt-6 flex items-center gap-4">
+      <div className="mt-4 flex items-center gap-4">
         <button type="button" aria-label={c.prev} disabled={i === 0} onClick={() => go(i - 1)} className="grid h-11 w-11 place-items-center rounded-full border border-milk/50 bg-paper/60 text-gold-300 disabled:opacity-30">
           <ChevronLeft className="h-5 w-5" aria-hidden />
         </button>
@@ -84,7 +84,7 @@ export default function Moments({ plan, onPlan, onNext, editing }: { plan: Plan;
         </button>
       </div>
 
-      <Button className="mt-6" onClick={onNext} disabled={!allSeen}>
+      <Button className="mt-4" onClick={onNext} disabled={!allSeen}>
         {allSeen ? (editing ? "Xong, về buổi hẹn" : c.done) : c.left(left)} <ArrowRight className="h-4 w-4" aria-hidden />
       </Button>
     </Stage>

@@ -32,15 +32,15 @@ export default function Pass({
   return (
     <Stage label="Đã đồng ý" top>
       <Celebration trigger={1} />
-      <Bouquet className="h-44 w-44" />
+      <Bouquet className="h-24 w-24 [@media(max-height:900px)]:h-16 [@media(max-height:900px)]:w-16" />
       <motion.div initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduce ? 0 : 1.6, duration: 0.8 }}>
-        <h1 className="mt-3 font-display text-[2rem] font-medium italic leading-tight text-mocha">{copy.pass.done}</h1>
-        <p className="mb-6 mt-2 max-w-xs text-[15px] text-gold-300">{copy.pass.doneSub}</p>
+        <h1 className="mt-1 font-display text-[1.7rem] font-medium italic leading-tight text-mocha">{copy.pass.done}</h1>
+        <p className="mb-3 mt-1 max-w-xs text-[14px] text-gold-300">{copy.pass.doneSub}</p>
       </motion.div>
 
       <PlanTicket plan={plan} countdown stamp />
 
-      <div className="mt-7 flex w-full max-w-xs flex-col items-center gap-1">
+      <div className="mt-4 flex w-full max-w-xs flex-col items-center gap-1">
         <Button className="w-full" onClick={save} disabled={busy}>
           <Download className="h-4 w-4" aria-hidden /> {busy ? "Đang vẽ vé…" : copy.pass.download}
         </Button>
@@ -48,7 +48,7 @@ export default function Pass({
           <Pencil className="h-4 w-4" aria-hidden /> {copy.pass.edit}
         </Button>
       </div>
-      <p className="mt-4 max-w-xs font-display text-lg italic text-gold-300">{copy.pass.closing}</p>
+      <p className="mt-2 max-w-xs font-display text-base italic text-gold-300">{copy.pass.closing}</p>
 
       {img && (
         <div className="mx-auto mt-5 max-w-xs">

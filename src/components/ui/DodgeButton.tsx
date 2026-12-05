@@ -34,7 +34,7 @@ export default function DodgeButton({
 
   return (
     <div className="w-full">
-      <div className="relative h-12 w-full">
+      <div className="relative h-11 w-full">
         <AnimatePresence>
           {!gone && (
             <motion.button
@@ -52,7 +52,7 @@ export default function DodgeButton({
           )}
         </AnimatePresence>
       </div>
-      <p className="min-h-[2.25rem] text-[13px] leading-snug text-gold-300" role="status">
+      <p className="min-h-[1.5rem] text-[13px] leading-snug text-gold-300" role="status">
         {n === 0 ? "" : gone ? goneText : teases[n - 1]}
       </p>
     </div>

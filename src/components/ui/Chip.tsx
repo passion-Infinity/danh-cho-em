@@ -30,7 +30,7 @@ export default function Chip({ opt, on, onClick, i = 0 }: { opt: Opt; on: boolea
       transition={{ type: "spring", stiffness: 260, damping: 22, delay: reduce ? 0 : 0.05 * i }}
       whileHover={reduce ? undefined : { y: -3 }}
       whileTap={reduce ? undefined : { scale: 0.95 }}
-      className="group relative flex min-h-[8.2rem] flex-col items-center justify-center gap-2.5 overflow-hidden rounded-[1.6rem] px-2 pb-3.5 pt-4 text-center backdrop-blur-md"
+      className="group relative flex min-h-[5.7rem] flex-col items-center justify-center gap-1.5 overflow-hidden rounded-[1.3rem] px-1.5 pb-2.5 pt-3 text-center backdrop-blur-md"
       style={{
         background: on
           ? `linear-gradient(160deg, hsl(${h} 70% 55% / 0.22), rgba(255,255,255,0.05) 60%)`
@@ -49,7 +49,7 @@ export default function Chip({ opt, on, onClick, i = 0 }: { opt: Opt; on: boolea
         initial={false}
         animate={on && !reduce ? { scale: [1, 1.35, 1], rotate: [0, -12, 8, 0] } : { scale: 1, rotate: 0 }}
         transition={{ duration: 0.55 }}
-        className="relative grid h-[3.7rem] w-[3.7rem] place-items-center rounded-full text-[2rem] leading-none"
+        className="relative grid h-[2.8rem] w-[2.8rem] place-items-center rounded-full text-[1.5rem] leading-none"
         style={{
           background: `radial-gradient(circle at 32% 28%, hsl(${h} 80% 68% / ${on ? 0.55 : 0.32}), hsl(${h} 60% 30% / ${on ? 0.5 : 0.28}) 70%)`,
           boxShadow: `inset 0 1px 0 rgba(255,255,255,0.35), 0 8px 18px -8px hsl(${h} 90% 55% / 0.8)`,
@@ -57,14 +57,14 @@ export default function Chip({ opt, on, onClick, i = 0 }: { opt: Opt; on: boolea
       >
         {opt.emoji}
       </motion.span>
-      <span className={`relative text-[13.5px] font-semibold leading-tight tracking-wide ${on ? "text-gold-300" : "text-mocha/90"}`}>{opt.label}</span>
+      <span className={`relative text-[12.5px] font-semibold leading-tight ${on ? "text-gold-300" : "text-mocha/90"}`}>{opt.label}</span>
       {on && (
-        <motion.span initial={reduce ? false : { scale: 0, rotate: -90 }} animate={{ scale: 1, rotate: 0 }} className="absolute right-2.5 top-2.5 grid h-6 w-6 place-items-center rounded-full bg-gradient-to-b from-gold-300 to-gold-500 text-night-900 shadow-glow">
-          <Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden />
+        <motion.span initial={reduce ? false : { scale: 0, rotate: -90 }} animate={{ scale: 1, rotate: 0 }} className="absolute right-1.5 top-1.5 grid h-5 w-5 place-items-center rounded-full bg-gradient-to-b from-gold-300 to-gold-500 text-night-900 shadow-glow">
+          <Check className="h-3 w-3" strokeWidth={3} aria-hidden />
         </motion.span>
       )}
       {on && !reduce && pops > 0 && (
-        <span key={`s${pops}`} aria-hidden className="pointer-events-none absolute left-1/2 top-[40%]">
+        <span key={`s${pops}`} aria-hidden className="pointer-events-none absolute left-1/2 top-[38%]">
           {SPARKS.map((s, k) => (
             <motion.span
               key={k}

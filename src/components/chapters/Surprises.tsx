@@ -23,9 +23,10 @@ export default function Surprises({ plan, onPlan, onNext, editing }: { plan: Pla
       <Celebration trigger={burst} />
       <Eyebrow>{c.eyebrow}</Eyebrow>
       <Title>{c.title}</Title>
-      <p className="mx-auto mt-2 max-w-xs text-[15px] text-muted">{open ? c.subOpen : c.subClosed}</p>
+      <p className="mx-auto mt-1.5 max-w-xs text-[14px] text-muted">{open ? c.subOpen : c.subClosed}</p>
 
-      <div className="relative mx-auto mb-7 mt-8 h-44 w-44">
+      <div className={`relative mx-auto transition-all duration-500 ${open ? "mb-0 mt-0 h-[5.6rem] w-[5.6rem]" : "mb-6 mt-8 h-44 w-44"}`}>
+        <div className={`absolute left-0 top-0 h-44 w-44 origin-top-left transition-transform duration-500 ${open ? "scale-[0.5]" : "scale-100"}`}>
         {open && !reduce && (
           <span aria-hidden className="pointer-events-none absolute -inset-10 -z-10 animate-spinSlow rounded-full opacity-40" style={{ background: "conic-gradient(from 0deg, transparent 0 20deg, rgba(246,221,165,0.55) 30deg, transparent 50deg 110deg, rgba(246,182,198,0.5) 125deg, transparent 145deg 215deg, rgba(246,221,165,0.55) 230deg, transparent 250deg 300deg, rgba(246,182,198,0.5) 315deg, transparent 335deg)", maskImage: "radial-gradient(circle, black 30%, transparent 70%)", WebkitMaskImage: "radial-gradient(circle, black 30%, transparent 70%)" }} />
         )}
@@ -61,10 +62,11 @@ export default function Surprises({ plan, onPlan, onNext, editing }: { plan: Pla
           )}
           {!open && <span aria-hidden className="pointer-events-none absolute inset-0 -z-10 rounded-full bg-gold-500/10 blur-2xl" />}
         </motion.button>
+        </div>
       </div>
 
       {open && (
-        <motion.div initial={reduce ? false : { opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="w-full space-y-4">
+        <motion.div initial={reduce ? false : { opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="w-full space-y-2">
           {SCRATCH.map((s) => (
             <ScratchCard
               key={s.id}
@@ -80,7 +82,7 @@ export default function Surprises({ plan, onPlan, onNext, editing }: { plan: Pla
           ))}
         </motion.div>
       )}
-      <Button className="mt-7" onClick={onNext}>
+      <Button className="mt-3" onClick={onNext}>
         {editing ? "Xong, về buổi hẹn" : c.next} <ArrowRight className="h-4 w-4" aria-hidden />
       </Button>
     </Stage>

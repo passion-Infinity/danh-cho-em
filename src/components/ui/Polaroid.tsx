@@ -9,7 +9,7 @@ export default function Polaroid({
   photoName, position, kicker, caption, back, flipped, onFlip, hint,
 }: { photoName: string; position: string; kicker: string; caption: string; back: string; flipped: boolean; onFlip: () => void; hint: string }) {
   return (
-    <div className="flip-scene mx-auto w-full max-w-[19rem]">
+    <div className="flip-scene mx-auto w-[clamp(15rem,calc((100dvh-25rem)*0.714),19rem)]">
       <button
         type="button"
         onClick={onFlip}

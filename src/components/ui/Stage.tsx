@@ -27,7 +27,7 @@ export default function Stage({
       animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
       exit={{ opacity: 0, y: reduce ? 0 : -14, filter: reduce ? "none" : "blur(8px)" }}
       transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-      className={`relative z-10 mx-auto flex min-h-[100dvh] w-full ${wide ? "max-w-3xl" : "max-w-md"} flex-col items-center ${top ? "justify-start" : "justify-center"} px-5 pb-16 pt-24 text-center ${className}`}
+      className={`relative z-10 mx-auto flex overflow-x-clip min-h-[100dvh] w-full ${wide ? "max-w-3xl" : "max-w-md"} flex-col items-center ${top ? "justify-start" : "justify-center"} px-5 pb-6 pt-[4.75rem] text-center ${className}`}
     >
       {children}
     </motion.section>
@@ -35,7 +35,7 @@ export default function Stage({
 }
 
 export function Eyebrow({ children }: { children: ReactNode }) {
-  return <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-caramel">{children}</p>;
+  return <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.3em] text-caramel">{children}</p>;
 }
 
 /** Tiêu đề hiện từng từ một (mờ → rõ), trừ khi máy bật chế độ giảm chuyển động. */
