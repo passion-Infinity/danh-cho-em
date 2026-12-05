@@ -81,7 +81,7 @@ export const MEMORIES = [
     position: "50% 28%",
     kicker: "Hành trình của chúng mình",
     caption: "Từ cấp ba đến bây giờ",
-    back: "Mình từng nắm tay nhau từ hồi cấp ba. Sau đó có nhiều lần trẻ con, chưa biết nhường nhịn, và cả những lúc thấy mình chưa hợp nhau. Đến năm ba đại học thì mọi thứ khác đi, mình quan tâm nhau nhiều hơn. Chỉ là mình vẫn có ít khoảnh khắc tình tứ, ít ảnh kỷ niệm và ít những buổi hẹn đúng nghĩa. Anh mong từ nay hai đứa cùng cố gắng, để có thật nhiều khoảnh khắc đáng nhớ hơn.",
+    back: "Không biết em còn nhớ không, tụi mình đã nắm tay nhau từ hồi cấp ba rồi. Cũng từng có những lần trẻ con, chưa biết nhường nhịn, và cả những lúc tưởng chừng như hai đứa chẳng hợp nhau. Rồi đến năm ba đại học, mọi thứ dần khác đi: mình trưởng thành hơn, biết lắng nghe và quan tâm nhau nhiều hơn. Chỉ là nghĩ lại, anh vẫn thấy hơi tiếc vì tụi mình chưa có nhiều khoảnh khắc ngọt ngào bên nhau, ít những tấm hình kỷ niệm, và cũng ít những buổi hẹn hò đúng nghĩa. Từ nay về sau, anh muốn cùng em bù đắp hết những điều đó, để hai đứa có thêm thật nhiều kỷ niệm đáng nhớ.",
   },
   {
     id: "memory",

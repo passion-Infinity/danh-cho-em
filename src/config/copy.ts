@@ -74,9 +74,9 @@ export const copy = {
   },
   choices: {
     eyebrow: "Chương 3 · Em thích gì",
-    lead: "Anh muốn chuẩn bị một ngày thật vui cho hai đứa, nhưng anh cũng muốn biết những điều em thực sự thích. Em cứ chọn theo cảm giác, không có đáp án đúng đâu.",
+    lead: "Anh muốn tự tay chuẩn bị một ngày thật trọn vẹn cho hai đứa, nhưng trước hết anh muốn lắng nghe những điều em thực sự thích.",
     steps: [
-      { key: "food", title: "Em đang thèm món gì?", sub: "Chọn được nhiều món." },
+      { key: "food", title: "Nếu hình dung về buổi hẹn sắp tới, em sẽ thích một bữa ăn như thế nào?", sub: "Chọn được nhiều món, cứ theo cảm giác của em." },
       { key: "drink", title: "Còn thức uống thì sao?", sub: "Em hay gọi gì nhất?" },
       { key: "gift", title: "Món quà nào làm em cười?", sub: "Anh hỏi để biết đường chọn cho đúng ý em." },
       { key: "mood", title: "Em muốn hôm đó như thế nào?", sub: "Chọn không khí em thấy dễ chịu nhất." },

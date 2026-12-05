@@ -9,12 +9,12 @@ export default function Polaroid({
   photoName, position, kicker, caption, back, flipped, onFlip, hint,
 }: { photoName: string; position: string; kicker: string; caption: string; back: string; flipped: boolean; onFlip: () => void; hint: string }) {
   return (
-    <div className="flip-scene mx-auto w-full max-w-[17.5rem]">
+    <div className="flip-scene mx-auto w-full max-w-[19rem]">
       <button
         type="button"
         onClick={onFlip}
         aria-label={flipped ? `${kicker}: lật lại` : `${kicker}: ${hint}`}
-        className="relative block aspect-[3/4] w-full text-left"
+        className="relative block aspect-[3/4.2] w-full text-left"
       >
         <div className="flip-inner absolute inset-0" data-flipped={flipped}>
           <div className="flip-face paper-card absolute inset-0 flex flex-col rounded-md p-3 pb-3.5">
@@ -33,7 +33,7 @@ export default function Polaroid({
           </div>
           <div className="flip-face paper-card absolute inset-0 flex flex-col justify-center overflow-hidden rounded-md p-5 text-center" style={{ transform: "rotateY(180deg)" }}>
             <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8a6a3a]">{kicker}</p>
-            <p className={`mt-3 font-display italic leading-relaxed ${back.length > 220 ? "text-[0.84rem]" : "text-[1.1rem]"}`}>{back}</p>
+            <p className={`mt-3 font-display italic leading-relaxed ${back.length > 400 ? "text-[0.84rem]" : back.length > 220 ? "text-[0.95rem]" : "text-[1.1rem]"}`}>{back}</p>
             <Heart className="mx-auto mt-4 h-4 w-4 text-[#7a2a4a]/70" strokeWidth={1.5} aria-hidden />
           </div>
         </div>
