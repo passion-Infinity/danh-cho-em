@@ -30,7 +30,7 @@ export const siteConfig = {
   preview: { enabled: true, key: "change-me-before-sharing" },
 
   /** Mật mã mở lời mời (không phân biệt hoa/thường). Chỉ để vui, không phải bảo mật. */
-  access: { enabled: true, codes: ["1612"] },
+  access: { enabled: true, codes: ["0205"] },
 
   /**
    * ✎ Nơi nhận câu trả lời của em, gửi ngầm (không hiện gì trên màn hình em).
