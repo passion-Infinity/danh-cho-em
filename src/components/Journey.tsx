@@ -226,7 +226,7 @@ export default function Journey() {
       break;
     case "date":
       view = finale ? (
-        <Finale key="finale" onYes={confirm} onOther={() => { setFinale(false); go("somewhere"); }} />
+        <Finale key="finale" onYes={confirm} />
       ) : (
         <DatePlan key="plan" plan={j.plan} onEdit={startEdit} onNext={() => setFinale(true)} onReview={() => go("ritual")} />
       );

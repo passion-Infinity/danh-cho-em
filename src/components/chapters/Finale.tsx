@@ -6,11 +6,12 @@ import { Heart } from "lucide-react";
 import { copy } from "@/config/copy";
 import { displayName } from "@/config/site";
 import Button from "@/components/ui/Button";
+import DodgeButton from "@/components/ui/DodgeButton";
 import Photo from "@/components/ui/Photo";
 import Stage, { Eyebrow } from "@/components/ui/Stage";
 
 /** Chương 6, phần 2: lá thư cuối hiện dần và lời mời. */
-export default function Finale({ onYes, onOther }: { onYes: () => void; onOther: () => void }) {
+export default function Finale({ onYes }: { onYes: () => void }) {
   const reduce = useReducedMotion();
   const c = copy.date;
   const total = c.letter.length;
@@ -51,7 +52,7 @@ export default function Finale({ onYes, onOther }: { onYes: () => void; onOther:
         <Button className="mt-2 px-9" onClick={onYes} tabIndex={all ? 0 : -1}>
           {c.yes}
         </Button>
-        <Button variant="ghost" className="border-transparent" onClick={onOther} tabIndex={all ? 0 : -1}>{c.other}</Button>
+        <DodgeButton teases={c.otherTeases} gone={c.otherGone}>{c.other}</DodgeButton>
       </motion.div>
     </Stage>
   );

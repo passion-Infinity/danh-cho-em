@@ -1,5 +1,4 @@
-import { DEFAULT_DATE, MAX_DATE } from "./options";
-import { isValidISO } from "@/lib/date";
+import { DEFAULT_DATE } from "./options";
 
 export type DateChoice = "default" | "custom" | "later";
 
@@ -40,8 +39,6 @@ const str = (v: unknown, max = 120) => (typeof v === "string" ? v.slice(0, max) 
 /** Đọc dữ liệu từ localStorage một cách phòng thủ: giá trị hỏng không bao giờ làm vỡ trang. */
 export function sanitizePlan(raw: unknown): Plan {
   const r = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
-  const customDate = isValidISO(r.customDate) && r.customDate <= MAX_DATE ? (r.customDate as string) : "";
-  const dc: DateChoice = r.dateChoice === "custom" || r.dateChoice === "later" ? r.dateChoice : "default";
   return {
     ...emptyPlan(),
     boxOpen: r.boxOpen === true,
@@ -51,8 +48,9 @@ export function sanitizePlan(raw: unknown): Plan {
     gift: strs(r.gift), giftOther: str(r.giftOther),
     mood: strs(r.mood), moodOther: str(r.moodOther),
     places: strs(r.places), placesOther: str(r.placesOther),
-    dateChoice: dc === "custom" && !customDate ? "default" : dc,
-    customDate,
+    // ngày hẹn cố định là 16/12: em không đổi được
+    dateChoice: "default",
+    customDate: "",
     confirmed: r.confirmed === true,
     confirmedAt: typeof r.confirmedAt === "string" ? r.confirmedAt : undefined,
     planAt: typeof r.planAt === "string" ? r.planAt : undefined,
