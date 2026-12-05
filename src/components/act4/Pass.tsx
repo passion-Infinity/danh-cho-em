@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Download, Pencil } from "lucide-react";
+import { Download } from "lucide-react";
 import { copy } from "@/config/copy";
 import type { Plan } from "@/plan/state";
 import { saveTicketImage } from "@/plan/ticket";
@@ -14,8 +14,8 @@ import PlanTicket from "@/components/chapters/PlanTicket";
 
 /** Màn cuối sau khi em đồng ý: một tấm vé, hai nút (lưu vé, sửa lại) và một lời chốt. */
 export default function Pass({
-  plan, storageFailed, hostNote, onEdit,
-}: { plan: Plan; storageFailed?: boolean; hostNote?: string; onEdit: () => void }) {
+  plan, storageFailed, hostNote,
+}: { plan: Plan; storageFailed?: boolean; hostNote?: string }) {
   const reduce = useReducedMotion();
   const [img, setImg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -38,14 +38,11 @@ export default function Pass({
         <p className="mb-3 mt-1 max-w-xs text-[14px] text-gold-300">{copy.pass.doneSub}</p>
       </motion.div>
 
-      <PlanTicket plan={plan} countdown stamp />
+      <PlanTicket plan={plan} countdown stamp dateOnly />
 
       <div className="mt-4 flex w-full max-w-xs flex-col items-center gap-1">
         <Button className="w-full" onClick={save} disabled={busy}>
           <Download className="h-4 w-4" aria-hidden /> {busy ? "Đang vẽ vé…" : copy.pass.download}
-        </Button>
-        <Button variant="ghost" className="border-transparent text-muted" onClick={onEdit}>
-          <Pencil className="h-4 w-4" aria-hidden /> {copy.pass.edit}
         </Button>
       </div>
       <p className="mt-2 max-w-xs font-display text-base italic text-gold-300">{copy.pass.closing}</p>

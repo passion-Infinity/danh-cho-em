@@ -56,7 +56,7 @@ export async function makeTicket(s: Plan, message: string): Promise<Blob | null>
     await document.fonts?.ready;
   } catch {}
   const W = 1080;
-  const rows = summary(s).filter((r) => r.value.length);
+  const rows: { label: string; value: string[] }[] = []; // vé chỉ ghi ngày, phần còn lại để đến buổi hẹn
   const probe = document.createElement("canvas").getContext("2d");
   if (!probe) return null;
   probe.font = "500 34px Georgia, serif";

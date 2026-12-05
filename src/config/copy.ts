@@ -140,6 +140,7 @@ export const copy = {
     started: "Đến giờ rồi. Anh đang đứng chờ bé iu trước cửa.",
     download: "Lưu vé hẹn",
     closing: "Anh chờ ngày hôm đó nhé.",
+    rest: "Còn lại, đến buổi hẹn em sẽ biết ♡",
     storageWarning: "Máy này không nhớ được câu trả lời của em, em chụp màn hình giữ lại nhé.",
   },
 } as const;

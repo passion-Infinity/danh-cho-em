@@ -18,13 +18,11 @@ import Choices from "@/components/chapters/Choices";
 import Tease from "@/components/chapters/Tease";
 import Surprises from "@/components/chapters/Surprises";
 import Somewhere from "@/components/chapters/Somewhere";
-import DatePlan from "@/components/chapters/DatePlan";
 import Finale from "@/components/chapters/Finale";
 import ChapterBar from "@/components/ui/ChapterBar";
 import ChapterFX from "@/components/ui/ChapterFX";
 import ChapterIntro from "@/components/ui/ChapterIntro";
 import TapSparkles from "@/components/ui/TapSparkles";
-import type { EditTarget } from "@/components/chapters/PlanTicket";
 import Ritual from "@/components/act2/Ritual";
 import Pass from "@/components/act4/Pass";
 
@@ -39,9 +37,7 @@ export default function Journey() {
   const [tools, setTools] = useState(false);
   const [mail, setMail] = useState<"idle" | "sending" | "ok" | "fail">("idle");
   /** Đang sửa một mục từ trang tóm tắt: xong thì quay về đó. */
-  const [edit, setEdit] = useState<EditTarget | null>(null);
   /** Chương 6 có hai phần: tóm tắt, rồi lá thư cuối. */
-  const [finale, setFinale] = useState(false);
   const [tease, setTease] = useState(false);
   const reduceMotion = useReducedMotion();
   /** Màn chào chương đang hiện (mỗi chương chỉ chào một lần mỗi lần mở trang). */
@@ -125,48 +121,32 @@ export default function Journey() {
     },
     [patchPlan],
   );
-  const planAt = j?.plan.planAt;
   const confirmedAt = j?.plan.confirmedAt;
   useEffect(() => {
     const sent = new Set(ref.current?.plan.sentTo ?? []);
     const channels = configuredChannels();
     const pending = (k: NoteKind) => channels.some((c) => !sent.has(`${k}:${c}`));
-    if (planAt && pending("plan")) void deliver("plan");
     if (confirmedAt && pending("confirm")) void deliver("confirm");
-  }, [planAt, confirmedAt, deliver]);
+  }, [confirmedAt, deliver]);
 
-  // vào chương 6 lần đầu thì ghi nhận (để gửi tin "em vừa chọn xong")
   const stageNow = j?.stage;
-  useEffect(() => {
-    if (stageNow === "date" && !ref.current?.plan.planAt) patchPlan({ planAt: new Date().toISOString() });
-  }, [stageNow, patchPlan]);
 
   useEffect(() => {
     const prev = prevStage.current;
     prevStage.current = stageNow ?? null;
-    if (!stageNow || !prev || prev === stageNow || reduceMotion || edit) return;
+    if (!stageNow || !prev || prev === stageNow || reduceMotion) return;
     if (["moments", "choices", "surprises", "somewhere", "date"].includes(stageNow) && !introSeen.current.has(stageNow)) {
       introSeen.current.add(stageNow);
       setIntro(stageNow);
     }
-  }, [stageNow, reduceMotion, edit]);
+  }, [stageNow, reduceMotion]);
 
   // đổi chương thì về đầu trang
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [stageNow, finale]);
+  }, [stageNow]);
 
-  const startEdit = (t: EditTarget) => {
-    setEdit(t);
-    go(t.stage);
-  };
   const next = () => {
-    if (edit) {
-      setEdit(null);
-      setFinale(false);
-      go("date");
-      return;
-    }
     const n = NEXT[ref.current?.stage ?? "ritual"];
     if (n) go(n);
   };
@@ -176,11 +156,9 @@ export default function Journey() {
       d.stage = "pass";
     });
   const back = () => {
-    if (edit) { setEdit(null); setFinale(false); go("date"); return; }
     const cur = ref.current?.stage;
-    if (cur === "date" && finale) return setFinale(false);
     if (cur === "choices" && tease) return setTease(false);
-    if (cur === "pass") return go("date");
+    if (cur === "pass") return;
     const p = cur && PREV[cur];
     if (p) go(p);
   };
@@ -226,33 +204,28 @@ export default function Journey() {
       );
       break;
     case "moments":
-      view = <Moments key="moments" plan={j.plan} onPlan={patchPlan} editing={!!edit} onNext={next} />;
+      view = <Moments key="moments" plan={j.plan} onPlan={patchPlan} editing={false} onNext={next} />;
       break;
     case "choices":
       view = tease ? (
         <Tease key="tease" onDone={() => { setTease(false); next(); }} />
       ) : (
         <Choices
-          key={`choices-${edit?.sub ?? "all"}`}
+          key="choices"
           plan={j.plan}
           onPlan={patchPlan}
-          only={edit?.stage === "choices" ? edit.sub : undefined}
-          onNext={() => (edit ? next() : setTease(true))}
+          onNext={() => setTease(true)}
         />
       );
       break;
     case "surprises":
-      view = <Surprises key="surprises" plan={j.plan} onPlan={patchPlan} editing={!!edit} onNext={next} />;
+      view = <Surprises key="surprises" plan={j.plan} onPlan={patchPlan} editing={false} onNext={next} />;
       break;
     case "somewhere":
-      view = <Somewhere key="somewhere" plan={j.plan} onPlan={patchPlan} editing={!!edit} onNext={next} />;
+      view = <Somewhere key="somewhere" plan={j.plan} onPlan={patchPlan} editing={false} onNext={next} />;
       break;
     case "date":
-      view = finale ? (
-        <Finale key="finale" onYes={confirm} />
-      ) : (
-        <DatePlan key="plan" plan={j.plan} onEdit={startEdit} onNext={() => setFinale(true)} onReview={() => go("ritual")} />
-      );
+      view = <Finale key="finale" onYes={confirm} />;
       break;
     case "pass":
       view = (
@@ -261,7 +234,6 @@ export default function Journey() {
           plan={j.plan}
           storageFailed={j.storageFailed}
           hostNote={host ? `Mail: ${mail === "fail" ? "chưa gửi được, đang thử lại" : `${j.plan.sentTo.length} tin đã gửi`}` : undefined}
-          onEdit={() => { setFinale(false); go("date"); }}
         />
       );
   }

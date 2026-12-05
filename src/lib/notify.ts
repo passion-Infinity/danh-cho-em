@@ -6,8 +6,6 @@ export function configuredChannels(): ("telegram" | "webhook" | "mail")[] {
   if (!n.enabled) return [];
   const out: ("telegram" | "webhook" | "mail")[] = [];
   if (n.telegram.botToken && n.telegram.chatId) out.push("telegram");
-  if (n.webhookUrl) out.push("webhook");
-  if (n.endpointId || n.email) out.push("mail");
   return out;
 }
 

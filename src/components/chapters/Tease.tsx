@@ -35,15 +35,7 @@ export default function Tease({ onDone }: { onDone: () => void }) {
       >
         Em làm gì mà có được chọn, mơ đi cưng…
       </motion.p>
-      <motion.p
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 2.4, duration: 0.8 }}
-        className="mt-4 max-w-[16rem] [text-wrap:balance] text-[14px] text-muted"
-      >
-        Mà anh vẫn ghi nhớ hết những gì em chọn rồi nha ♡
-      </motion.p>
-      <motion.div initial={{ opacity: 0, y: reduce ? 0 : 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 3, duration: 0.6 }} className="mt-9">
+      <motion.div initial={{ opacity: 0, y: reduce ? 0 : 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.2, duration: 0.6 }} className="mt-9">
         <Button onClick={onDone}>
           Hứ, đi tiếp đi anh <ArrowRight className="h-4 w-4" aria-hidden />
         </Button>

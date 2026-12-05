@@ -13,7 +13,7 @@ import Countdown from "@/components/ui/Countdown";
 export type EditTarget = { stage: Stage; sub?: number };
 
 /** Tấm vé tóm tắt buổi hẹn: cùng chất liệu với vé của trang chính. Có nút Sửa khi `onEdit` được truyền. */
-export default function PlanTicket({ plan, onEdit, countdown = false, stamp = false }: { plan: Plan; onEdit?: (t: EditTarget) => void; countdown?: boolean; stamp?: boolean }) {
+export default function PlanTicket({ plan, onEdit, countdown = false, stamp = false, dateOnly = false }: { plan: Plan; onEdit?: (t: EditTarget) => void; countdown?: boolean; stamp?: boolean; dateOnly?: boolean }) {
   const rows = summary(plan);
   const date = chosenDate(plan);
   const bars = barcodeBars(`${date ?? "later"}-${displayName.her()}`);
@@ -58,7 +58,8 @@ export default function PlanTicket({ plan, onEdit, countdown = false, stamp = fa
       <p className="mt-1 font-display text-lg text-mocha">{displayName.her()} ♡ {displayName.him()}</p>
       <div className={`mt-2 ${onEdit ? "" : "grid grid-cols-2 gap-x-4"}`}>
         {line("Ngày", dateLabel(plan), !date, { stage: "somewhere" }, 0)}
-        {rows.map((r, i) => line(r.label, r.value.length ? r.value.join(" · ") : copy.date.unchosen, !r.value.length, { stage: r.stage, sub: r.sub }, i + 1))}
+        {dateOnly && <p className="pt-3 font-display text-[1.05rem] italic leading-snug text-gold-300">{copy.pass.rest}</p>}
+        {!dateOnly && rows.map((r, i) => line(r.label, r.value.length ? r.value.join(" · ") : copy.date.unchosen, !r.value.length, { stage: r.stage, sub: r.sub }, i + 1))}
       </div>
       <div className="relative my-3 border-t border-dashed border-gold-500/50">
         <span className="absolute -left-9 -top-3 h-6 w-6 rounded-full bg-cream" aria-hidden />
