@@ -6,15 +6,6 @@
  * ─────────────────────────────────────────────────────────────
  */
 
-export type GameQuestion = {
-  id: string;
-  emoji: string;
-  question: string;
-  placeholder: string;
-  reply: string;
-  options: { id: string; label: string; emoji: string }[];
-};
-
 export const siteConfig = {
   title: "Gửi Huê — Có một chuyện nhỏ anh muốn nói",
   description: "Bé iu mở ra xem nha, mất 1 phút của em thôi...",
@@ -56,51 +47,9 @@ export const siteConfig = {
     webhookUrl: "",
     email: "nguyenlamcongdanh02052000@gmail.com",
     endpointId: "94338e6d5a3459690a3518f511a5acc9",
-    subject: "Huê vừa trả lời ba câu anh hỏi 💌",
+    subject: "Huê vừa chọn xong kế hoạch ♡",
   },
 
-  /** ✎ Ba câu anh hỏi riêng em: mỗi câu vài lựa chọn nhanh + ô tự gõ. */
-  game: [
-    {
-      id: "food",
-      emoji: "🍽️",
-      question: "Tối hôm đó, bụng bé iu đang nhớ món gì nhất?",
-      placeholder: "Hoặc em thì thầm cho anh nghe món em muốn...",
-      reply: "Nghe là thấy ấm bụng rồi. Anh thích cách em chọn món 🥰",
-      options: [
-        { id: "grill", label: "Đồ nướng / Lẩu ấm áp", emoji: "🍲" },
-        { id: "seafood", label: "Hải sản tươi roi rói", emoji: "🦐" },
-        { id: "steak", label: "Steak / Đồ Âu lãng mạn", emoji: "🥩" },
-        { id: "sushi", label: "Sushi / Đồ Nhật", emoji: "🍣" },
-      ],
-    },
-    {
-      id: "activity",
-      emoji: "🌙",
-      question: "Sau bữa tối, em muốn mình cùng làm gì để buổi tối đó dài thêm một chút?",
-      placeholder: "Hoặc điều em muốn làm cùng anh...",
-      reply: "Anh cũng muốn buổi tối đó kéo dài thật lâu, bên em 🥹",
-      options: [
-        { id: "walk", label: "Đi dạo hóng gió & chụp ảnh xinh", emoji: "📸" },
-        { id: "movie", label: "Xem một bộ phim hay", emoji: "🎬" },
-        { id: "chill", label: "Ngồi quán acoustic / rooftop chill", emoji: "🎶" },
-        { id: "workshop", label: "Đi workshop làm đồ đôi", emoji: "🏺" },
-      ],
-    },
-    {
-      id: "gift",
-      emoji: "🎁",
-      question: "Nếu em được thầm ước một điều cho tuổi mới, em mong nhận được điều gì từ anh?",
-      placeholder: "Hoặc điều em đang thầm mong, cứ nói với anh...",
-      reply: "Anh nghe rồi. Điều này là bí mật nhỏ của hai đứa mình nha 🤫",
-      options: [
-        { id: "jewel", label: "Phụ kiện / Trang sức nhỏ xinh", emoji: "💍" },
-        { id: "beauty", label: "Mỹ phẩm / Nước hoa đúng gu", emoji: "🧴" },
-        { id: "trip", label: "Một chuyến đi chơi xa cùng anh", emoji: "✈️" },
-        { id: "anything", label: "Gì cũng được miễn là anh Danh tặng ❤️", emoji: "🥰" },
-      ],
-    },
-  ] as GameQuestion[],
 
   storageKey: "a-little-date-for-us:v3",
 

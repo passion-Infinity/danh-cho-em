@@ -8,10 +8,16 @@ export default function Stage({
   children,
   className = "",
   label,
+  wide,
+  top,
 }: {
   children: ReactNode;
   className?: string;
   label?: string;
+  /** Rộng hơn cho chương có nhiều thẻ. */
+  wide?: boolean;
+  /** Canh lên đầu thay vì giữa màn hình (chương dài). */
+  top?: boolean;
 }) {
   const reduce = useReducedMotion();
   return (
@@ -21,7 +27,7 @@ export default function Stage({
       animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
       exit={{ opacity: 0, y: reduce ? 0 : -14, filter: reduce ? "none" : "blur(8px)" }}
       transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-      className={`relative z-10 mx-auto flex min-h-[100dvh] w-full max-w-md flex-col items-center justify-center px-5 pb-16 pt-24 text-center ${className}`}
+      className={`relative z-10 mx-auto flex min-h-[100dvh] w-full ${wide ? "max-w-3xl" : "max-w-md"} flex-col items-center ${top ? "justify-start" : "justify-center"} px-5 pb-16 pt-24 text-center ${className}`}
     >
       {children}
     </motion.section>

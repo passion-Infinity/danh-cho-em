@@ -1,11 +1,11 @@
 import { sendNote } from "@/lib/notify";
 import { summary, dateLabel } from "./ticket";
-import { SCRATCH, MEMORIES } from "./config";
-import type { LT } from "./state";
+import { SCRATCH, MEMORIES } from "./options";
+import type { Plan } from "./state";
 
 export type NoteKind = "plan" | "confirm";
 
-export function buildNote(s: LT, kind: NoteKind) {
+export function buildNote(s: Plan, kind: NoteKind) {
   const rows = summary(s);
   const lines = [
     kind === "confirm" ? "♡ HUÊ ĐÃ ĐỒNG Ý!" : "🤍 HUÊ VỪA CHỌN XONG KẾ HOẠCH",
@@ -19,7 +19,7 @@ export function buildNote(s: LT, kind: NoteKind) {
   return { text: lines.join("\n"), fields };
 }
 
-export function deliver(s: LT, kind: NoteKind) {
+export function deliver(s: Plan, kind: NoteKind) {
   const { text, fields } = buildNote(s, kind);
   return sendNote(kind, text, fields, new Set(s.sentTo));
 }

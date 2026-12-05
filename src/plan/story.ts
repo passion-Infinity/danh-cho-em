@@ -1,5 +1,5 @@
-import { DRINKS, FOODS, GIFTS, MOODS, PLACES, type Opt } from "./config";
-import { chosenDate, type LT } from "./state";
+import { DRINKS, FOODS, GIFTS, MOODS, PLACES, type Opt } from "./options";
+import { chosenDate, type Plan } from "./state";
 import { formatLong } from "@/lib/date";
 
 export type Module = { id: string; title: string; text: string };
@@ -27,7 +27,7 @@ export type Story = { opening: string; modules: Module[]; closing: string; seed:
  * Ghép các lựa chọn thành một câu chuyện ngắn, mạch lạc (không phải danh sách).
  * Mỗi mô-đun chỉ xuất hiện khi em đã chọn phần tương ứng; ngôi kể là anh nói với em.
  */
-export function composeStory(s: LT): Story {
+export function composeStory(s: Plan): Story {
   const food = phrases(FOODS, s.food, s.foodOther, "món");
   const drink = phrases(DRINKS, s.drink, s.drinkOther, "một ly");
   const gift = phrases(GIFTS, s.gift, s.giftOther, "");
@@ -41,19 +41,19 @@ export function composeStory(s: LT): Story {
     modules.push({
       id: "taste",
       title: "Một chút vị yêu thương",
-      text: `Bữa đó sẽ có ${joinVi(food)}. Anh sẽ đặt bàn sẵn, để em chỉ việc đến và ăn thật ngon.`,
+      text: `Bữa đó mình sẽ có ${joinVi(food)}. Anh giữ bàn trước, em chỉ việc đến và ăn thật ngon.`,
     });
   if (drink.length)
     modules.push({
       id: "coffee",
       title: "Một ly cho em",
-      text: `Còn để cầm tay thì anh chuẩn bị ${joinVi(drink)}, đúng vị em hay gọi. Anh nhớ hết rồi.`,
+      text: `Còn thứ để cầm tay là ${joinVi(drink)}, đúng gu của em.`,
     });
   if (gift.length)
     modules.push({
       id: "surprise",
       title: "Một bất ngờ nhỏ",
-      text: `Trong túi anh có ${joinVi(gift)}. Em đoán thử xem lúc nào anh đưa nhé.`,
+      text: `Anh sẽ mang theo ${joinVi(gift)}. Em đoán thử xem lúc nào anh đưa nhé.`,
     });
   if (places.length)
     modules.push({
@@ -65,7 +65,7 @@ export function composeStory(s: LT): Story {
     modules.push({
       id: "adventure",
       title: "Cả ngày của mình",
-      text: `Nhịp của cả ngày sẽ là ${joinVi(moods)}, đúng kiểu em muốn.`,
+      text: `Cả ngày sẽ có nhịp ${joinVi(moods)}, đúng kiểu em muốn.`,
     });
 
   modules.push({
@@ -89,8 +89,8 @@ export function composeStory(s: LT): Story {
         : cinema
           ? "Có vẻ em muốn một ngày có phim hay và thật nhiều chuyện để kể."
           : modules.length > 1
-            ? "Đây là ngày anh vẽ ra từ những gì em chọn."
-            : "Anh đã sẵn sàng một ngày chỉ dành cho em.";
+            ? "Anh ghép ngày hôm đó từ đúng những gì em chọn."
+            : "Em chưa chọn gì nhiều cũng không sao, anh vẫn muốn dành một ngày cho em.";
 
   const tone = s.mood.includes("romantic")
     ? "Anh muốn hôm đó thật dịu dàng."

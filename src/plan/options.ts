@@ -1,6 +1,6 @@
 /**
- * THE LITTLE THINGS, JUST FOR YOU: cấu hình trải nghiệm.
- * Trang này độc lập với trang sinh nhật. Dấu ✎ là chỗ anh nên thay bằng nội dung thật của hai đứa.
+ * Nội dung các lựa chọn, thẻ kỷ niệm và thẻ cào của chương 2 đến 6.
+ * Dấu ✎ là chỗ anh nên thay bằng nội dung thật của hai đứa.
  */
 import { siteConfig } from "@/config/site";
 
@@ -60,7 +60,7 @@ export const MOODS: Opt[] = [
 
 export const PLACES: Opt[] = [
   { id: "cafe", label: "Quán cà phê ấm cúng", icon: "cafe", phrase: "ghé một quán cà phê ấm cúng" },
-  { id: "restaurant", label: "Nhà hàng lãng mạn", icon: "wine", phrase: "ngồi một nhà hàng thật lãng mạn" },
+  { id: "restaurant", label: "Nhà hàng", icon: "wine", phrase: "ngồi một nhà hàng thật lãng mạn" },
   { id: "cinema", label: "Rạp chiếu phim", icon: "film", phrase: "cùng xem một bộ phim hay" },
   { id: "shopping", label: "Dạo phố & mua sắm", icon: "bag", phrase: "dạo phố, ghé những cửa hàng em thích" },
   { id: "photo", label: "Góc chụp ảnh đẹp", icon: "camera", phrase: "đi tìm vài góc chụp thật đẹp" },
@@ -105,8 +105,8 @@ export const MEMORIES = [
   },
   {
     id: "wish",
-    photo: "seaside",
-    position: "50% 70%",
+    photo: "",
+    position: "50% 50%",
     kicker: "Khoảnh khắc anh mong có",
     caption: "Một khoảng trời rộng, và em",
     back: "Anh muốn ngồi cạnh em, nhìn ra một khoảng trời thật rộng, và chẳng cần nói gì nhiều.",
@@ -117,5 +117,5 @@ export const MEMORIES = [
 export const SCRATCH = [
   { id: "note", kicker: "Một lời nhắn nhỏ", text: "Em không cần phải hoàn hảo để anh thấy em đáng yêu. Cứ là em của những ngày bình thường, vậy là đủ rồi." },
   { id: "treat", kicker: "Một món nhỏ", text: "Một phần đồ ngọt em thích nhất, hôm đó anh mời. Em cứ gọi, không cần nhìn giá." },
-  { id: "wish", kicker: "Một điều ước nhỏ", text: "Em ước một điều thật nhỏ cho hôm đó, anh sẽ cố gắng biến nó thành thật. Em cứ nghĩ sẵn nhé." },
+  { id: "wish", kicker: "Một điều ước nhỏ", text: "Em ước một điều thật nhỏ cho hôm đó nhé. Anh sẽ cùng em cố gắng biến nó thành thật." },
 ] as const;

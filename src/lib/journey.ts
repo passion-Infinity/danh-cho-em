@@ -1,15 +1,21 @@
-import { isValidISO, type ISODate } from "./date";
 import { siteConfig } from "@/config/site";
+import { emptyPlan, sanitizePlan, type Plan } from "@/plan/state";
 
-export type Stage = "lock" | "hook" | "ritual" | "game" | "ticket" | "pass";
-export const STAGES: Stage[] = ["lock", "hook", "ritual", "game", "ticket", "pass"];
+/** Sáu chương sau lời mời: thứ tự đi tiếp và quay lại. */
+export type Stage = "lock" | "hook" | "ritual" | "moments" | "choices" | "surprises" | "somewhere" | "date" | "pass";
+export const STAGES: Stage[] = ["lock", "hook", "ritual", "moments", "choices", "surprises", "somewhere", "date", "pass"];
 
-export type GameAnswer = { pick: string[]; text: string };
+/** Tên sáu chương (thanh tiến trình). `pass` thuộc chương 6. */
+export const CHAPTERS: { stage: Stage; name: string }[] = [
+  { stage: "ritual", name: "Lời mời" },
+  { stage: "moments", name: "Những điều nhỏ" },
+  { stage: "choices", name: "Em thích gì" },
+  { stage: "surprises", name: "Bất ngờ nhỏ" },
+  { stage: "somewhere", name: "Một nơi có em" },
+  { stage: "date", name: "Buổi hẹn của mình" },
+];
 
-/**
- * Everything we remember about her run. Fields marked "first" are written once
- * and never overwritten, so the host sees her real first instinct.
- */
+/** Everything we remember about her run. */
 export type Journey = {
   stage: Stage;
   startedAt?: string;
@@ -17,22 +23,12 @@ export type Journey = {
   blow?: "swipe" | "tap";
   /** How many times she tried to press the "Để sau" button. */
   dodges: number;
-  /** Answers to the mini-game questions, in config order. */
-  game: GameAnswer[];
-  /** When she locked her answers; the survey is sent silently from then on. */
-  surveyAt?: string;
-  surveySent?: boolean;
-  date?: ISODate;
-  acceptedAt?: string;
-  acceptSent?: boolean;
-  /** Delivery receipts like "survey:telegram": a retry never repeats a channel that already worked. */
-  sentTo: string[];
+  plan: Plan;
   /** Set when her answers could not be stored on this device. */
   storageFailed?: boolean;
 };
 
-const emptyGame = (): GameAnswer[] => siteConfig.game.map(() => ({ pick: [], text: "" }));
-const empty = (): Journey => ({ stage: "lock", dodges: 0, game: emptyGame(), sentTo: [] });
+const empty = (): Journey => ({ stage: "lock", dodges: 0, plan: emptyPlan() });
 
 const key = () => siteConfig.storageKey;
 const unlockKey = () => `${siteConfig.storageKey}:unlocked`;
@@ -42,27 +38,17 @@ export function loadJourney(): Journey {
     const raw = window.localStorage.getItem(key());
     if (!raw) return empty();
     const d = JSON.parse(raw) as Record<string, unknown>;
-    const g = Array.isArray(d.game) ? d.game : [];
+    // bản cũ: "game" nay là chương 2, "ticket" nay là chương 6
+    const legacy: Record<string, Stage> = { game: "moments", ticket: "date" };
+    const stage = (legacy[d.stage as string] ?? d.stage) as Stage;
+    const plan = sanitizePlan(d.plan);
     return {
       ...empty(),
-      stage: STAGES.includes(d.stage as Stage) ? (d.stage as Stage) : "lock",
+      stage: STAGES.includes(stage) ? (stage === "pass" && !plan.confirmed ? "date" : stage) : "lock",
       startedAt: typeof d.startedAt === "string" ? d.startedAt : undefined,
       blow: d.blow === "swipe" || d.blow === "tap" ? d.blow : undefined,
       dodges: Number.isFinite(Number(d.dodges)) ? Math.max(0, Math.min(99, Number(d.dodges))) : 0,
-      game: siteConfig.game.map((q, i) => {
-        const r = (g[i] ?? {}) as Record<string, unknown>;
-        const ids = q.options.map((o) => o.id);
-        return {
-          pick: Array.isArray(r.pick) ? r.pick.filter((x): x is string => typeof x === "string" && ids.includes(x)).slice(0, 2) : [],
-          text: typeof r.text === "string" ? r.text.slice(0, 400) : "",
-        };
-      }),
-      surveyAt: typeof d.surveyAt === "string" ? d.surveyAt : undefined,
-      surveySent: d.surveySent === true,
-      date: isValidISO(d.date) ? d.date : undefined,
-      acceptedAt: typeof d.acceptedAt === "string" ? d.acceptedAt : undefined,
-      acceptSent: d.acceptSent === true,
-      sentTo: Array.isArray(d.sentTo) ? d.sentTo.filter((x): x is string => typeof x === "string").slice(0, 12) : [],
+      plan,
     };
   } catch {
     return empty();
