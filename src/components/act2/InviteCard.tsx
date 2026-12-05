@@ -60,7 +60,7 @@ const STARS = [
  */
 export default function InviteCard({ open, onOpen, children }: { open: boolean; onOpen: () => void; children: ReactNode }) {
   const reduce = useReducedMotion();
-  const { d, m, y } = parseISO(siteConfig.inviteDate);
+  const { y } = parseISO(siteConfig.inviteDate);
   const c = copy.ritual;
   const t = reduce ? 0.01 : 1;
 
@@ -175,7 +175,7 @@ export default function InviteCard({ open, onOpen, children }: { open: boolean; 
           <span className="gold-text relative mt-4 animate-shimmer font-script text-[3.4rem] font-semibold leading-[1.05]">{c.coverTitle}</span>
           <span className="relative mt-1 font-display text-lg italic text-mocha/90">{c.coverTo}</span>
           <span className="relative mt-4 text-xs tracking-[0.32em] text-gold-300/90">
-            {String(d).padStart(2, "0")} · {String(m).padStart(2, "0")} · {y}
+            Mùa đông · {y}
           </span>
           <motion.span
             className="relative mt-6 rounded-full border border-gold-400/60 bg-night-900/30 px-4 py-1.5 text-xs text-gold-300"

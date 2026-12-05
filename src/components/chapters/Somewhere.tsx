@@ -30,7 +30,7 @@ export default function Somewhere({ plan, onPlan, onNext, editing }: { plan: Pla
       <Eyebrow>{c.eyebrow}</Eyebrow>
       <Title>{c.title}</Title>
       <p className="mx-auto mb-5 mt-2 max-w-xs text-[15px] text-muted">{c.sub}</p>
-      <div className="grid w-full grid-cols-1 gap-2.5 text-left min-[380px]:grid-cols-2">
+      <div className="grid w-full grid-cols-2 gap-3 text-left">
         {PLACES.map((o) => (
           <Chip key={o.id} opt={o} on={plan.places.includes(o.id)} onClick={() => toggle(o.id)} />
         ))}

@@ -31,9 +31,9 @@ export default function Polaroid({
             </div>
             {!flipped && <span className="pointer-events-none absolute right-5 top-5 rounded-full bg-night-900/70 px-2.5 py-1 text-[10px] font-semibold text-gold-300">{hint}</span>}
           </div>
-          <div className="flip-face paper-card absolute inset-0 flex flex-col justify-center rounded-md p-6 text-center" style={{ transform: "rotateY(180deg)" }}>
+          <div className="flip-face paper-card absolute inset-0 flex flex-col justify-center overflow-hidden rounded-md p-5 text-center" style={{ transform: "rotateY(180deg)" }}>
             <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8a6a3a]">{kicker}</p>
-            <p className="mt-3 font-display text-[1.1rem] italic leading-relaxed">{back}</p>
+            <p className={`mt-3 font-display italic leading-relaxed ${back.length > 220 ? "text-[0.84rem]" : "text-[1.1rem]"}`}>{back}</p>
             <Heart className="mx-auto mt-4 h-4 w-4 text-[#7a2a4a]/70" strokeWidth={1.5} aria-hidden />
           </div>
         </div>
