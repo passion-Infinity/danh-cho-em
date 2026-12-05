@@ -70,6 +70,7 @@ export const copy = {
     prev: "Tấm trước",
     next: "Tấm sau",
     done: "Tiếp tục",
+    left: (n: number) => `Còn ${n} tấm chưa lật`,
   },
   choices: {
     eyebrow: "Chương 3 · Em thích gì",

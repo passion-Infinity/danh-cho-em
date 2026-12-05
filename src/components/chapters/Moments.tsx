@@ -17,14 +17,19 @@ export default function Moments({ plan, onPlan, onNext, editing }: { plan: Plan;
   const c = copy.moments;
   const [i, setI] = useState(0);
   const [dir, setDir] = useState(1);
+  const [open, setOpen] = useState<string[]>([]);
   const m = MEMORIES[i];
+  const left = MEMORIES.filter((k) => !plan.viewed.includes(k.id)).length;
+  const allSeen = left === 0;
   const go = (n: number) => {
     setDir(n > i ? 1 : -1);
     setI(n);
   };
   const flip = () => {
     music.sparkle();
-    onPlan({ viewed: plan.viewed.includes(m.id) ? plan.viewed.filter((v) => v !== m.id) : [...plan.viewed, m.id] });
+    setOpen((o) => (o.includes(m.id) ? o.filter((v) => v !== m.id) : [...o, m.id]));
+    // đã xem rồi thì không bao giờ bị tính là chưa xem
+    if (!plan.viewed.includes(m.id)) onPlan({ viewed: [...plan.viewed, m.id] });
   };
   const x = reduce ? 0 : 50;
   return (
@@ -50,7 +55,7 @@ export default function Moments({ plan, onPlan, onNext, editing }: { plan: Plan;
               caption={m.caption}
               back={m.back}
               hint={c.flipHint}
-              flipped={plan.viewed.includes(m.id)}
+              flipped={open.includes(m.id)}
               onFlip={flip}
             />
           </motion.div>
@@ -79,8 +84,8 @@ export default function Moments({ plan, onPlan, onNext, editing }: { plan: Plan;
         </button>
       </div>
 
-      <Button className="mt-6" onClick={onNext}>
-        {editing ? "Xong, về buổi hẹn" : c.done} <ArrowRight className="h-4 w-4" aria-hidden />
+      <Button className="mt-6" onClick={onNext} disabled={!allSeen}>
+        {allSeen ? (editing ? "Xong, về buổi hẹn" : c.done) : c.left(left)} <ArrowRight className="h-4 w-4" aria-hidden />
       </Button>
     </Stage>
   );
