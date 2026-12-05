@@ -73,13 +73,12 @@ export default function LockScreen({ onUnlock }: { onUnlock: () => void }) {
       </motion.div>
       <Eyebrow>{c.eyebrow}</Eyebrow>
       <Title>{c.headline}</Title>
-      <p className="mt-3 text-[15px] text-muted">{c.sub}</p>
 
       <motion.div
         key={bad}
         animate={bad && !reduce ? { x: [0, -10, 10, -6, 6, 0] } : {}}
         transition={{ duration: 0.4 }}
-        className="mt-7 flex justify-center gap-3"
+        className="mt-8 flex justify-center gap-3"
         role="group"
         aria-label={`Mật mã gồm ${LEN} chữ số`}
       >
@@ -108,7 +107,7 @@ export default function LockScreen({ onUnlock }: { onUnlock: () => void }) {
       </motion.div>
 
       <p className="mt-4 min-h-[1.5rem] text-sm text-gold-300" role="status" aria-live="polite">
-        {ok ? c.success : tries > 0 ? c.wrong[Math.min(tries - 1, c.wrong.length - 1)] : `Gồm ${LEN} chữ số`}
+        {ok ? c.success : tries > 0 ? c.wrong[Math.min(tries - 1, c.wrong.length - 1)] : ""}
       </p>
 
       <div className="mt-3 grid w-full max-w-[17rem] grid-cols-3 gap-x-3 gap-y-2.5">

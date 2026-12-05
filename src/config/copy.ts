@@ -9,7 +9,7 @@ export const copy = {
     sub: "Mật mã anh đã nhắn riêng cho bé iu.",
     placeholder: "Nhập mật mã",
     button: "Mở cửa",
-    hint: "Gợi ý: ngày anh xin được làm tài xế của em (ngày và tháng, bốn số).",
+    hint: "Chỉ em mới biết mật mã đó nhe :3",
     needHint: "Cần gợi ý không?",
     wrong: [
       "Chưa đúng rồi. Thử lại nhé.",
