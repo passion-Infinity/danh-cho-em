@@ -25,16 +25,19 @@ const WISH_XMAS: [number, number][] = up([
   [71, 1], [71, 0.5], [72, 0.5], [71, 0.5], [69, 0.5], [67, 1], [64, 1], [62, 0.5], [62, 0.5],
   [64, 1], [69, 1], [66, 1], [67, 2], [R, 2],
 ]);
-const HB: [number, number][] = [
-  [67, 0.75], [67, 0.25], [69, 1], [67, 1], [72, 1], [71, 2], [67, 0.75], [67, 0.25], [69, 1], [67, 1], [74, 1], [72, 2],
-  [67, 0.75], [67, 0.25], [79, 1], [76, 1], [72, 1], [71, 1], [69, 1], [77, 0.75], [77, 0.25], [76, 1], [72, 1], [74, 1], [72, 2], [R, 1],
+const JOY: [number, number][] = [
+  [72, 1.5], [71, 0.5], [69, 1], [67, 1.5], [65, 0.5], [64, 1], [62, 1], [60, 2], [R, 0.5],
+  [67, 1], [69, 2], [69, 1], [71, 2], [71, 1], [72, 3], [72, 1],
+  [72, 0.5], [71, 0.5], [69, 0.5], [67, 0.5], [67, 1.5], [65, 0.5], [64, 0.5], [72, 0.5], [72, 0.5], [71, 0.5], [69, 0.5], [67, 0.5], [67, 1.5], [65, 0.5],
+  [64, 0.5], [64, 0.5], [64, 0.5], [64, 0.5], [64, 0.5], [65, 0.5], [67, 1], [65, 0.5], [64, 0.5], [62, 0.5], [62, 0.5], [62, 0.5], [62, 0.5], [62, 1], [60, 3], [R, 1],
 ];
 const PIECES: Piece[] = [
   { title: "Jingle Bells", unit: 0.3, events: JINGLE_BELLS, loops: 2 },
   { title: "Silent Night", unit: 0.45, events: SILENT_NIGHT, loops: 1 },
+  { title: "Joy to the World", unit: 0.34, events: JOY, loops: 1 },
   { title: "We Wish You a Merry Christmas", unit: 0.38, events: WISH_XMAS, loops: 2 },
 ];
-const FESTIVE: Piece = { title: "Chúc mừng sinh nhật", unit: 0.5, events: HB, loops: 99 };
+const FESTIVE: Piece = { title: "Jingle Bells", unit: 0.26, events: JINGLE_BELLS, loops: 99 };
 
 const midi = (n: number) => 440 * Math.pow(2, (n - 69) / 12);
 
