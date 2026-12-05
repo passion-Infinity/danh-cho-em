@@ -31,11 +31,34 @@ const JOY: [number, number][] = [
   [72, 0.5], [71, 0.5], [69, 0.5], [67, 0.5], [67, 1.5], [65, 0.5], [64, 0.5], [72, 0.5], [72, 0.5], [71, 0.5], [69, 0.5], [67, 0.5], [67, 1.5], [65, 0.5],
   [64, 0.5], [64, 0.5], [64, 0.5], [64, 0.5], [64, 0.5], [65, 0.5], [67, 1], [65, 0.5], [64, 0.5], [62, 0.5], [62, 0.5], [62, 0.5], [62, 0.5], [62, 1], [60, 3], [R, 1],
 ];
+const DECK: [number, number][] = [
+  [72, 1.5], [70, 0.5], [69, 1], [67, 1], [65, 1], [67, 1], [69, 1], [65, 1],
+  [67, 0.75], [69, 0.25], [70, 0.5], [67, 0.5], [69, 1.5], [67, 0.5], [65, 1], [64, 1], [65, 2], [R, 1],
+];
+const RUDOLPH: [number, number][] = [
+  [67, 0.75], [69, 0.25], [67, 1], [64, 1], [72, 1], [69, 1], [67, 2], [R, 0.5],
+  [67, 0.75], [69, 0.25], [67, 1], [69, 1], [67, 1], [72, 3], [R, 1],
+  [64, 0.75], [65, 0.25], [64, 1], [62, 1], [60, 1], [62, 1], [64, 2], [R, 1],
+];
+const SANTA: [number, number][] = [
+  [67, 0.5], [64, 0.5], [65, 0.5], [67, 1.5], [67, 0.5], [67, 1],
+  [69, 0.5], [71, 0.5], [72, 1.5], [72, 0.5], [72, 1],
+  [64, 0.5], [65, 0.5], [67, 1.5], [67, 0.5], [67, 1],
+  [69, 1], [67, 1], [65, 1], [64, 1], [62, 1], [64, 1], [60, 3], [R, 1],
+];
+const TREE: [number, number][] = [
+  [60, 1], [65, 1.5], [65, 0.5], [65, 1], [67, 1], [69, 1.5], [69, 0.5], [69, 1],
+  [67, 1], [69, 0.5], [70, 0.5], [72, 1.5], [69, 0.5], [67, 1], [65, 3], [R, 1],
+];
 const PIECES: Piece[] = [
-  { title: "Jingle Bells", unit: 0.3, events: JINGLE_BELLS, loops: 2 },
+  { title: "Jingle Bells", unit: 0.3, events: JINGLE_BELLS, loops: 1 },
+  { title: "Deck the Halls", unit: 0.3, events: DECK, loops: 1 },
+  { title: "Rudolph the Red-Nosed Reindeer", unit: 0.34, events: RUDOLPH, loops: 1 },
   { title: "Silent Night", unit: 0.45, events: SILENT_NIGHT, loops: 1 },
+  { title: "Santa Claus Is Comin' to Town", unit: 0.3, events: SANTA, loops: 1 },
+  { title: "O Christmas Tree", unit: 0.42, events: TREE, loops: 1 },
   { title: "Joy to the World", unit: 0.34, events: JOY, loops: 1 },
-  { title: "We Wish You a Merry Christmas", unit: 0.38, events: WISH_XMAS, loops: 2 },
+  { title: "We Wish You a Merry Christmas", unit: 0.38, events: WISH_XMAS, loops: 1 },
 ];
 const FESTIVE: Piece = { title: "Jingle Bells", unit: 0.26, events: JINGLE_BELLS, loops: 99 };
 
@@ -55,7 +78,8 @@ class MusicEngine {
   private nextTime = 0;
   private idx = 0;
   private loop = 0;
-  private piece = 0;
+  private piece = Math.floor(Math.random() * PIECES.length);
+  private order: number[] = [];
   private trackIdx = 0;
   playing = false;
   mode: MusicMode = "ambient";
@@ -101,6 +125,20 @@ class MusicEngine {
     }
   }
 
+  /** Shuffled playlist: every song once, in a fresh random order, never repeating across the seam. */
+  private advance() {
+    if (!this.order.length) {
+      const o = PIECES.map((_, i) => i);
+      for (let i = o.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [o[i], o[j]] = [o[j], o[i]];
+      }
+      if (o[0] === this.piece && o.length > 1) o.push(o.shift() as number);
+      this.order = o;
+    }
+    this.piece = this.order.shift() as number;
+  }
+
   private cur(): Piece {
     return this.mode === "festive" ? FESTIVE : PIECES[this.piece % PIECES.length];
   }
@@ -119,7 +157,7 @@ class MusicEngine {
         this.loop++;
         if (this.mode === "ambient" && this.loop >= p.loops) {
           this.loop = 0;
-          this.piece++;
+          this.advance();
           this.title = this.cur().title;
           this.nextTime += 0.8;
           this.emit();
@@ -195,7 +233,7 @@ class MusicEngine {
       if (this.playing) this.playFile();
       return;
     }
-    this.piece++;
+    this.advance();
     this.idx = 0;
     this.loop = 0;
     this.title = this.cur().title;
