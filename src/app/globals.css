@@ -133,3 +133,13 @@ body {
     transition: none;
   }
 }
+
+/* bó hoa đung đưa nhẹ sau khi nở */
+.bouquet-sway {
+  transform-origin: 50% 95%;
+  animation: bouquet-sway 5s ease-in-out 2.4s infinite;
+}
+@keyframes bouquet-sway {
+  0%, 100% { transform: rotate(-1.6deg); }
+  50% { transform: rotate(1.6deg); }
+}

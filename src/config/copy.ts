@@ -70,7 +70,6 @@ export const copy = {
     prev: "Tấm trước",
     next: "Tấm sau",
     done: "Tiếp tục",
-    note: "Em lật hết hay không cũng được, anh không giục đâu.",
   },
   choices: {
     eyebrow: "Chương 3 · Em thích gì",
@@ -83,7 +82,6 @@ export const copy = {
     ],
     next: "Tiếp theo",
     last: "Sang chương tiếp",
-    skip: "Chưa chọn cũng không sao, em quay lại sau được.",
     moodOther: "Hoặc em tự viết một điều thật nhỏ (không bắt buộc)",
   },
   surprises: {
@@ -92,7 +90,6 @@ export const copy = {
     subClosed: "Chạm vào hộp để mở nhé.",
     subOpen: "Cào nhẹ từng thẻ để xem bên trong có gì.",
     fast: "Mở nhanh",
-    count: (i: number, n: number) => `Đã mở ${i}/${n} thẻ`,
     next: "Tiếp tục",
   },
   somewhere: {
@@ -103,7 +100,6 @@ export const copy = {
     dateSub: "Ngày 16 anh chỉ hẹn được từ 18:30 tối. Nếu em muốn một ngày dài hơn thì cứ chọn ngày khác, ngày nào em thấy hợp nhất.",
     deferNote: "Đi biển hay đi xa thì cần cả một ngày, mà tối 16 anh chỉ rảnh từ 18:30. Mình để dành cho một ngày khác nhé. Em muốn đi luôn thì chọn ngày khác ở dưới.",
     customLabel: "Ngày em chọn",
-    customHint: "Chưa chọn ngày thì anh tạm giữ ngày mặc định nhé.",
     next: "Xem buổi hẹn của mình",
   },
   date: {
@@ -111,11 +107,10 @@ export const copy = {
     title: "Đây là buổi hẹn em vừa vẽ ra",
     sub: "Chỗ nào chưa ưng, chạm “Sửa” là đổi được ngay.",
     ticketKicker: "Buổi hẹn nhỏ của hai đứa",
-    empty: "Chưa chọn gì cũng không sao, anh vẫn muốn dành một ngày cho em.",
     unchosen: "Để anh bất ngờ",
     next: "Còn một điều nữa",
     review: "Xem lại từ đầu",
-    storyKicker: "Một ngày của riêng mình",
+    finaleKicker: "Một điều cuối cùng",
     letter: [
       "Có lẽ điều anh mong chờ nhất…",
       "không phải bữa ăn, cũng không phải món quà.",

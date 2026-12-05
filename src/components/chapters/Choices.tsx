@@ -71,8 +71,7 @@ export default function Choices({
           {key === "mood" && <OtherField value={plan.moodOther} onChange={(v) => onPlan({ moodOther: v })} placeholder={c.moodOther} />}
         </motion.div>
       </AnimatePresence>
-      <p className="mt-5 text-xs text-muted">{c.skip}</p>
-      <div className="mt-4 flex items-center gap-3">
+      <div className="mt-6 flex items-center gap-3">
         {only === undefined && step > 0 && (
           <Button variant="ghost" onClick={() => setStep(step - 1)}>Trước</Button>
         )}

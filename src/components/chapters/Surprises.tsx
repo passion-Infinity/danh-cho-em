@@ -65,7 +65,6 @@ export default function Surprises({ plan, onPlan, onNext, editing }: { plan: Pla
               onReveal={() => onPlan((x) => (x.revealed.includes(s.id) ? {} : { revealed: [...x.revealed, s.id] }))}
             />
           ))}
-          <p className="text-xs text-muted">{c.count(plan.revealed.length, SCRATCH.length)}</p>
         </motion.div>
       )}
       <Button className="mt-7" onClick={onNext}>

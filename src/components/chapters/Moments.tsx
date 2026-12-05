@@ -79,8 +79,7 @@ export default function Moments({ plan, onPlan, onNext, editing }: { plan: Plan;
         </button>
       </div>
 
-      <p className="mt-5 text-xs text-muted">{c.note}</p>
-      <Button className="mt-5" onClick={onNext}>
+      <Button className="mt-6" onClick={onNext}>
         {editing ? "Xong, về buổi hẹn" : c.done} <ArrowRight className="h-4 w-4" aria-hidden />
       </Button>
     </Stage>

@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Download, Pencil } from "lucide-react";
 import { copy } from "@/config/copy";
 import type { Plan } from "@/plan/state";
 import { saveTicketImage } from "@/plan/ticket";
 import Button from "@/components/ui/Button";
 import Celebration from "@/components/ui/Celebration";
-import ChibiCouple from "@/components/ui/Chibi";
+import Bouquet from "@/components/ui/Bouquet";
 import Stage from "@/components/ui/Stage";
 import PlanTicket from "@/components/chapters/PlanTicket";
 
@@ -15,6 +16,7 @@ import PlanTicket from "@/components/chapters/PlanTicket";
 export default function Pass({
   plan, storageFailed, hostNote, onEdit,
 }: { plan: Plan; storageFailed?: boolean; hostNote?: string; onEdit: () => void }) {
+  const reduce = useReducedMotion();
   const [img, setImg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -30,9 +32,11 @@ export default function Pass({
   return (
     <Stage label="Đã đồng ý" top>
       <Celebration trigger={1} />
-      <ChibiCouple className="w-28" />
-      <h1 className="mt-3 font-display text-[2rem] font-medium italic leading-tight text-mocha">{copy.pass.done}</h1>
-      <p className="mb-6 mt-2 max-w-xs text-[15px] text-gold-300">{copy.pass.doneSub}</p>
+      <Bouquet className="h-44 w-44" />
+      <motion.div initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduce ? 0 : 1.6, duration: 0.8 }}>
+        <h1 className="mt-3 font-display text-[2rem] font-medium italic leading-tight text-mocha">{copy.pass.done}</h1>
+        <p className="mb-6 mt-2 max-w-xs text-[15px] text-gold-300">{copy.pass.doneSub}</p>
+      </motion.div>
 
       <PlanTicket plan={plan} countdown />
 

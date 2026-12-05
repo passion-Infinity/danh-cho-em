@@ -67,7 +67,6 @@ export default function Somewhere({ plan, onPlan, onNext, editing }: { plan: Pla
         <div className="mt-3 w-full text-left">
           <label htmlFor="date-pick" className="mb-1.5 block text-[13px] font-semibold text-caramel">{c.customLabel}</label>
           <input id="date-pick" type="date" min={today} max={MAX_DATE} value={plan.customDate} onChange={(e) => onPlan({ customDate: e.target.value })} className="field [color-scheme:dark]" />
-          {!plan.customDate && <p className="mt-1.5 text-[13px] text-muted">{c.customHint}</p>}
         </div>
       )}
       <Button className="mt-8" onClick={onNext}>

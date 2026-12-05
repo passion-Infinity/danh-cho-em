@@ -1,8 +1,14 @@
 import { siteConfig } from "@/config/site";
 import { formatLong } from "@/lib/date";
 import { DRINKS, FOODS, GIFTS, MOODS, PLACES, DEFAULT_TIME, type Opt } from "./options";
-import { joinVi } from "./story";
 import { chosenDate, deferredPlaces, type Plan } from "./state";
+
+/** "a, b và c" */
+export function joinVi(items: readonly string[]): string {
+  const a = items.filter(Boolean);
+  if (a.length <= 1) return a[0] ?? "";
+  return `${a.slice(0, -1).join(", ")} và ${a[a.length - 1]}`;
+}
 
 const names = (list: Opt[], ids: string[], other: string) => {
   const out = ids.filter((i) => i !== "other" && i !== "wishlist").map((i) => list.find((o) => o.id === i)?.label ?? i);
