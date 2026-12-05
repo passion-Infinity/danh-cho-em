@@ -239,7 +239,6 @@ export default function Journey() {
           storageFailed={j.storageFailed}
           hostNote={host ? `Mail: ${mail === "fail" ? "chưa gửi được, đang thử lại" : `${j.plan.sentTo.length} tin đã gửi`}` : undefined}
           onEdit={() => { setFinale(false); go("date"); }}
-          onReplay={() => { setFinale(false); go("ritual"); }}
         />
       );
   }
