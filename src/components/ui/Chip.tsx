@@ -6,7 +6,7 @@ import { Check } from "lucide-react";
 import type { Opt } from "@/plan/options";
 
 /** Một vài đốm sáng bắn ra khi chọn. */
-const SPARKS = [0, 1, 2, 3, 4, 5].map((i) => ({ a: (i * 60 * Math.PI) / 180, d: 34 + (i % 2) * 10 }));
+const SPARKS = [0, 1, 2, 3, 4].map((i) => ({ x: (i - 2) * 22, y: -52 - (i % 2) * 22, r: (i - 2) * 18 }));
 
 /** Thẻ chọn (chọn nhiều được): hình minh họa lớn, tông màu riêng, hiệu ứng khi chạm. */
 export default function Chip({ opt, on, onClick }: { opt: Opt; on: boolean; onClick: () => void }) {
@@ -19,7 +19,10 @@ export default function Chip({ opt, on, onClick }: { opt: Opt; on: boolean; onCl
       aria-pressed={on}
       aria-label={opt.label}
       onClick={() => {
-        if (!on) setPops((n) => n + 1);
+        if (!on) {
+          setPops((n) => n + 1);
+          try { navigator.vibrate?.(12); } catch { /* ignore */ }
+        }
         onClick();
       }}
       whileTap={reduce ? undefined : { scale: 0.93 }}
@@ -56,11 +59,13 @@ export default function Chip({ opt, on, onClick }: { opt: Opt; on: boolean; onCl
           {SPARKS.map((s, i) => (
             <motion.span
               key={i}
-              initial={{ x: 0, y: 0, opacity: 1, scale: 1 }}
-              animate={{ x: Math.cos(s.a) * s.d, y: Math.sin(s.a) * s.d, opacity: 0, scale: 0.3 }}
-              transition={{ duration: 0.7, ease: "easeOut" }}
-              className="absolute block h-1.5 w-1.5 rounded-full bg-gold-300"
-            />
+              initial={{ x: 0, y: 0, opacity: 1, scale: 0.6, rotate: 0 }}
+              animate={{ x: s.x, y: s.y, opacity: 0, scale: 1.1, rotate: s.r }}
+              transition={{ duration: 0.9, ease: "easeOut", delay: i * 0.04 }}
+              className="absolute -ml-2 block text-base leading-none"
+            >
+              {i % 2 ? "✨" : opt.emoji}
+            </motion.span>
           ))}
         </span>
       )}

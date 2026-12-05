@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { copy } from "@/config/copy";
@@ -7,6 +8,7 @@ import { SCRATCH } from "@/plan/options";
 import type { Plan } from "@/plan/state";
 import { music } from "@/lib/music";
 import Button from "@/components/ui/Button";
+import Celebration from "@/components/ui/Celebration";
 import ScratchCard from "@/components/ui/ScratchCard";
 import Stage, { Eyebrow, Title } from "@/components/ui/Stage";
 
@@ -15,22 +17,30 @@ export default function Surprises({ plan, onPlan, onNext, editing }: { plan: Pla
   const reduce = useReducedMotion();
   const c = copy.surprises;
   const open = plan.boxOpen;
+  const [burst, setBurst] = useState(0);
   return (
     <Stage label="Bất ngờ nhỏ" top>
+      <Celebration trigger={burst} />
       <Eyebrow>{c.eyebrow}</Eyebrow>
       <Title>{c.title}</Title>
       <p className="mx-auto mt-2 max-w-xs text-[15px] text-muted">{open ? c.subOpen : c.subClosed}</p>
 
       <div className="relative mx-auto mb-7 mt-8 h-44 w-44">
+        {open && !reduce && (
+          <span aria-hidden className="pointer-events-none absolute -inset-10 -z-10 animate-spinSlow rounded-full opacity-40" style={{ background: "conic-gradient(from 0deg, transparent 0 20deg, rgba(246,221,165,0.55) 30deg, transparent 50deg 110deg, rgba(246,182,198,0.5) 125deg, transparent 145deg 215deg, rgba(246,221,165,0.55) 230deg, transparent 250deg 300deg, rgba(246,182,198,0.5) 315deg, transparent 335deg)", maskImage: "radial-gradient(circle, black 30%, transparent 70%)", WebkitMaskImage: "radial-gradient(circle, black 30%, transparent 70%)" }} />
+        )}
         <motion.button
           type="button"
           aria-label={open ? "Hộp quà đã mở" : "Mở hộp quà"}
           disabled={open}
           onClick={() => {
             music.sparkle();
+            setBurst((b) => b + 1);
             onPlan({ boxOpen: true });
           }}
           whileTap={reduce ? undefined : { scale: 0.96 }}
+          animate={open || reduce ? { rotate: 0 } : { rotate: [0, -5, 5, -4, 4, 0] }}
+          transition={open || reduce ? { duration: 0 } : { duration: 0.8, repeat: Infinity, repeatDelay: 2 }}
           className="relative block h-full w-full"
         >
           <span className="absolute inset-x-6 bottom-0 h-24 rounded-b-md bg-gradient-to-b from-[#a8324f] to-[#7a2a4a] shadow-lift" />
@@ -62,7 +72,10 @@ export default function Surprises({ plan, onPlan, onNext, editing }: { plan: Pla
               text={s.text}
               fast={c.fast}
               revealed={plan.revealed.includes(s.id)}
-              onReveal={() => onPlan((x) => (x.revealed.includes(s.id) ? {} : { revealed: [...x.revealed, s.id] }))}
+              onReveal={() => {
+                setBurst((b) => b + 1);
+                onPlan((x) => (x.revealed.includes(s.id) ? {} : { revealed: [...x.revealed, s.id] }));
+              }}
             />
           ))}
         </motion.div>

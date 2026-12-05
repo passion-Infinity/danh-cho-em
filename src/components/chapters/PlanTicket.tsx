@@ -13,12 +13,12 @@ import Countdown from "@/components/ui/Countdown";
 export type EditTarget = { stage: Stage; sub?: number };
 
 /** Tấm vé tóm tắt buổi hẹn: cùng chất liệu với vé của trang chính. Có nút Sửa khi `onEdit` được truyền. */
-export default function PlanTicket({ plan, onEdit, countdown = false }: { plan: Plan; onEdit?: (t: EditTarget) => void; countdown?: boolean }) {
+export default function PlanTicket({ plan, onEdit, countdown = false, stamp = false }: { plan: Plan; onEdit?: (t: EditTarget) => void; countdown?: boolean; stamp?: boolean }) {
   const rows = summary(plan);
   const date = chosenDate(plan);
   const bars = barcodeBars(`${date ?? "later"}-${displayName.her()}`);
-  const line = (label: string, value: string, muted: boolean, target: EditTarget) => (
-    <div key={label} className="flex items-start gap-3 border-b border-milk/20 py-3 last:border-0">
+  const line = (label: string, value: string, muted: boolean, target: EditTarget, i: number) => (
+    <motion.div key={label} initial={{ opacity: 0, x: -14 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.4 + i * 0.09 }} className="flex items-start gap-3 border-b border-milk/20 py-3 last:border-0">
       <div className="min-w-0 flex-1 text-left">
         <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-caramel">{label}</p>
         <p className={`mt-0.5 font-display text-[1.08rem] leading-snug ${muted ? "italic text-muted" : "text-mocha"}`}>{value}</p>
@@ -28,7 +28,7 @@ export default function PlanTicket({ plan, onEdit, countdown = false }: { plan: 
           <Pencil className="h-3 w-3" aria-hidden /> Sửa
         </button>
       )}
-    </div>
+    </motion.div>
   );
   return (
     <motion.article
@@ -37,12 +37,28 @@ export default function PlanTicket({ plan, onEdit, countdown = false }: { plan: 
       transition={{ type: "spring", stiffness: 120, damping: 16 }}
       className="relative w-full overflow-hidden rounded-3xl border border-gold-400/60 bg-gradient-to-b from-[#2a2038] to-[#12101c] p-6 shadow-glow"
     >
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-10 rounded-3xl mix-blend-screen"
+        style={{ backgroundImage: "linear-gradient(115deg, transparent 30%, rgba(246,182,198,0.16) 42%, rgba(246,221,165,0.22) 50%, rgba(160,200,255,0.16) 58%, transparent 70%)", backgroundSize: "300% 100%", animation: "holo 6s ease-in-out infinite" }}
+      />
+      {stamp && (
+        <motion.div
+          aria-hidden
+          initial={{ scale: 2.6, opacity: 0, rotate: -30 }}
+          animate={{ scale: 1, opacity: 1, rotate: -14 }}
+          transition={{ type: "spring", stiffness: 220, damping: 14, delay: 2.2 }}
+          className="pointer-events-none absolute right-4 top-5 z-20 grid h-[4.6rem] w-[4.6rem] place-items-center rounded-full border-[3px] border-[#d4506d] text-center font-display text-[0.8rem] font-bold uppercase leading-tight tracking-wide text-[#e9708a] shadow-[0_0_18px_rgba(212,80,109,0.45)]"
+        >
+          Em<br />đồng ý<br />♡
+        </motion.div>
+      )}
       <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-caramel">{copy.pass.admit}</p>
       <h2 className="gold-text mt-1 animate-shimmer font-display text-[2.2rem] font-semibold italic leading-tight">{copy.pass.title}</h2>
       <p className="mt-2 font-display text-xl text-mocha">{displayName.her()} ♡ {displayName.him()}</p>
       <div className="mt-4">
-        {line("Ngày", dateLabel(plan), !date, { stage: "somewhere" })}
-        {rows.map((r) => line(r.label, r.value.length ? r.value.join(" · ") : copy.date.unchosen, !r.value.length, { stage: r.stage, sub: r.sub }))}
+        {line("Ngày", dateLabel(plan), !date, { stage: "somewhere" }, 0)}
+        {rows.map((r, i) => line(r.label, r.value.length ? r.value.join(" · ") : copy.date.unchosen, !r.value.length, { stage: r.stage, sub: r.sub }, i + 1))}
       </div>
       <div className="relative my-5 border-t border-dashed border-gold-500/50">
         <span className="absolute -left-9 -top-3 h-6 w-6 rounded-full bg-cream" aria-hidden />

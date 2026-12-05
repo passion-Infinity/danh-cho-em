@@ -10,6 +10,9 @@ export default function ScratchCard({
   const [done, setDone] = useState(revealed);
   const drawing = useRef(false);
   const last = useRef<{ x: number; y: number } | null>(null);
+  const [glit, setGlit] = useState<{ id: number; x: number; y: number }[]>([]);
+  const gid = useRef(0);
+  const gAt = useRef(0);
 
   useEffect(() => setDone(revealed), [revealed]);
 
@@ -57,6 +60,13 @@ export default function ScratchCard({
     ctx.lineTo(x + 0.01, y);
     ctx.stroke();
     last.current = { x, y };
+    const now = performance.now();
+    if (now - gAt.current > 55) {
+      gAt.current = now;
+      const g = { id: ++gid.current, x: e.clientX - r.left, y: e.clientY - r.top };
+      setGlit((l) => [...l.slice(-14), g]);
+      window.setTimeout(() => setGlit((l) => l.filter((q) => q.id !== g.id)), 650);
+    }
   };
   const check = () => {
     const c = ref.current;
@@ -83,6 +93,9 @@ export default function ScratchCard({
       <div className="paper-card relative min-h-[8.5rem] overflow-hidden rounded-2xl px-5 py-5 text-center">
         <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#8a6a3a]">{kicker}</p>
         <p className="mt-2 font-display text-[1.08rem] italic leading-relaxed">{text}</p>
+        {glit.map((g) => (
+          <span key={g.id} aria-hidden className="pointer-events-none absolute z-10 block h-2 w-2 -translate-x-1/2 -translate-y-1/2 animate-ping rounded-full bg-gold-300 shadow-[0_0_10px_#f6dda5]" style={{ left: g.x, top: g.y }} />
+        ))}
         {!done && (
           <canvas
             ref={ref}

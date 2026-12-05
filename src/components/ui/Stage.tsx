@@ -38,8 +38,26 @@ export function Eyebrow({ children }: { children: ReactNode }) {
   return <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-caramel">{children}</p>;
 }
 
+/** Tiêu đề hiện từng từ một (mờ → rõ), trừ khi máy bật chế độ giảm chuyển động. */
 export function Title({ children, className = "" }: { children: ReactNode; className?: string }) {
+  const reduce = useReducedMotion();
+  const words = typeof children === "string" && !reduce ? children.split(" ") : null;
   return (
-    <h1 className={`font-display text-[2rem] font-medium leading-[1.12] text-mocha sm:text-4xl ${className}`}>{children}</h1>
+    <h1 className={`font-display text-[2rem] font-medium leading-[1.12] text-mocha sm:text-4xl ${className}`}>
+      {words
+        ? words.map((w, i) => (
+            <motion.span
+              key={`${w}-${i}`}
+              className="inline-block"
+              initial={{ opacity: 0, y: 14, filter: "blur(8px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ delay: 0.15 + i * 0.08, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            >
+              {w}
+              {i < words.length - 1 ? "\u00a0" : ""}
+            </motion.span>
+          ))
+        : children}
+    </h1>
   );
 }

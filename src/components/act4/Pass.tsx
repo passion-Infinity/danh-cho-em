@@ -38,7 +38,7 @@ export default function Pass({
         <p className="mb-6 mt-2 max-w-xs text-[15px] text-gold-300">{copy.pass.doneSub}</p>
       </motion.div>
 
-      <PlanTicket plan={plan} countdown />
+      <PlanTicket plan={plan} countdown stamp />
 
       <div className="mt-7 flex w-full max-w-xs flex-col items-center gap-1">
         <Button className="w-full" onClick={save} disabled={busy}>
