@@ -20,7 +20,9 @@ export const copy = {
     success: "Mở rồi. Vào thôi.",
   },
   hook: {
-    line: "Huê ơi, cho anh xin 1 phút để nói thật một chuyện này nha...",
+    kicker: "Một chuyện nhỏ thôi",
+    call: "Huê ơi,",
+    line: "anh có chuyện này muốn nói với em.",
     yes: "Nghe luôn",
     later: "Để sau",
     teases: ["Bấm nhầm rồi bé iu ơi 😜", "Nút này bị hỏng rồi, em thương nó chút đi"],
