@@ -248,7 +248,7 @@ export default function Journey() {
     <>
       <Ambience warmth={WARMTH[j.stage]} />
       {j.stage !== "lock" && <MusicButton />}
-      {j.stage !== "lock" && j.stage !== "hook" && <ChapterBar stage={j.stage} onBack={j.stage === "ritual" ? undefined : back} />}
+      {j.stage !== "lock" && j.stage !== "hook" && j.stage !== "ritual" && <ChapterBar stage={j.stage} onBack={back} />}
       <AnimatePresence mode="wait">{view}</AnimatePresence>
     </>
   );

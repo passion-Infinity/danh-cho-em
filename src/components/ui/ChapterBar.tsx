@@ -7,7 +7,8 @@ import { CHAPTERS, type Stage } from "@/lib/journey";
 export default function ChapterBar({ stage, onBack }: { stage: Stage; onBack?: () => void }) {
   const cur = Math.max(0, CHAPTERS.findIndex((c) => c.stage === (stage === "pass" ? "date" : stage)));
   return (
-    <div className="fixed left-3 right-[6.5rem] top-3 z-40 flex items-center gap-1 sm:right-[16rem]">
+    <div className="fixed inset-x-0 top-0 z-30 border-b border-milk/20 bg-night-900/80 py-3 pl-3 pr-[6.5rem] backdrop-blur-md sm:pr-[16rem]">
+      <div className="mx-auto flex max-w-3xl items-center gap-1">
       <button
         type="button"
         aria-label="Quay lại"
@@ -35,6 +36,7 @@ export default function ChapterBar({ stage, onBack }: { stage: Stage; onBack?: (
         <p className="mt-1.5 truncate text-[10px] font-semibold uppercase tracking-[0.2em] text-caramel">
           {cur + 1}/{CHAPTERS.length} · {CHAPTERS[cur].name}
         </p>
+      </div>
       </div>
     </div>
   );
