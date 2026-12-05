@@ -63,3 +63,13 @@ export function sanitizePlan(raw: unknown): Plan {
 /** Ngày hẹn em chọn, hoặc null nếu em muốn quyết định sau. */
 export const chosenDate = (p: Plan): string | null =>
   p.dateChoice === "later" ? null : p.dateChoice === "custom" && p.customDate ? p.customDate : DEFAULT_DATE;
+
+/** Những nơi cần cả một ngày: không kịp trong buổi tối 16 (chỉ hẹn được từ 18:30). */
+export const FULL_DAY_PLACES = ["seaside", "trip"];
+
+/**
+ * Nơi em chọn mà phải để dành cho một ngày khác. Chỉ áp dụng khi em giữ ngày mặc định (tối 16);
+ * nếu em đã chọn ngày khác hoặc để quyết định sau thì không có gì bị hoãn.
+ */
+export const deferredPlaces = (p: Plan): string[] =>
+  p.dateChoice === "default" ? p.places.filter((id) => FULL_DAY_PLACES.includes(id)) : [];

@@ -1,6 +1,6 @@
 import { DRINKS, FOODS, GIFTS, MOODS, PLACES, type Opt } from "./options";
-import { chosenDate, type Plan } from "./state";
-import { formatLong } from "@/lib/date";
+import { chosenDate, deferredPlaces, type Plan } from "./state";
+import { formatLong, parseISO } from "@/lib/date";
 
 export type Module = { id: string; title: string; text: string };
 
@@ -31,7 +31,9 @@ export function composeStory(s: Plan): Story {
   const food = phrases(FOODS, s.food, s.foodOther, "món");
   const drink = phrases(DRINKS, s.drink, s.drinkOther, "một ly");
   const gift = phrases(GIFTS, s.gift, s.giftOther, "");
-  const places = phrases(PLACES, s.places, s.placesOther, "");
+  const later = deferredPlaces(s);
+  const places = phrases(PLACES, s.places.filter((i) => !later.includes(i)), s.placesOther, "");
+  const laterPhrases = phrases(PLACES, later, "", "");
   const moods = pick(MOODS, s.mood).map((o) => o.phrase);
   if (s.moodOther.trim()) moods.push(s.moodOther.trim());
   const date = chosenDate(s);
@@ -59,28 +61,38 @@ export function composeStory(s: Plan): Story {
     modules.push({
       id: "somewhere",
       title: "Một nơi có em",
-      text: `Rồi mình sẽ ${joinVi(places)}, đi chậm thôi, đến đâu hay đến đó.`,
+      text: `${later.length ? "Tối hôm đó mình sẽ" : "Rồi mình sẽ"} ${joinVi(places)}, đi chậm thôi, đến đâu hay đến đó.`,
+    });
+  if (later.length)
+    modules.push({
+      id: "later",
+      title: "Dành cho một ngày khác",
+      text: `Còn chuyện ${joinVi(laterPhrases)} thì cần cả một ngày, nên anh để dành cho lần sau. Mình hẹn nhau một ngày thật dài để đi cho đã nhé.`,
     });
   if (moods.length)
     modules.push({
       id: "adventure",
-      title: "Cả ngày của mình",
-      text: `Cả ngày sẽ có nhịp ${joinVi(moods)}, đúng kiểu em muốn.`,
+      title: s.dateChoice === "default" ? "Buổi tối của mình" : "Cả ngày của mình",
+      text: `${s.dateChoice === "default" ? "Buổi tối hôm đó" : "Cả ngày"} sẽ có nhịp ${joinVi(moods)}, đúng kiểu em muốn.`,
     });
 
   modules.push({
     id: "day",
     title: "Ngày của riêng mình",
     text: date
-      ? `${formatLong(date)}, anh dành trọn cho em.`
+      ? s.dateChoice === "default"
+        ? `Tối ${parseISO(date).d} tháng ${parseISO(date).m}, từ 18:30, anh dành trọn cho em.`
+        : `${formatLong(date)}, anh dành trọn cho em.`
       : "Ngày thì em cứ từ từ nghĩ, lúc nào em sẵn sàng anh cũng sẵn sàng.",
   });
 
-  const sea = s.places.includes("seaside");
+  const sea = s.places.includes("seaside") && !later.length;
   const cafe = s.places.includes("cafe");
   const cinema = s.places.includes("cinema");
-  const trip = s.places.includes("trip");
-  const opening = sea
+  const trip = s.places.includes("trip") && !later.length;
+  const opening = later.length
+    ? "Có vẻ em muốn đi xa một chút, mà đi xa thì cần cả một ngày."
+    : sea
     ? "Có vẻ em muốn một ngày có gió biển."
     : trip
       ? "Có vẻ em muốn đi trốn một chút."

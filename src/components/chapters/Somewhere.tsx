@@ -7,7 +7,7 @@ import { siteConfig } from "@/config/site";
 import { formatLong, todayInTimezone } from "@/lib/date";
 import { music } from "@/lib/music";
 import { DEFAULT_DATE, DEFAULT_TIME, MAX_DATE, PLACES } from "@/plan/options";
-import type { DateChoice, Plan } from "@/plan/state";
+import { deferredPlaces, type DateChoice, type Plan } from "@/plan/state";
 import Button from "@/components/ui/Button";
 import Chip, { OtherField } from "@/components/ui/Chip";
 import Stage, { Eyebrow, Title } from "@/components/ui/Stage";
@@ -17,7 +17,7 @@ export default function Somewhere({ plan, onPlan, onNext, editing }: { plan: Pla
   const c = copy.somewhere;
   const today = useMemo(() => todayInTimezone(siteConfig.timezone), []);
   const cards: { id: DateChoice; title: string; sub: string }[] = [
-    { id: "default", title: formatLong(DEFAULT_DATE), sub: `Ngày anh đã để dành, lúc ${DEFAULT_TIME}` },
+    { id: "default", title: formatLong(DEFAULT_DATE), sub: `Anh hẹn được từ ${DEFAULT_TIME} tối` },
     { id: "custom", title: "Em chọn ngày khác", sub: "Ngày nào em rảnh, anh cũng rảnh" },
     { id: "later", title: "Để em quyết định sau", sub: "Không vội, cứ từ từ" },
   ];
@@ -35,6 +35,9 @@ export default function Somewhere({ plan, onPlan, onNext, editing }: { plan: Pla
           <Chip key={o.id} opt={o} on={plan.places.includes(o.id)} onClick={() => toggle(o.id)} />
         ))}
       </div>
+      {deferredPlaces(plan).length > 0 && (
+        <p role="note" className="mt-4 rounded-2xl border border-gold-500/40 bg-gold-500/10 px-4 py-3 text-left text-[13.5px] leading-relaxed text-gold-300">{c.deferNote}</p>
+      )}
       {plan.places.includes("wishlist") && <OtherField value={plan.placesOther} onChange={(v) => onPlan({ placesOther: v })} placeholder="Điều em muốn thử cùng anh…" />}
 
       <h2 className="mt-10 font-display text-2xl text-mocha">{c.dateTitle}</h2>

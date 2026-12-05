@@ -13,7 +13,7 @@ export const siteConfig = {
 
   /** Ngày hẹn (YYYY-MM-DD) và giờ bắt đầu. Cũng là sinh nhật em. */
   inviteDate: "2026-12-16",
-  startTime: "19:00",
+  startTime: "18:30",
   durationHours: 3,
 
   /** ✎ Tên hiển thị trên Golden Pass. Để trống = "Em" / "Anh". */

@@ -2,7 +2,7 @@ import { siteConfig } from "@/config/site";
 import { formatLong } from "@/lib/date";
 import { DRINKS, FOODS, GIFTS, MOODS, PLACES, DEFAULT_TIME, type Opt } from "./options";
 import { joinVi } from "./story";
-import { chosenDate, type Plan } from "./state";
+import { chosenDate, deferredPlaces, type Plan } from "./state";
 
 const names = (list: Opt[], ids: string[], other: string) => {
   const out = ids.filter((i) => i !== "other" && i !== "wishlist").map((i) => list.find((o) => o.id === i)?.label ?? i);
@@ -17,7 +17,10 @@ export function summary(s: Plan) {
     { key: "drink", stage: "choices", sub: 1, label: "Thức uống", value: names(DRINKS, s.drink, s.drinkOther) },
     { key: "gift", stage: "choices", sub: 2, label: "Quà", value: names(GIFTS, s.gift, s.giftOther) },
     { key: "mood", stage: "choices", sub: 3, label: "Không khí", value: [...names(MOODS, s.mood, ""), ...(s.moodOther.trim() ? [s.moodOther.trim()] : [])] },
-    { key: "places", stage: "somewhere", sub: 0, label: "Nơi mình đến", value: names(PLACES, s.places, s.placesOther) },
+    { key: "places", stage: "somewhere", sub: 0, label: "Nơi mình đến", value: names(PLACES, s.places.filter((i) => !deferredPlaces(s).includes(i)), s.placesOther) },
+    ...(deferredPlaces(s).length
+      ? [{ key: "later", stage: "somewhere" as const, sub: 0, label: "Để dành cho ngày khác", value: names(PLACES, deferredPlaces(s), "") }]
+      : []),
   ] as const;
 }
 
