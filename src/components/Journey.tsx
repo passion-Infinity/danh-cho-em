@@ -15,6 +15,7 @@ import LockScreen from "@/components/act1/LockScreen";
 import Hook from "@/components/act1/Hook";
 import Moments from "@/components/chapters/Moments";
 import Choices from "@/components/chapters/Choices";
+import Tease from "@/components/chapters/Tease";
 import Surprises from "@/components/chapters/Surprises";
 import Somewhere from "@/components/chapters/Somewhere";
 import DatePlan from "@/components/chapters/DatePlan";
@@ -41,6 +42,7 @@ export default function Journey() {
   const [edit, setEdit] = useState<EditTarget | null>(null);
   /** Chương 6 có hai phần: tóm tắt, rồi lá thư cuối. */
   const [finale, setFinale] = useState(false);
+  const [tease, setTease] = useState(false);
   const reduceMotion = useReducedMotion();
   /** Màn chào chương đang hiện (mỗi chương chỉ chào một lần mỗi lần mở trang). */
   const [intro, setIntro] = useState<Stage | null>(null);
@@ -177,6 +179,7 @@ export default function Journey() {
     if (edit) { setEdit(null); setFinale(false); go("date"); return; }
     const cur = ref.current?.stage;
     if (cur === "date" && finale) return setFinale(false);
+    if (cur === "choices" && tease) return setTease(false);
     if (cur === "pass") return go("date");
     const p = cur && PREV[cur];
     if (p) go(p);
@@ -226,13 +229,15 @@ export default function Journey() {
       view = <Moments key="moments" plan={j.plan} onPlan={patchPlan} editing={!!edit} onNext={next} />;
       break;
     case "choices":
-      view = (
+      view = tease ? (
+        <Tease key="tease" onDone={() => { setTease(false); next(); }} />
+      ) : (
         <Choices
           key={`choices-${edit?.sub ?? "all"}`}
           plan={j.plan}
           onPlan={patchPlan}
           only={edit?.stage === "choices" ? edit.sub : undefined}
-          onNext={next}
+          onNext={() => (edit ? next() : setTease(true))}
         />
       );
       break;
