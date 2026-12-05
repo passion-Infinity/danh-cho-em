@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 
 /** Thẻ cào: cào bằng ngón tay/chuột, hoặc bấm "Mở nhanh" nếu không tiện cào. */
 export default function ScratchCard({
-  kicker, text, revealed, onReveal, fast,
-}: { kicker: string; text: string; revealed: boolean; onReveal: () => void; fast: string }) {
+  kicker, text, revealed, onReveal, fast, special = false,
+}: { kicker: string; text: string; special?: boolean; revealed: boolean; onReveal: () => void; fast: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const [done, setDone] = useState(revealed);
   const drawing = useRef(false);
@@ -90,9 +90,13 @@ export default function ScratchCard({
 
   return (
     <div className="w-full">
-      <div className="paper-card relative min-h-[5.4rem] overflow-hidden rounded-2xl px-4 py-3 text-center">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#8a6a3a]">{kicker}</p>
-        <p className="mt-1 font-display text-[1rem] italic leading-relaxed">{text}</p>
+      <div
+        className={`paper-card relative min-h-[5.4rem] overflow-hidden rounded-2xl px-4 py-3 text-center ${special ? "ring-2 ring-[#e9c27f] ring-offset-2 ring-offset-transparent" : ""}`}
+        style={special ? { boxShadow: "0 0 0 1px #f6dda5, 0 0 28px 2px rgba(233,194,127,0.65), 0 14px 30px -12px rgba(0,0,0,0.6)", background: "linear-gradient(135deg,#fff3d6,#f3d9a4 55%,#fbe9bd)" } : undefined}
+      >
+        {special && <span aria-hidden className="pointer-events-none absolute inset-0 animate-pulse bg-[radial-gradient(circle_at_50%_0%,rgba(255,255,255,0.7),transparent_65%)]" />}
+        <p className="relative text-[10px] font-semibold uppercase tracking-[0.24em] text-[#8a6a3a]">{special ? "🎁 " : ""}{kicker}</p>
+        <p className={special ? "relative mt-0.5 font-script text-[2.1rem] leading-none text-[#7a2a4a]" : "mt-1 font-display text-[1rem] italic leading-relaxed"}>{text}</p>
         {glit.map((g) => (
           <span key={g.id} aria-hidden className="pointer-events-none absolute z-10 block h-2 w-2 -translate-x-1/2 -translate-y-1/2 animate-ping rounded-full bg-gold-300 shadow-[0_0_10px_#f6dda5]" style={{ left: g.x, top: g.y }} />
         ))}

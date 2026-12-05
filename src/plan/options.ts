@@ -120,6 +120,6 @@ export const MEMORIES = [
 /** ✎ Ba thẻ cào ở cảnh 4. */
 export const SCRATCH = [
   { id: "note", kicker: "Một lời nhắn nhỏ", text: "Em không cần phải hoàn hảo để anh thấy em đáng yêu. Cứ là em của những ngày bình thường, vậy là đủ rồi." },
-  { id: "treat", kicker: "Hộp quà bí mật", text: "Anh đã chuẩn bị sẵn một hộp quà cho em. Bên trong là gì thì đến hôm đó em sẽ biết, không được đoán trước nha." },
+  { id: "treat", kicker: "Hộp quà bí mật", text: "Bí mật", special: true },
   { id: "wish", kicker: "Một điều ước nhỏ", text: "Em ước một điều thật nhỏ cho hôm đó nhé. Anh sẽ cùng em cố gắng biến nó thành thật." },
 ] as const;

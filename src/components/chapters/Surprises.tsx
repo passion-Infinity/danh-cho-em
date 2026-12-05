@@ -72,6 +72,7 @@ export default function Surprises({ plan, onPlan, onNext, editing }: { plan: Pla
               key={s.id}
               kicker={s.kicker}
               text={s.text}
+              special={"special" in s}
               fast={c.fast}
               revealed={plan.revealed.includes(s.id)}
               onReveal={() => {
