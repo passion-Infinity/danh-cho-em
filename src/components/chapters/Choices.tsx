@@ -63,8 +63,8 @@ export default function Choices({
           <Title className="!text-[1.7rem]">{meta.title}</Title>
           <p className="mx-auto mb-5 mt-2 max-w-xs text-[14px] text-muted">{meta.sub}</p>
           <div className="grid w-full grid-cols-2 gap-3 text-left">
-            {LISTS[key].map((o) => (
-              <Chip key={o.id} opt={o} on={plan[key].includes(o.id)} onClick={() => toggle(o.id)} />
+            {LISTS[key].map((o, i) => (
+              <Chip key={o.id} i={i} opt={o} on={plan[key].includes(o.id)} onClick={() => toggle(o.id)} />
             ))}
           </div>
           {showOther && other && <OtherField value={plan[other.field]} onChange={(v) => onPlan({ [other.field]: v } as Partial<Plan>)} placeholder={other.ph} />}

@@ -8,8 +8,8 @@ import type { Opt } from "@/plan/options";
 /** Một vài đốm sáng bắn ra khi chọn. */
 const SPARKS = [0, 1, 2, 3, 4].map((i) => ({ x: (i - 2) * 22, y: -52 - (i % 2) * 22, r: (i - 2) * 18 }));
 
-/** Thẻ chọn (chọn nhiều được): hình minh họa lớn, tông màu riêng, hiệu ứng khi chạm. */
-export default function Chip({ opt, on, onClick }: { opt: Opt; on: boolean; onClick: () => void }) {
+/** Thẻ chọn (chọn nhiều được): kính mờ, huy hiệu emoji phát sáng theo tông màu riêng, viền vàng khi chọn. */
+export default function Chip({ opt, on, onClick, i = 0 }: { opt: Opt; on: boolean; onClick: () => void; i?: number }) {
   const reduce = useReducedMotion();
   const [pops, setPops] = useState(0);
   const h = opt.hue;
@@ -25,46 +25,55 @@ export default function Chip({ opt, on, onClick }: { opt: Opt; on: boolean; onCl
         }
         onClick();
       }}
-      whileTap={reduce ? undefined : { scale: 0.93 }}
-      animate={reduce ? undefined : { scale: on ? 1.03 : 1 }}
-      transition={{ type: "spring", stiffness: 420, damping: 18 }}
-      className="relative flex min-h-[7.4rem] flex-col items-center justify-center gap-1.5 overflow-hidden rounded-3xl border px-2 py-3 text-center"
+      initial={reduce ? false : { opacity: 0, y: 18, scale: 0.94 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ type: "spring", stiffness: 260, damping: 22, delay: reduce ? 0 : 0.05 * i }}
+      whileHover={reduce ? undefined : { y: -3 }}
+      whileTap={reduce ? undefined : { scale: 0.95 }}
+      className="group relative flex min-h-[8.2rem] flex-col items-center justify-center gap-2.5 overflow-hidden rounded-[1.6rem] px-2 pb-3.5 pt-4 text-center backdrop-blur-md"
       style={{
         background: on
-          ? `linear-gradient(150deg, hsl(${h} 62% 36%), hsl(${h} 58% 18%))`
-          : `linear-gradient(150deg, hsl(${h} 38% 22% / 0.85), hsl(${h} 32% 12% / 0.9))`,
-        borderColor: on ? "#e9c27f" : `hsl(${h} 45% 45% / 0.45)`,
-        boxShadow: on ? `0 0 0 1px #e9c27f, 0 12px 30px -10px hsl(${h} 80% 55% / 0.65)` : "0 8px 20px -14px rgba(0,0,0,0.8)",
+          ? `linear-gradient(160deg, hsl(${h} 70% 55% / 0.22), rgba(255,255,255,0.05) 60%)`
+          : "linear-gradient(160deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02))",
+        boxShadow: on
+          ? `inset 0 0 0 1.5px #e9c27f, 0 14px 34px -14px hsl(${h} 90% 60% / 0.7)`
+          : "inset 0 0 0 1px rgba(255,255,255,0.1), 0 10px 24px -16px rgba(0,0,0,0.9)",
       }}
     >
-      <span aria-hidden className="pointer-events-none absolute -right-5 -top-5 h-16 w-16 rounded-full opacity-40 blur-xl" style={{ background: `hsl(${h} 90% 60%)` }} />
+      {/* vệt sáng trên cùng */}
+      <span aria-hidden className="pointer-events-none absolute inset-x-5 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent" />
+      <span aria-hidden className="pointer-events-none absolute -bottom-8 left-1/2 h-16 w-24 -translate-x-1/2 rounded-full opacity-30 blur-2xl transition-opacity group-hover:opacity-50" style={{ background: `hsl(${h} 90% 60%)` }} />
       <motion.span
         key={pops}
         aria-hidden
         initial={false}
-        animate={on && !reduce ? { scale: [1, 1.5, 1], rotate: [0, -14, 10, 0] } : { scale: 1, rotate: 0 }}
+        animate={on && !reduce ? { scale: [1, 1.35, 1], rotate: [0, -12, 8, 0] } : { scale: 1, rotate: 0 }}
         transition={{ duration: 0.55 }}
-        className="relative text-[2.5rem] leading-none drop-shadow-[0_4px_8px_rgba(0,0,0,0.45)]"
+        className="relative grid h-[3.7rem] w-[3.7rem] place-items-center rounded-full text-[2rem] leading-none"
+        style={{
+          background: `radial-gradient(circle at 32% 28%, hsl(${h} 80% 68% / ${on ? 0.55 : 0.32}), hsl(${h} 60% 30% / ${on ? 0.5 : 0.28}) 70%)`,
+          boxShadow: `inset 0 1px 0 rgba(255,255,255,0.35), 0 8px 18px -8px hsl(${h} 90% 55% / 0.8)`,
+        }}
       >
         {opt.emoji}
       </motion.span>
-      <span className={`relative text-[14px] font-semibold leading-tight ${on ? "text-gold-300" : "text-mocha"}`}>{opt.label}</span>
+      <span className={`relative text-[13.5px] font-semibold leading-tight tracking-wide ${on ? "text-gold-300" : "text-mocha/90"}`}>{opt.label}</span>
       {on && (
-        <motion.span initial={reduce ? false : { scale: 0 }} animate={{ scale: 1 }} className="absolute right-2.5 top-2.5 grid h-6 w-6 place-items-center rounded-full bg-gold-400 text-night-900">
+        <motion.span initial={reduce ? false : { scale: 0, rotate: -90 }} animate={{ scale: 1, rotate: 0 }} className="absolute right-2.5 top-2.5 grid h-6 w-6 place-items-center rounded-full bg-gradient-to-b from-gold-300 to-gold-500 text-night-900 shadow-glow">
           <Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden />
         </motion.span>
       )}
       {on && !reduce && pops > 0 && (
-        <span key={`s${pops}`} aria-hidden className="pointer-events-none absolute left-1/2 top-[42%]">
-          {SPARKS.map((s, i) => (
+        <span key={`s${pops}`} aria-hidden className="pointer-events-none absolute left-1/2 top-[40%]">
+          {SPARKS.map((s, k) => (
             <motion.span
-              key={i}
+              key={k}
               initial={{ x: 0, y: 0, opacity: 1, scale: 0.6, rotate: 0 }}
               animate={{ x: s.x, y: s.y, opacity: 0, scale: 1.1, rotate: s.r }}
-              transition={{ duration: 0.9, ease: "easeOut", delay: i * 0.04 }}
+              transition={{ duration: 0.9, ease: "easeOut", delay: k * 0.04 }}
               className="absolute -ml-2 block text-base leading-none"
             >
-              {i % 2 ? "✨" : opt.emoji}
+              {k % 2 ? "✨" : opt.emoji}
             </motion.span>
           ))}
         </span>

@@ -24,8 +24,8 @@ export default function Somewhere({ plan, onPlan, onNext, editing }: { plan: Pla
       <Title>{c.title}</Title>
       <p className="mx-auto mb-5 mt-2 max-w-xs text-[15px] text-muted">{c.sub}</p>
       <div className="grid w-full grid-cols-2 gap-3 text-left">
-        {PLACES.map((o) => (
-          <Chip key={o.id} opt={o} on={plan.places.includes(o.id)} onClick={() => toggle(o.id)} />
+        {PLACES.map((o, i) => (
+          <Chip key={o.id} i={i} opt={o} on={plan.places.includes(o.id)} onClick={() => toggle(o.id)} />
         ))}
       </div>
       {deferredPlaces(plan).length > 0 && (
